@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json",
+  "title": "Ushastik Deterministic Call Metrics Schema",
+  "description": "Deterministic speech balance and turn-taking metrics generated offline by ushastik alongside transcript.md and transcript.json.",
+  "type": "object",
+  "required": [
+    "duration_sec",
+    "speech_sec",
+    "silence_ratio",
+    "turn_switches",
+    "speakers"
+  ],
+  "properties": {
+    "duration_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "speech_sec": {
+      "type": "number",
+      "minimum": 0
+    },
+    "silence_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "turn_switches": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "overlap_segments": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker_id",
+          "label",
+          "speech_sec",
+          "share_ratio",
+          "turns",
+          "max_monologue_sec",
+          "words_per_min"
+        ],
+        "properties": {
+          "speaker_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "speech_sec": {
+            "type": "number"
+          },
+          "share_ratio": {
+            "type": "number"
+          },
+          "turns": {
+            "type": "integer"
+          },
+          "max_monologue_sec": {
+            "type": "number"
+          },
+          "words_per_min": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>transgran-monstr — CLI-контракт, HMAC-склейка и схема .mrm.json</title>
+  <meta name="description" content="Техническая документация transgran-monstr: локальное обезличивание CSV и многолистовых отчётов Excel/1С с сохранением ключа склейки и рекламных меток yclid/ClientID.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kurzemnek.github.io/transgran-monstr/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="transgran-monstr — CLI-контракт, HMAC-склейка и схема .mrm.json">
+  <meta property="og:description" content="Техническая документация transgran-monstr: локальное обезличивание CSV и многолистовых отчётов Excel/1С с сохранением ключа склейки и рекламных меток yclid/ClientID.">
+  <meta property="og:url" content="https://kurzemnek.github.io/transgran-monstr/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/spec.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "transgran-monstr",
+  "codeRepository": "https://github.com/kurzemnek/transgran-monstr",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "targetProduct": {
+    "@type": "SoftwareApplication",
+    "name": "Трансграничный монстр",
+    "url": "https://kurzemnek.ru/tools/monstr"
+  },
+  "author": {
+    "@id": "https://kurzemnek.ru/#person"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="island-nav" aria-label="Навигация по спецификации">
+      <a class="island-brand" href="/">MRM // SPEC</a>
+      <a class="nav-link" href="/">Индекс</a>
+      <a class="nav-link" href="/spec/">Спецификация MRM</a>
+      <a class="nav-link" href="/transgran-monstr/" aria-current="page">transgran-monstr</a>
+      <a class="nav-link" href="/ushastik/">ushastik</a>
+      <a class="nav-link" href="/calculators-and-direct/">Формулы и Директ API</a>
+      <a class="nav-canon" href="https://kurzemnek.ru/method">Канон на kurzemnek.ru ↗</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <section class="section">
+      <div class="container hero-split" data-reveal>
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>kurzemnek/transgran-monstr · v1.6</div>
+          <h1>Спецификация <em>transgran-monstr</em>: HMAC-склейка и защита идентификаторов</h1>
+          <p class="lead">
+            Инженерная документация детерминированного обезличивателя таблиц CRM, многолистовых отчётов 1С и текстовых стенограмм.
+            Скачать готовую программу под Windows и macOS и посмотреть интерактивный разбор колонок можно на странице
+            <a href="https://kurzemnek.ru/tools/monstr">обезличивания выгрузок из CRM для нейросетей</a>.
+          </p>
+          <div class="cta-row">
+            <a class="btn-island" href="https://kurzemnek.ru/tools/monstr"><span>Открыть страницу программы и скачать</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="https://kurzemnek.ru/cases/transgran-monstr"><span>Кейс внедрения по 152-ФЗ</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core-dark">
+            <h3>Пакетный запуск и паспорт .mrm.json</h3>
+            <pre><code># Локальная обработка выгрузки без сетевых вызовов
+python3 monstr.py ./crm_deals.xlsx --out ./clean/
+
+# Выходные артефакты:
+# ./clean/crm_deals_Сделки_обезличено.csv
+# ./clean/crm_deals.mrm.json</code></pre>
+            <p style="color:#C6C0B4;font-size:0.86rem;margin:0.9rem 0 0;">
+              Секретная соль генерируется и хранится локально у владельца базы — разные записи одного телефона сходятся в один токен склейки.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container bento-grid">
+        <article class="bezel span-7" data-reveal>
+          <div class="bezel-core">
+            <h2>Правила классификации полей и защита метрик</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Класс данных</th>
+                    <th>Примеры входных значений</th>
+                    <th>Действие движка</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Телефоны в любой записи</td>
+                    <td><code>+7 (999) 123-45-67</code>, <code>89991234567</code></td>
+                    <td>Нормализация до канонического номера → <code>HMAC-SHA256</code> (единый ключ клиента)</td>
+                  </tr>
+                  <tr>
+                    <td>E-mail адреса</td>
+                    <td><code>Ivanov.A@company.ru</code></td>
+                    <td>Приведение к нижнему регистру → <code>HMAC-SHA256</code></td>
+                  </tr>
+                  <tr>
+                    <td>Рекламные и системные ID</td>
+                    <td><code>yclid</code>, <code>ClientID</code>, <code>ym_uid</code>, <code>utm_*</code></td>
+                    <td>Сохраняются без искажений (исключены из ложного срабатывания проверки карт Луна)</td>
+                  </tr>
+                  <tr>
+                    <td>Отчёты 1С и многолистовые <code>.xlsx</code></td>
+                    <td>Титульные шапки «Валовая прибыль», период отбора</td>
+                    <td>Автоматический поиск строки заголовков на каждом видимом листе; скрытые листы игнорируются</td>
+                  </tr>
+                  <tr>
+                    <td>ФИО, комментарии, реквизиты</td>
+                    <td>Имена, адреса, ИНН физлиц, свободные заметки</td>
+                    <td>Удаление колонки или маскирование контактных сущностей в тексте</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="bezel span-5" data-reveal>
+          <div class="bezel-core">
+            <h2>Что считать на очищенной выгрузке</h2>
+            <p style="color:var(--ink-muted);">
+              После того как таблица сделок и оплат очищена от персональных данных, ИИ-агент связывает рекламные когорты с деньгами и сверяет расчёты с базовыми моделями экономики:
+            </p>
+            <ul class="clean-list">
+              <li><a href="https://kurzemnek.ru/tools/romi">Калькулятор ROMI и окупаемости рекламных кампаний</a></li>
+              <li><a href="https://kurzemnek.ru/tools/unit-economics">Расчёт сходимости юнит-экономики по когортам</a></li>
+              <li><a href="https://kurzemnek.ru/tools/cpl">Порог допустимой цены лида (CPL) от маржи</a></li>
+              <li><a href="/schema/mrm-passport-v1.schema.json">JSON Schema паспорта .mrm.json</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
+        <p style="margin:0 0 0.8rem;max-width:44ch;">
+          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
+          Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
+        </p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);">
+          MIT License · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a>
+        </p>
+      </div>
+      <div>
+        <strong>Первоисточник на kurzemnek.ru</strong>
+        <ul class="footer-links">
+          <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
+          <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
+          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
+          <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
+          <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
+          <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Репозитории и схемы</strong>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
+          <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
+          <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>
+          <li><a href="https://github.com/kurzemnek/yandex-direct-api-docs">kurzemnek/yandex-direct-api-docs</a></li>
+          <li><a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a></li>
+          <li><a href="/schema/ushastik-call-metrics-v1.schema.json">ushastik-call-metrics-v1.schema.json</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/reveal.js" defer></script>
+</body>
+</html>

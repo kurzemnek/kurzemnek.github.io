@@ -1,0 +1,20 @@
+# Machine-Readable Marketing (MRM) — Open-Source Developer Specification
+
+> Technical specification index, JSON Schemas, and CLI contracts for open-source AI marketing infrastructure by Valery Kurzemnek. Canonical methodology, interactive calculators, desktop builds, and verified production case studies live at https://kurzemnek.ru.
+
+## Canonical Hubs (kurzemnek.ru)
+- [Авторский сайт Валерия Курземнека](https://kurzemnek.ru/)
+- [Методология Машиночитаемого маркетинга](https://kurzemnek.ru/method)
+- [Трансграничный монстр — обезличивание выгрузок из CRM для нейросетей](https://kurzemnek.ru/tools/monstr)
+- [Ушастик — локальная расшифровка звонков и встреч без интернета](https://kurzemnek.ru/tools/ushastik)
+- [Бесплатные калькуляторы экономики маркетинга и ИИ](https://kurzemnek.ru/tools)
+- [Проверенные кейсы ИИ-агентов (Голиаф, Прометей, 152-ФЗ)](https://kurzemnek.ru/cases)
+- [Инженерный блог о маркетинге и ИИ](https://kurzemnek.ru/blog)
+
+## Technical Specifications & Schemas (kurzemnek.github.io)
+- [MRM Architecture & L0–L3 Gate Specification](https://kurzemnek.github.io/spec/)
+- [transgran-monstr CLI & HMAC Pseudonymization Spec](https://kurzemnek.github.io/transgran-monstr/)
+- [ushastik Offline ASR & call_metrics Spec](https://kurzemnek.github.io/ushastik/)
+- [Deterministic Formulas & Yandex Direct API Reference](https://kurzemnek.github.io/calculators-and-direct/)
+- [JSON Schema: .mrm.json Dataset Passport v1](https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json)
+- [JSON Schema: ushastik call_metrics v1](https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json)

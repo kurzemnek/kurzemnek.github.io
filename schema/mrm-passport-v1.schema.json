@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json",
+  "title": "MRM Dataset Sanitization Passport (.mrm.json)",
+  "description": "Machine-readable passport emitted by transgran-monstr alongside pseudonymized CRM/1C/telephony exports.",
+  "type": "object",
+  "required": [
+    "mrm_version",
+    "tool",
+    "source_file",
+    "output_files",
+    "join_key_algorithm",
+    "rows_processed",
+    "columns"
+  ],
+  "properties": {
+    "mrm_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "string",
+      "example": "transgran-monstr/1.6.0"
+    },
+    "canonical_spec": {
+      "type": "string",
+      "format": "uri",
+      "example": "https://kurzemnek.ru/tools/monstr"
+    },
+    "source_file": {
+      "type": "string"
+    },
+    "output_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "join_key_algorithm": {
+      "type": "string",
+      "enum": [
+        "HMAC-SHA256-16hex"
+      ]
+    },
+    "preserved_advertising_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "yclid",
+        "ym_uid",
+        "ClientID",
+        "utm_source",
+        "utm_campaign"
+      ]
+    },
+    "rows_processed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "action"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "KEEP",
+              "HASH_JOIN_KEY",
+              "REDACT_PII"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

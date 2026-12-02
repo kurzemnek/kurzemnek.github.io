@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://kurzemnek.github.io/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/spec/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/transgran-monstr/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/ushastik/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/calculators-and-direct/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>

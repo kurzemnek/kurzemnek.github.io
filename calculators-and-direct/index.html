@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов</title>
+  <meta name="description" content="Справочник расчётных моделей маркетинговой экономики (CPL, ROMI, юнит-экономика, A/B-тесты) и русских сценариев работы ИИ-агента с API Яндекс Директа.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kurzemnek.github.io/calculators-and-direct/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов">
+  <meta property="og:description" content="Справочник расчётных моделей маркетинговой экономики (CPL, ROMI, юнит-экономика, A/B-тесты) и русских сценариев работы ИИ-агента с API Яндекс Директа.">
+  <meta property="og:url" content="https://kurzemnek.github.io/calculators-and-direct/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/spec.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов",
+  "url": "https://kurzemnek.github.io/calculators-and-direct/",
+  "author": {
+    "@id": "https://kurzemnek.ru/#person"
+  },
+  "about": "https://kurzemnek.ru/tools"
+}
+  </script>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="island-nav" aria-label="Навигация по спецификации">
+      <a class="island-brand" href="/">MRM // SPEC</a>
+      <a class="nav-link" href="/">Индекс</a>
+      <a class="nav-link" href="/spec/">Спецификация MRM</a>
+      <a class="nav-link" href="/transgran-monstr/">transgran-monstr</a>
+      <a class="nav-link" href="/ushastik/">ushastik</a>
+      <a class="nav-link" href="/calculators-and-direct/" aria-current="page">Формулы и Директ API</a>
+      <a class="nav-canon" href="https://kurzemnek.ru/method">Канон на kurzemnek.ru ↗</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <section class="section">
+      <div class="container hero-split" data-reveal>
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Deterministic Math &amp; Direct API</div>
+          <h1>Расчётные контуры экономики и <em>API Яндекс Директа</em> для агентов</h1>
+          <p class="lead">
+            Справочник открытых расчётных инструментов и проверенных сценариев работы ИИ-агента с API Яндекс Директа.
+            Интерактивные веб-версии всех формул доступны без регистрации в разделе
+            <a href="https://kurzemnek.ru/tools">инструментов на kurzemnek.ru</a>, а архитектурный разбор управления ставками —
+            на странице <a href="https://kurzemnek.ru/method/direct">автоматизации Директа</a>.
+          </p>
+          <div class="cta-row">
+            <a class="btn-island" href="https://kurzemnek.ru/tools"><span>Открыть все калькуляторы на kurzemnek.ru</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="https://github.com/kurzemnek/yandex-direct-api-docs"><span>Репозиторий yandex-direct-api-docs</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core-dark">
+            <h3>Офлайн-поиск по справочнику API Директа</h3>
+            <pre><code>git clone https://github.com/kurzemnek/yandex-direct-api-docs.git
+cd yandex-direct-api-docs
+
+python3 tools/docs.py find "Reports"
+python3 tools/docs.py find "создать кампанию" --route
+python3 tools/docs.py check</code></pre>
+            <p style="color:#C6C0B4;font-size:0.86rem;margin:0.9rem 0 0;">
+              6 русских маршрутов от OAuth и выгрузки Reports с учётом НДС до сверки с оплатами CRM и защищённого исполнения.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="bezel" data-reveal>
+          <div class="bezel-core">
+            <h2>Канонические калькуляторы для проверки гипотез до запуска трафика</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Задача маркетолога / агента</th>
+                    <th>Контролируемые переменные</th>
+                    <th>Канонический инструмент</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Потолок цены заявки и клика перед стартом РК</td>
+                    <td>Средний чек, маржинальность, конверсия в оплату, CR сайта</td>
+                    <td><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL и CPC</a></td>
+                  </tr>
+                  <tr>
+                    <td>Сходимость юнит-экономики и возврата инвестиций</td>
+                    <td>CAC, LTV, маржа на клиента, возврат рекламного бюджета</td>
+                    <td><a href="https://kurzemnek.ru/tools/unit-economics">Юнит-экономика</a> и <a href="https://kurzemnek.ru/tools/romi">калькулятор ROMI</a></td>
+                  </tr>
+                  <tr>
+                    <td>Проверка достоверности сплит-теста посадочных и объявлений</td>
+                    <td>Выборка, конверсия контроля и теста, статзначимость</td>
+                    <td><a href="https://kurzemnek.ru/tools/ab-test">Калькулятор A/B-тестов</a></td>
+                  </tr>
+                  <tr>
+                    <td>Экономика SEO и контент-конвейера</td>
+                    <td>Себестоимость выпуска, трафик, конверсия и срок окупаемости</td>
+                    <td><a href="https://kurzemnek.ru/tools/content-cost">Калькулятор стоимости контента</a></td>
+                  </tr>
+                  <tr>
+                    <td>Оценка окупаемости и очерёдности внедрения ИИ-агентов</td>
+                    <td>Трудозатраты команды, стоимость контура, риски и приоритет</td>
+                    <td><a href="https://kurzemnek.ru/tools/ai-roi">Окупаемость ИИ (AI ROI)</a>, <a href="https://kurzemnek.ru/tools/ai-priority">Матрица приоритетов</a> и <a href="https://kurzemnek.ru/tools/ai-brief">AI-бриф</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
+        <p style="margin:0 0 0.8rem;max-width:44ch;">
+          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
+          Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
+        </p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);">
+          MIT License · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a>
+        </p>
+      </div>
+      <div>
+        <strong>Первоисточник на kurzemnek.ru</strong>
+        <ul class="footer-links">
+          <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
+          <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
+          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
+          <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
+          <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
+          <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Репозитории и схемы</strong>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
+          <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
+          <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>
+          <li><a href="https://github.com/kurzemnek/yandex-direct-api-docs">kurzemnek/yandex-direct-api-docs</a></li>
+          <li><a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a></li>
+          <li><a href="/schema/ushastik-call-metrics-v1.schema.json">ushastik-call-metrics-v1.schema.json</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/reveal.js" defer></script>
+</body>
+</html>
