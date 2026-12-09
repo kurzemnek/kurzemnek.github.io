@@ -1,72 +1,113 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json",
-  "title": "Ushastik Deterministic Call Metrics Schema",
-  "description": "Deterministic speech balance and turn-taking metrics generated offline by ushastik alongside transcript.md and transcript.json.",
+  "title": "Ushastik Deterministic Call Metrics Schema (v0.4.0+, transcript.json#/call_metrics)",
+  "description": "Deterministic MRM v2.0 speech balance, silence, overlap, and turn-taking metrics computed offline by ushastik (engine.compute_call_metrics in v0.4.0+) and stored in transcript.json under call_metrics.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
-    "duration_sec",
-    "speech_sec",
+    "duration_seconds",
+    "speech_seconds",
     "silence_ratio",
+    "segment_count",
+    "word_count",
+    "uncertain_word_count",
     "turn_switches",
+    "overlap_or_uncertain_segments",
     "speakers"
   ],
   "properties": {
-    "duration_sec": {
+    "duration_seconds": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Total decoded audio duration in seconds (rounded to 3 decimal places)."
     },
-    "speech_sec": {
+    "speech_seconds": {
       "type": "number",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Merged active speech union length across all segments in seconds."
     },
     "silence_ratio": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Share of non-speech duration in [0, 1], rounded to 4 decimal places."
+    },
+    "segment_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of timestamped ASR/speaker segments."
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total count of alphanumeric words across all segments."
+    },
+    "uncertain_word_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of atomic words crossing an ambiguous voice boundary or simultaneous speech overlap."
     },
     "turn_switches": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Number of chronological transitions between distinct known speakers or channels."
     },
-    "overlap_segments": {
+    "overlap_or_uncertain_segments": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Segments containing uncertain speaker assignment or temporal overlap between different voices/channels."
     },
     "speakers": {
-      "type": "array",
-      "items": {
+      "type": "object",
+      "description": "Per-speaker or per-channel dictionary keyed by speaker_1..N (mode=speakers) or channel_1..2 (mode=channels); empty object in mode=mixed.",
+      "additionalProperties": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
-          "speaker_id",
-          "label",
-          "speech_sec",
-          "share_ratio",
+          "name",
+          "talk_seconds",
+          "share_pct",
           "turns",
-          "max_monologue_sec",
-          "words_per_min"
+          "longest_monologue_seconds",
+          "word_count",
+          "words_per_minute"
         ],
         "properties": {
-          "speaker_id": {
-            "type": "string"
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "examples": [
+              "Спикер 1",
+              "Канал 1"
+            ]
           },
-          "label": {
-            "type": "string"
+          "talk_seconds": {
+            "type": "number",
+            "minimum": 0
           },
-          "speech_sec": {
-            "type": "number"
-          },
-          "share_ratio": {
-            "type": "number"
+          "share_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
           },
           "turns": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0,
+            "description": "Count of grouped dialogue turns (consecutive phrases of the same speaker with gap <= 2.0 s)."
           },
-          "max_monologue_sec": {
-            "type": "number"
+          "longest_monologue_seconds": {
+            "type": "number",
+            "minimum": 0
           },
-          "words_per_min": {
-            "type": "number"
+          "word_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "words_per_minute": {
+            "type": "number",
+            "minimum": 0
           }
         }
       }

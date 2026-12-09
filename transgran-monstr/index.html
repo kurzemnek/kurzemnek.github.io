@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>transgran-monstr — CLI-контракт, HMAC-склейка и схема .mrm.json</title>
-  <meta name="description" content="Техническая документация transgran-monstr: локальное обезличивание CSV и многолистовых отчётов Excel/1С с сохранением ключа склейки и рекламных меток yclid/ClientID.">
+  <title>transgran-monstr: релиз v1.5.3, спецификация v1.6.0 и открытый бенчмарк с Presidio</title>
+  <meta name="description" content="Инженерная спецификация и воспроизводимый бенчмарк transgran-monstr на синтетических выгрузках CRM и 1С: сравнение v1.5.3, v1.6.0, колоночного маскирования класса MaskSheet и Microsoft Presidio 2.2.366.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kurzemnek.github.io/transgran-monstr/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="transgran-monstr — CLI-контракт, HMAC-склейка и схема .mrm.json">
-  <meta property="og:description" content="Техническая документация transgran-monstr: локальное обезличивание CSV и многолистовых отчётов Excel/1С с сохранением ключа склейки и рекламных меток yclid/ClientID.">
+  <meta property="og:title" content="transgran-monstr: релиз v1.5.3, спецификация v1.6.0 и открытый бенчмарк с Presidio">
+  <meta property="og:description" content="Инженерная спецификация и воспроизводимый бенчмарк transgran-monstr на синтетических выгрузках CRM и 1С: сравнение v1.5.3, v1.6.0, колоночного маскирования класса MaskSheet и Microsoft Presidio 2.2.366.">
   <meta property="og:url" content="https://kurzemnek.github.io/transgran-monstr/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,12 +21,16 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "transgran-monstr",
+  "version": "1.6.0",
+  "dateModified": "2026-12-09",
   "codeRepository": "https://github.com/kurzemnek/transgran-monstr",
   "programmingLanguage": "Python",
   "license": "https://opensource.org/licenses/MIT",
   "targetProduct": {
     "@type": "SoftwareApplication",
     "name": "Трансграничный монстр",
+    "softwareVersion": "1.5.3",
+    "operatingSystem": "Windows, macOS, Linux (Python 3.9+)",
     "url": "https://kurzemnek.ru/tools/monstr"
   },
   "author": {
@@ -53,98 +57,198 @@
     <section class="section">
       <div class="container hero-split" data-reveal>
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>kurzemnek/transgran-monstr · v1.6</div>
-          <h1>Спецификация <em>transgran-monstr</em>: HMAC-склейка и защита идентификаторов</h1>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Релиз v1.5.3 · Код и спека v1.6.0</div>
+          <h1>Спецификация и бенчмарк <em>transgran-monstr</em>: локальная очистка CRM и 1С</h1>
           <p class="lead">
-            Инженерная документация детерминированного обезличивателя таблиц CRM, многолистовых отчётов 1С и текстовых стенограмм.
-            Скачать готовую программу под Windows и macOS и посмотреть интерактивный разбор колонок можно на странице
-            <a href="https://kurzemnek.ru/tools/monstr">обезличивания выгрузок из CRM для нейросетей</a>.
+            Детерминированный локальный обезличиватель таблиц CRM, многолистовых отчётов 1С и стенограмм звонков без сторонних зависимостей и сетевых запросов.
+            Готовые сборки <strong>стабильного релиза v1.5.3</strong> под Windows и macOS доступны на витрине
+            <a href="https://kurzemnek.ru/tools/monstr">«Трансграничный монстр» на kurzemnek.ru</a>, а архитектурный и правовой разбор —
+            в <a href="https://kurzemnek.ru/cases/transgran-monstr">кейсе подготовки данных по 152-ФЗ</a>.
           </p>
           <div class="cta-row">
-            <a class="btn-island" href="https://kurzemnek.ru/tools/monstr"><span>Открыть страницу программы и скачать</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a class="btn-secondary" href="https://kurzemnek.ru/cases/transgran-monstr"><span>Кейс внедрения по 152-ФЗ</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-island" href="https://kurzemnek.ru/tools/monstr"><span>Скачать сборки Windows / macOS на kurzemnek.ru</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="https://kurzemnek.ru/cases/transgran-monstr"><span>Кейс и границы 152-ФЗ</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
         <div class="bezel">
           <div class="bezel-core-dark">
-            <h3>Пакетный запуск и паспорт .mrm.json</h3>
-            <pre><code># Локальная обработка выгрузки без сетевых вызовов
-python3 monstr.py ./crm_deals.xlsx --out ./clean/
+            <div class="spec-meta">
+              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">Python 3.9+ · 0 зависимостей</span>
+              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">mrm.prep.v1</span>
+            </div>
+            <h3>Запуск из консоли (Linux / macOS / Windows)</h3>
+            <pre><code># Таблицы CSV / многолистовой XLSX 1С (ветка main v1.6.0)
+python3 anonymizer.py ./synthetic_crm_deals.csv --cli
+python3 anonymizer.py ./synthetic_1c_multisheet.xlsx --cli
 
-# Выходные артефакты:
-# ./clean/crm_deals_Сделки_обезличено.csv
-# ./clean/crm_deals.mrm.json</code></pre>
-            <p style="color:#C6C0B4;font-size:0.86rem;margin:0.9rem 0 0;">
-              Секретная соль генерируется и хранится локально у владельца базы — разные записи одного телефона сходятся в один токен склейки.
+# Стенограмма звонка Ушастика (.txt / .md / transcript.json)
+python3 anonymizer.py ./transcript.json --cli
+
+# Выходные артефакты (записываются только при gate == PASS):
+# synthetic_crm_deals_обезличено.csv
+# synthetic_crm_deals_обезличено.csv.mrm.json</code></pre>
+            <p style="color:#C6C0B4;font-size:0.85rem;margin:0.9rem 0 0;">
+              Репозиторий исходников и релизов: <a href="https://github.com/kurzemnek/transgran-monstr">github.com/kurzemnek/transgran-monstr</a>.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-tight">
-      <div class="container bento-grid">
-        <article class="bezel span-7" data-reveal>
+    <section class="section-tight" id="versions">
+      <div class="container">
+        <div class="bezel" data-reveal>
           <div class="bezel-core">
-            <h2>Правила классификации полей и защита метрик</h2>
+            <h2>Разделение стабильного бинарного релиза v1.5.3 и кода v1.6.0</h2>
+            <p style="color:var(--ink-muted);max-width:76ch;">
+              Чтобы исключить расхождения между скачиваемым бинарником и документацией репозитория, ниже зафиксированы проверенные возможности каждой версии по коммитам.
+            </p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Класс данных</th>
-                    <th>Примеры входных значений</th>
-                    <th>Действие движка</th>
+                    <th>Контур поставки</th>
+                    <th>Версия и коммит</th>
+                    <th>Платформы и установка</th>
+                    <th>Проверенные форматы и функции</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Телефоны в любой записи</td>
-                    <td><code>+7 (999) 123-45-67</code>, <code>89991234567</code></td>
-                    <td>Нормализация до канонического номера → <code>HMAC-SHA256</code> (единый ключ клиента)</td>
+                    <td><strong>Готовые бинарные сборки GitHub Releases</strong></td>
+                    <td><code>v1.5.3</code> · тег <code>913fe76</code> (<a href="https://github.com/kurzemnek/transgran-monstr/releases/tag/v1.5.3">релиз v1.5.3</a>)</td>
+                    <td><strong>Windows:</strong> один файл <code>TRANSGRAN-MONSTR.exe</code>.<br><strong>macOS:</strong> universal <code>TRANSGRAN-MONSTR-macos.zip</code> (Apple Silicon + Intel).<br><strong>Linux:</strong> готового бинарника нет — запуск из исходников <code>python3 anonymizer.py</code>.</td>
+                    <td>Однолистовые CSV/TSV и первый лист простых XLSX; нормализация телефонов и почт в 32-символьный <code>HMAC-SHA256</code>; удаление колонок ФИО/комментариев; сплошной выходной гейт. Ограничение <code>v1.5.3</code>: проверка карт только по Луну может отбрасывать колонки с 18-значными <code>yclid</code>/<code>ClientID</code>, а титульные шапки 1С и многолистовой экспорт не выделяются.</td>
                   </tr>
                   <tr>
-                    <td>E-mail адреса</td>
-                    <td><code>Ivanov.A@company.ru</code></td>
-                    <td>Приведение к нижнему регистру → <code>HMAC-SHA256</code></td>
-                  </tr>
-                  <tr>
-                    <td>Рекламные и системные ID</td>
-                    <td><code>yclid</code>, <code>ClientID</code>, <code>ym_uid</code>, <code>utm_*</code></td>
-                    <td>Сохраняются без искажений (исключены из ложного срабатывания проверки карт Луна)</td>
-                  </tr>
-                  <tr>
-                    <td>Отчёты 1С и многолистовые <code>.xlsx</code></td>
-                    <td>Титульные шапки «Валовая прибыль», период отбора</td>
-                    <td>Автоматический поиск строки заголовков на каждом видимом листе; скрытые листы игнорируются</td>
-                  </tr>
-                  <tr>
-                    <td>ФИО, комментарии, реквизиты</td>
-                    <td>Имена, адреса, ИНН физлиц, свободные заметки</td>
-                    <td>Удаление колонки или маскирование контактных сущностей в тексте</td>
+                    <td><strong>Исходный код репозитория и спецификация MRM</strong></td>
+                    <td><code>v1.6.0</code> · ветка <code>main</code>, коммит <code>28fba21</code> (актуально на 09.12.2026)</td>
+                    <td><strong>Windows / macOS / Linux:</strong> запуск <code>python3 anonymizer.py [--cli]</code> на стандартной библиотеке Python 3.9+ (<code>0</code> внешних пакетов) или самостоятельная сборка PyInstaller.</td>
+                    <td>Проверка платёжных BIN карт (МИР, Visa, MC, Maestro, UnionPay, Amex, JCB) с защитой <code>yclid</code> и <code>ClientID</code>; чтение всех видимых листов XLSX в порядке <code>workbook.xml</code> с пропуском скрытых листов и титульных строк 1С/Директа; очистка <code>.txt</code>, <code>.md</code> и <code>transcript.json</code> (включая телефоны словами); выпуск паспорта <a href="/schema/mrm-passport-v1.schema.json"><code>.mrm.json</code> (<code>mrm.prep.v1</code>)</a>.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-        </article>
-
-        <article class="bezel span-5" data-reveal>
-          <div class="bezel-core">
-            <h2>Что считать на очищенной выгрузке</h2>
-            <p style="color:var(--ink-muted);">
-              После того как таблица сделок и оплат очищена от персональных данных, ИИ-агент связывает рекламные когорты с деньгами и сверяет расчёты с базовыми моделями экономики:
-            </p>
-            <ul class="clean-list">
-              <li><a href="https://kurzemnek.ru/tools/romi">Калькулятор ROMI и окупаемости рекламных кампаний</a></li>
-              <li><a href="https://kurzemnek.ru/tools/unit-economics">Расчёт сходимости юнит-экономики по когортам</a></li>
-              <li><a href="https://kurzemnek.ru/tools/cpl">Порог допустимой цены лида (CPL) от маржи</a></li>
-              <li><a href="/schema/mrm-passport-v1.schema.json">JSON Schema паспорта .mrm.json</a></li>
-            </ul>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
-    
+
+    <section class="section-tight" id="benchmark">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый воспроизводимый бенчмарк · seed=20261209</div>
+          <h2>Испытание на одной выгрузке CRM и многолистовом отчёте 1С</h2>
+          <p class="lead">
+            <strong>Маркировка набора: СИНТЕТИЧЕСКИЙ УЧЕБНЫЙ НАБОР (ДОПУЩЕНИЕ), 0 РЕАЛЬНЫХ ПДн.</strong>
+            Прогон выполнен <code>09.12.2026</code> на стенде <code>AMD Ryzen 7 7800X3D</code> (8 ядер / 16 потоков, <code>30,9 ГиБ</code> ОЗУ,
+            <code>Linux 6.6.114.1-microsoft-standard-WSL2 x86_64</code>, <code>Python 3.14.4</code>).
+            На вход поданы <code>synthetic_crm_deals.csv</code> (150 сделок от 60 синтетических покупателей, 40 повторных кластеров в 6 форматах телефона,
+            19 значений <code>yclid</code> и 17 значений <code>ClientID</code> с совпадением алгоритма Луна, 30 комментариев с ПДн внутри текста и 120 безопасных комментариев; контрольная чистая выручка <code>15 449 875,00 ₽</code>)
+            и <code>synthetic_1c_multisheet.xlsx</code> (видимые листы <code>Оплаты1С</code> на 90 строк с объединённым титулом 1С и <code>Возвраты1С</code> на 15 строк + <strong>скрытый лист</strong> <code>СлужебныйРегистрПДн</code> на 25 строк / 125 ячеек ПДн; чистая выручка <code>11 677 875,00 ₽</code>).
+          </p>
+        </div>
+
+        <div class="bezel" data-reveal>
+          <div class="bezel-core">
+            <h3>Сводная таблица измерений (реальный вывод прогона)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Инструмент, версия и класс испытания</th>
+                    <th>Структурные ПДн CRM (600 яч.) / 1С (390 яч.)</th>
+                    <th>ПДн в комментариях CRM (30) / 1С (15)</th>
+                    <th>Скрытый лист XLSX (125 яч. ПДн)</th>
+                    <th>Ложные срабатывания (CRM / 1С)</th>
+                    <th>Склейка повторов CRM (40 класт.) / CRM↔1С (90 док.)</th>
+                    <th>Сходимость выручки Δ ₽ (CRM / 1С)</th>
+                    <th>Время на CPU</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Трансграничный монстр v1.6.0</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Готовый скрипт продукта из исходников (commit <code>28fba21</code>, 0 пакетов)</span></td>
+                    <td><strong>100,0%</strong> (0 пропусков) /<br><strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>100,0%</strong> (0 пропусков) /<br><strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>100,0%</strong> заблокировано (0 утечек, скрытый лист не экспортирован)</td>
+                    <td><strong>0</strong> из 1 350 яч. /<br><strong>0</strong> из 405 яч.</td>
+                    <td><strong>100,0%</strong> (40/40) /<br><strong>100,0%</strong> (90/90)</td>
+                    <td><code>0,00 ₽</code> /<br><code>0,00 ₽</code></td>
+                    <td><strong>42,67 мс</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(26,53 + 16,13 мс)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Трансграничный монстр v1.5.3</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Код стабильного бинарного релиза (tag <code>v1.5.3</code>, commit <code>913fe76</code>)</span></td>
+                    <td><strong>100,0%</strong> (0 пропусков) /<br><strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>100,0%</strong> (0 пропусков) /<br><strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>100,0%</strong> заблокировано (0 утечек)</td>
+                    <td><strong>300</strong> в CRM (сброшены колонки <code>yclid</code> и <code>ClientID</code> из-за Луна) / <strong>405</strong> в 1С (титул 1С принят за 1-кол. шапку)</td>
+                    <td><strong>100,0%</strong> (40/40 в CRM) /<br><strong>0,0%</strong> (0/90 в 1С)</td>
+                    <td><code>0,00 ₽</code> в CRM /<br><code>−11 677 875,00 ₽</code> в 1С</td>
+                    <td><strong>33,71 мс</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(25,65 + 8,06 мс)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Колоночное маскирование (класс MaskSheet)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Детерминированный скрипт SHA-256 выбранных колонок (<code>openpyxl 3.1.5</code>; браузерный UI MaskSheet не запускался)</span></td>
+                    <td><strong>100,0%</strong> (0 пропусков) /<br><strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>0,0%</strong> (<strong>30 утечек</strong>) /<br><strong>0,0%</strong> (<strong>15 утечек</strong>)</td>
+                    <td><strong>0,0%</strong> (<strong>125 утечек</strong> — скрытый лист остался внутри <code>.xlsx</code>)</td>
+                    <td><strong>0</strong> /<br><strong>0</strong></td>
+                    <td><strong>0,0%</strong> (0/40 кластеров — разные строки телефона дают разный хеш) / <strong>16,67%</strong> (15/90)</td>
+                    <td><code>0,00 ₽</code> /<br><code>0,00 ₽</code></td>
+                    <td><strong>26,03 мс</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(2,62 + 23,41 мс)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Microsoft Presidio 2.2.366 (RU-профиль)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Открытый SDK (<code>presidio-analyzer 2.2.366</code>, <code>spacy 3.8.18</code>, <code>ru_core_news_sm 3.8.0</code>, <code>phonenumbers 9.0.45</code> + обёртка ячеек)</span></td>
+                    <td><strong>86,0%</strong> (<strong>84 пропуска</strong> фамилий вида <code>Зайцев &lt;PERSON&gt;</code>) / <strong>84,62%</strong> (<strong>60 пропусков</strong>)</td>
+                    <td><strong>80,0%</strong> (<strong>6 пропусков</strong>: карты МИР <code>2202…</code> и ФИО) / <strong>100,0%</strong> (0 пропусков)</td>
+                    <td><strong>77,6%</strong> при принудительном обходе всех листов (<strong>28 пропусков</strong>: фамилии и карты МИР <code>2200…</code>); без обхода SDK <code>.xlsx</code> не читает</td>
+                    <td><strong>14</strong> ложных замен в 120 безопасных комментариях (<code>&lt;PERSON&gt;</code> на названиях) / <strong>0</strong> на суммах</td>
+                    <td><strong>0,0%</strong> (0/40) /<br><strong>0,0%</strong> (0/90) — оператор <code>hash</code> хеширует сырую подстроку без канонизации номера</td>
+                    <td><code>0,00 ₽</code> /<br><code>0,00 ₽</code></td>
+                    <td><strong>8 476,14 мс</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(5 533,48 + 2 942,65 мс; + 1 512,92 мс старт spaCy)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="color:var(--ink-muted);font-size:0.88rem;margin:1rem 0 0;">
+              <strong>Не запускалось в данном прогоне:</strong> (1) браузерный интерфейс <a href="https://masksheet.katasuke-web.com/en/">MaskSheet</a> (в headless Linux CLI оценена воспроизводимая колоночная модель того же класса); (2) внешние обработки внутри клиента «1С:Предприятие» (платформа 1С на сервере не установлена). Исходная документация Presidio по языкам: <a href="https://github.com/data-privacy-stack/presidio">data-privacy-stack/presidio</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bezel span-7" data-reveal>
+            <div class="bezel-core">
+              <h3>Скачать файлы бенчмарка и повторить расчёт</h3>
+              <p style="color:var(--ink-muted);">
+                Все синтетические входные таблицы, эталон разметки, конфиг Presidio и подписанный SHA-256 протокол лежат в открытом каталоге <code>/benchmarks/monstr/</code>:
+              </p>
+              <ul class="clean-list">
+                <li><a href="/benchmarks/monstr/synthetic_crm_deals.csv"><code>synthetic_crm_deals.csv</code></a> — 150 синтетических сделок CRM (<code>SHA-256: 63824801ae702446…</code>)</li>
+                <li><a href="/benchmarks/monstr/synthetic_1c_multisheet.xlsx"><code>synthetic_1c_multisheet.xlsx</code></a> — 3-листовой отчёт 1С со скрытым листом (<code>SHA-256: 6b416a20b1b3d1ec…</code>)</li>
+                <li><a href="/benchmarks/monstr/ground_truth.json"><code>ground_truth.json</code></a> — эталон ПДн, кластеров покупателей и сумм выручки</li>
+                <li><a href="/benchmarks/monstr/presidio_ru_config.json"><code>presidio_ru_config.json</code></a> — открытый профиль распознавателей Microsoft Presidio RU</li>
+                <li><a href="/benchmarks/monstr/generate_synthetic_dataset.py"><code>generate_synthetic_dataset.py</code></a> и <a href="/benchmarks/monstr/evaluate_monstr_benchmark.py"><code>evaluate_monstr_benchmark.py</code></a> — генератор и скрипт оценки</li>
+                <li><a href="/benchmarks/monstr/results.json"><code>results.json</code></a> и <a href="/benchmarks/monstr/README.md"><code>README.md</code></a> — полный машиночитаемый протокол прогона</li>
+                <li><a href="/schema/mrm-passport-v1.schema.json"><code>mrm-passport-v1.schema.json</code></a> — JSON Schema паспорта <code>mrm.prep.v1</code></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bezel span-5" data-reveal>
+            <div class="bezel-core">
+              <h3>Хранение ключа, свободный текст и границы 152-ФЗ</h3>
+              <ul class="clean-list">
+                <li><strong>Локальная соль HMAC:</strong> генерируется один раз (256 бит, права <code>0600</code> в <code>~/.config/TransgranMonstr/salt.txt</code>, <code>%APPDATA%</code> или <code>~/Library/Application Support</code>) и никогда не записывается в выходной CSV или <code>.mrm.json</code> — наружу публикуется только 8-символьный <code>key_fingerprint</code>.</li>
+                <li><strong>Свободный текст и редкие поля:</strong> в таблицах колонки комментариев и примечаний удаляются целиком; в режиме стенограмм звонков маскируются телефоны, почты, карты, СНИЛС и ФИО с отчеством/инициалами, однако одиночные разговорные имена без отчества («Аня обещала перезвонить») и редкие косвенные сочетания полей требуют ручной выборочной проверки перед передачей.</li>
+                <li><strong>Правовая граница:</strong> псевдонимизация с существующим у оператора ключом снижает риск раскрытия контактов при работе с внешним ИИ, но сама по себе не выводит данные из-под 152-ФЗ. Перед передачей оцените конкретный сценарий с ответственным за обработку ПДн по <a href="https://www.consultant.ru/document/Cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/">ст. 3</a>, <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/e4ebbe1780de623c7cf32a59ca82a7bb523a25dd/">ст. 12</a>, <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/cbf4e15b7c330f9372e876cdf2bc928bad7950ef/">ч. 5 ст. 18 152-ФЗ</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_511184/">Приказу РКН № 140</a>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -152,7 +256,7 @@ python3 monstr.py ./crm_deals.xlsx --out ./clean/
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
         <p style="margin:0 0 0.8rem;max-width:44ch;">
-          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          Технический индекс репозиториев, JSON-схем, CLI-контрактов и воспроизводимых бенчмарков экосистемы
           <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
           Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
         </p>
@@ -163,22 +267,22 @@ python3 monstr.py ./crm_deals.xlsx --out ./clean/
       <div>
         <strong>Первоисточник на kurzemnek.ru</strong>
         <ul class="footer-links">
+          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр — скачать Windows / macOS</a></li>
+          <li><a href="https://kurzemnek.ru/cases/transgran-monstr">Кейс Трансграничного монстра и 152-ФЗ</a></li>
           <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
-          <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
-          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
           <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
-          <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
-          <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
+          <li><a href="https://kurzemnek.ru/tools/romi">Калькулятор ROMI и ROAS</a></li>
+          <li><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL</a></li>
         </ul>
       </div>
       <div>
-        <strong>Репозитории и схемы</strong>
+        <strong>Репозитории, схемы и бенчмарки</strong>
         <ul class="footer-links">
-          <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
           <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
-          <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>
-          <li><a href="https://github.com/kurzemnek/yandex-direct-api-docs">kurzemnek/yandex-direct-api-docs</a></li>
+          <li><a href="/benchmarks/monstr/results.json">benchmarks/monstr/results.json</a></li>
+          <li><a href="/benchmarks/monstr/evaluate_monstr_benchmark.py">evaluate_monstr_benchmark.py</a></li>
           <li><a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a></li>
+          <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>
           <li><a href="/schema/ushastik-call-metrics-v1.schema.json">ushastik-call-metrics-v1.schema.json</a></li>
         </ul>
       </div>

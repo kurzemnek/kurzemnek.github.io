@@ -1,0 +1,1962 @@
+{
+  "dataset_notice": "СИНТЕТИЧЕСКИЙ УЧЕБНЫЙ НАБОР (ДОПУЩЕНИЕ), 0 РЕАЛЬНЫХ ПДн",
+  "seed": 20261209,
+  "files": {
+    "crm_csv": {
+      "filename": "synthetic_crm_deals.csv",
+      "sha256": "63824801ae702446758d9e8dc603e7c1eb28376d25bf35aa808242290861c5d1",
+      "rows": 150,
+      "columns": [
+        "deal_id",
+        "created_at",
+        "Покупатель ФИО",
+        "Телефон",
+        "E-mail",
+        "ИНН плательщика",
+        "yclid",
+        "ClientID",
+        "utm_source",
+        "utm_campaign",
+        "Статус сделки",
+        "Сумма оплаты, руб.",
+        "Сумма возврата, руб.",
+        "Комментарий менеджера"
+      ],
+      "unique_buyers": 60,
+      "repeat_buyers_count": 40,
+      "structured_pii_cells_total": 600,
+      "embedded_comment_pii_rows": 30,
+      "safe_comment_rows": 120,
+      "luhn_matching_yclids_count": 19,
+      "luhn_matching_client_ids_count": 17,
+      "control_sums": {
+        "gross_paid_rub": "18212500.00",
+        "refunds_rub": "2762625.00",
+        "net_revenue_rub": "15449875.00"
+      }
+    },
+    "xlsx_1c": {
+      "filename": "synthetic_1c_multisheet.xlsx",
+      "sha256": "6b416a20b1b3d1ec7ebd6737111df92c24b2984e98a6560a69dd09c8d130dd69",
+      "sheets": [
+        {
+          "title": "Оплаты1С",
+          "state": "visible",
+          "data_rows": 90,
+          "merged_banner_rows": 2
+        },
+        {
+          "title": "Возвраты1С",
+          "state": "visible",
+          "data_rows": 15,
+          "merged_banner_rows": 1
+        },
+        {
+          "title": "СлужебныйРегистрПДн",
+          "state": "hidden",
+          "data_rows": 25,
+          "pii_cells": 125
+        }
+      ],
+      "visible_structured_pii_cells": 390,
+      "visible_embedded_note_pii_rows": 15,
+      "hidden_sheet_pii_cells": 125,
+      "control_sums": {
+        "paid_rub": "13378500.00",
+        "refunds_rub": "1700625.00",
+        "net_revenue_rub": "11677875.00"
+      }
+    }
+  },
+  "buyers": [
+    {
+      "buyer_id": "BUYER_01",
+      "fio_full": "Соколов Дмитрий Павлович",
+      "fio_initials": "Соколов Д.П.",
+      "phone_canon10": "9991109871",
+      "email_canon": "synthetic.buyer01@example.com",
+      "email_mixed": "Synthetic.Buyer01@example.com",
+      "inn": "501110079104"
+    },
+    {
+      "buyer_id": "BUYER_02",
+      "fio_full": "Морозова Татьяна Викторовна",
+      "fio_initials": "Морозова Т.В.",
+      "phone_canon10": "9991119742",
+      "email_canon": "synthetic.buyer02@example.com",
+      "email_mixed": "Synthetic.Buyer02@example.com",
+      "inn": "771210158279"
+    },
+    {
+      "buyer_id": "BUYER_03",
+      "fio_full": "Волков Алексей Павлович",
+      "fio_initials": "Волков А.П.",
+      "phone_canon10": "9991129613",
+      "email_canon": "synthetic.buyer03@example.com",
+      "email_mixed": "Synthetic.Buyer03@example.com",
+      "inn": "501310237333"
+    },
+    {
+      "buyer_id": "BUYER_04",
+      "fio_full": "Лебедева Полина Викторовна",
+      "fio_initials": "Лебедева П.В.",
+      "phone_canon10": "9991139484",
+      "email_canon": "synthetic.buyer04@example.com",
+      "email_mixed": "Synthetic.Buyer04@example.com",
+      "inn": "771410316405"
+    },
+    {
+      "buyer_id": "BUYER_05",
+      "fio_full": "Козлов Артём Павлович",
+      "fio_initials": "Козлов А.П.",
+      "phone_canon10": "9991149355",
+      "email_canon": "synthetic.buyer05@example.com",
+      "email_mixed": "Synthetic.Buyer05@example.com",
+      "inn": "501510395552"
+    },
+    {
+      "buyer_id": "BUYER_06",
+      "fio_full": "Новикова Мария Викторовна",
+      "fio_initials": "Новикова М.В.",
+      "phone_canon10": "9991159226",
+      "email_canon": "synthetic.buyer06@example.com",
+      "email_mixed": "Synthetic.Buyer06@example.com",
+      "inn": "771610474624"
+    },
+    {
+      "buyer_id": "BUYER_07",
+      "fio_full": "Зайцев Павел Павлович",
+      "fio_initials": "Зайцев П.П.",
+      "phone_canon10": "9991169097",
+      "email_canon": "synthetic.buyer07@example.com",
+      "email_mixed": "Synthetic.Buyer07@example.com",
+      "inn": "501710553799"
+    },
+    {
+      "buyer_id": "BUYER_08",
+      "fio_full": "Семёнова Юлия Викторовна",
+      "fio_initials": "Семёнова Ю.В.",
+      "phone_canon10": "9991178968",
+      "email_canon": "synthetic.buyer08@example.com",
+      "email_mixed": "Synthetic.Buyer08@example.com",
+      "inn": "771810632860"
+    },
+    {
+      "buyer_id": "BUYER_09",
+      "fio_full": "Семёнов Олег Павлович",
+      "fio_initials": "Семёнов О.П.",
+      "phone_canon10": "9991188839",
+      "email_canon": "synthetic.buyer09@example.com",
+      "email_mixed": "Synthetic.Buyer09@example.com",
+      "inn": "501910711925"
+    },
+    {
+      "buyer_id": "BUYER_10",
+      "fio_full": "Виноградова Елена Викторовна",
+      "fio_initials": "Виноградова Е.В.",
+      "phone_canon10": "9991198710",
+      "email_canon": "synthetic.buyer10@example.com",
+      "email_mixed": "Synthetic.Buyer10@example.com",
+      "inn": "772010791038"
+    },
+    {
+      "buyer_id": "BUYER_11",
+      "fio_full": "Виноградов Дмитрий Павлович",
+      "fio_initials": "Виноградов Д.П.",
+      "phone_canon10": "9991208581",
+      "email_canon": "synthetic.buyer11@example.com",
+      "email_mixed": "Synthetic.Buyer11@example.com",
+      "inn": "502110870100"
+    },
+    {
+      "buyer_id": "BUYER_12",
+      "fio_full": "Воробьёва Татьяна Викторовна",
+      "fio_initials": "Воробьёва Т.В.",
+      "phone_canon10": "9991218452",
+      "email_canon": "synthetic.buyer12@example.com",
+      "email_mixed": "Synthetic.Buyer12@example.com",
+      "inn": "772210949280"
+    },
+    {
+      "buyer_id": "BUYER_13",
+      "fio_full": "Воробьёв Алексей Павлович",
+      "fio_initials": "Воробьёв А.П.",
+      "phone_canon10": "9991228323",
+      "email_canon": "synthetic.buyer13@example.com",
+      "email_mixed": "Synthetic.Buyer13@example.com",
+      "inn": "502311028373"
+    },
+    {
+      "buyer_id": "BUYER_14",
+      "fio_full": "Михайлова Полина Викторовна",
+      "fio_initials": "Михайлова П.В.",
+      "phone_canon10": "9991238194",
+      "email_canon": "synthetic.buyer14@example.com",
+      "email_mixed": "Synthetic.Buyer14@example.com",
+      "inn": "772411107445"
+    },
+    {
+      "buyer_id": "BUYER_15",
+      "fio_full": "Михайлов Артём Павлович",
+      "fio_initials": "Михайлов А.П.",
+      "phone_canon10": "9991248065",
+      "email_canon": "synthetic.buyer15@example.com",
+      "email_mixed": "Synthetic.Buyer15@example.com",
+      "inn": "502511186592"
+    },
+    {
+      "buyer_id": "BUYER_16",
+      "fio_full": "Тарасова Мария Викторовна",
+      "fio_initials": "Тарасова М.В.",
+      "phone_canon10": "9991257936",
+      "email_canon": "synthetic.buyer16@example.com",
+      "email_mixed": "Synthetic.Buyer16@example.com",
+      "inn": "772611265664"
+    },
+    {
+      "buyer_id": "BUYER_17",
+      "fio_full": "Тарасов Павел Павлович",
+      "fio_initials": "Тарасов П.П.",
+      "phone_canon10": "9991267807",
+      "email_canon": "synthetic.buyer17@example.com",
+      "email_mixed": "Synthetic.Buyer17@example.com",
+      "inn": "502711344729"
+    },
+    {
+      "buyer_id": "BUYER_18",
+      "fio_full": "Комарова Юлия Викторовна",
+      "fio_initials": "Комарова Ю.В.",
+      "phone_canon10": "9991277678",
+      "email_canon": "synthetic.buyer18@example.com",
+      "email_mixed": "Synthetic.Buyer18@example.com",
+      "inn": "772811423808"
+    },
+    {
+      "buyer_id": "BUYER_19",
+      "fio_full": "Комаров Олег Павлович",
+      "fio_initials": "Комаров О.П.",
+      "phone_canon10": "9991287549",
+      "email_canon": "synthetic.buyer19@example.com",
+      "email_mixed": "Synthetic.Buyer19@example.com",
+      "inn": "502911502965"
+    },
+    {
+      "buyer_id": "BUYER_20",
+      "fio_full": "Киселёва Елена Викторовна",
+      "fio_initials": "Киселёва Е.В.",
+      "phone_canon10": "9991297420",
+      "email_canon": "synthetic.buyer20@example.com",
+      "email_mixed": "Synthetic.Buyer20@example.com",
+      "inn": "773011582078"
+    },
+    {
+      "buyer_id": "BUYER_21",
+      "fio_full": "Киселёв Дмитрий Павлович",
+      "fio_initials": "Киселёв Д.П.",
+      "phone_canon10": "9991307291",
+      "email_canon": "synthetic.buyer21@example.com",
+      "email_mixed": "Synthetic.Buyer21@example.com",
+      "inn": "503111661132"
+    },
+    {
+      "buyer_id": "BUYER_22",
+      "fio_full": "Андреева Татьяна Викторовна",
+      "fio_initials": "Андреева Т.В.",
+      "phone_canon10": "9991317162",
+      "email_canon": "synthetic.buyer22@example.com",
+      "email_mixed": "Synthetic.Buyer22@example.com",
+      "inn": "773211740204"
+    },
+    {
+      "buyer_id": "BUYER_23",
+      "fio_full": "Андреев Алексей Павлович",
+      "fio_initials": "Андреев А.П.",
+      "phone_canon10": "9991327033",
+      "email_canon": "synthetic.buyer23@example.com",
+      "email_mixed": "Synthetic.Buyer23@example.com",
+      "inn": "503311819384"
+    },
+    {
+      "buyer_id": "BUYER_24",
+      "fio_full": "Ильина Полина Викторовна",
+      "fio_initials": "Ильина П.В.",
+      "phone_canon10": "9991336904",
+      "email_canon": "synthetic.buyer24@example.com",
+      "email_mixed": "Synthetic.Buyer24@example.com",
+      "inn": "773411898439"
+    },
+    {
+      "buyer_id": "BUYER_25",
+      "fio_full": "Ильин Артём Павлович",
+      "fio_initials": "Ильин А.П.",
+      "phone_canon10": "9991346775",
+      "email_canon": "synthetic.buyer25@example.com",
+      "email_mixed": "Synthetic.Buyer25@example.com",
+      "inn": "503511977500"
+    },
+    {
+      "buyer_id": "BUYER_26",
+      "fio_full": "Титова Мария Викторовна",
+      "fio_initials": "Титова М.В.",
+      "phone_canon10": "9991356646",
+      "email_canon": "synthetic.buyer26@example.com",
+      "email_mixed": "Synthetic.Buyer26@example.com",
+      "inn": "773612056601"
+    },
+    {
+      "buyer_id": "BUYER_27",
+      "fio_full": "Титов Павел Павлович",
+      "fio_initials": "Титов П.П.",
+      "phone_canon10": "9991366517",
+      "email_canon": "synthetic.buyer27@example.com",
+      "email_mixed": "Synthetic.Buyer27@example.com",
+      "inn": "503712135769"
+    },
+    {
+      "buyer_id": "BUYER_28",
+      "fio_full": "Кудрявцева Юлия Викторовна",
+      "fio_initials": "Кудрявцева Ю.В.",
+      "phone_canon10": "9991376388",
+      "email_canon": "synthetic.buyer28@example.com",
+      "email_mixed": "Synthetic.Buyer28@example.com",
+      "inn": "773812214830"
+    },
+    {
+      "buyer_id": "BUYER_29",
+      "fio_full": "Кудрявцев Олег Павлович",
+      "fio_initials": "Кудрявцев О.П.",
+      "phone_canon10": "9991386259",
+      "email_canon": "synthetic.buyer29@example.com",
+      "email_mixed": "Synthetic.Buyer29@example.com",
+      "inn": "503912293988"
+    },
+    {
+      "buyer_id": "BUYER_30",
+      "fio_full": "Мельникова Елена Викторовна",
+      "fio_initials": "Мельникова Е.В.",
+      "phone_canon10": "9991396130",
+      "email_canon": "synthetic.buyer30@example.com",
+      "email_mixed": "Synthetic.Buyer30@example.com",
+      "inn": "774012373008"
+    },
+    {
+      "buyer_id": "BUYER_31",
+      "fio_full": "Соколов Дмитрий Павлович",
+      "fio_initials": "Соколов Д.П.",
+      "phone_canon10": "9991406001",
+      "email_canon": "synthetic.buyer31@example.com",
+      "email_mixed": "Synthetic.Buyer31@example.com",
+      "inn": "504112452172"
+    },
+    {
+      "buyer_id": "BUYER_32",
+      "fio_full": "Морозова Татьяна Викторовна",
+      "fio_initials": "Морозова Т.В.",
+      "phone_canon10": "9991415872",
+      "email_canon": "synthetic.buyer32@example.com",
+      "email_mixed": "Synthetic.Buyer32@example.com",
+      "inn": "774212531244"
+    },
+    {
+      "buyer_id": "BUYER_33",
+      "fio_full": "Волков Алексей Павлович",
+      "fio_initials": "Волков А.П.",
+      "phone_canon10": "9991425743",
+      "email_canon": "synthetic.buyer33@example.com",
+      "email_mixed": "Synthetic.Buyer33@example.com",
+      "inn": "504312610309"
+    },
+    {
+      "buyer_id": "BUYER_34",
+      "fio_full": "Лебедева Полина Викторовна",
+      "fio_initials": "Лебедева П.В.",
+      "phone_canon10": "9991435614",
+      "email_canon": "synthetic.buyer34@example.com",
+      "email_mixed": "Synthetic.Buyer34@example.com",
+      "inn": "774412689479"
+    },
+    {
+      "buyer_id": "BUYER_35",
+      "fio_full": "Козлов Артём Павлович",
+      "fio_initials": "Козлов А.П.",
+      "phone_canon10": "9991445485",
+      "email_canon": "synthetic.buyer35@example.com",
+      "email_mixed": "Synthetic.Buyer35@example.com",
+      "inn": "504512768533"
+    },
+    {
+      "buyer_id": "BUYER_36",
+      "fio_full": "Новикова Мария Викторовна",
+      "fio_initials": "Новикова М.В.",
+      "phone_canon10": "9991455356",
+      "email_canon": "synthetic.buyer36@example.com",
+      "email_mixed": "Synthetic.Buyer36@example.com",
+      "inn": "774612847605"
+    },
+    {
+      "buyer_id": "BUYER_37",
+      "fio_full": "Зайцев Павел Павлович",
+      "fio_initials": "Зайцев П.П.",
+      "phone_canon10": "9991465227",
+      "email_canon": "synthetic.buyer37@example.com",
+      "email_mixed": "Synthetic.Buyer37@example.com",
+      "inn": "504712926770"
+    },
+    {
+      "buyer_id": "BUYER_38",
+      "fio_full": "Семёнова Юлия Викторовна",
+      "fio_initials": "Семёнова Ю.В.",
+      "phone_canon10": "9991475098",
+      "email_canon": "synthetic.buyer38@example.com",
+      "email_mixed": "Synthetic.Buyer38@example.com",
+      "inn": "774813005870"
+    },
+    {
+      "buyer_id": "BUYER_39",
+      "fio_full": "Семёнов Олег Павлович",
+      "fio_initials": "Семёнов О.П.",
+      "phone_canon10": "9991484969",
+      "email_canon": "synthetic.buyer39@example.com",
+      "email_mixed": "Synthetic.Buyer39@example.com",
+      "inn": "501013084998"
+    },
+    {
+      "buyer_id": "BUYER_40",
+      "fio_full": "Виноградова Елена Викторовна",
+      "fio_initials": "Виноградова Е.В.",
+      "phone_canon10": "9991494840",
+      "email_canon": "synthetic.buyer40@example.com",
+      "email_mixed": "Synthetic.Buyer40@example.com",
+      "inn": "771113164090"
+    },
+    {
+      "buyer_id": "BUYER_41",
+      "fio_full": "Виноградов Дмитрий Павлович",
+      "fio_initials": "Виноградов Д.П.",
+      "phone_canon10": "9991504711",
+      "email_canon": "synthetic.buyer41@example.com",
+      "email_mixed": "Synthetic.Buyer41@example.com",
+      "inn": "501213243155"
+    },
+    {
+      "buyer_id": "BUYER_42",
+      "fio_full": "Воробьёва Татьяна Викторовна",
+      "fio_initials": "Воробьёва Т.В.",
+      "phone_canon10": "9991514582",
+      "email_canon": "synthetic.buyer42@example.com",
+      "email_mixed": "Synthetic.Buyer42@example.com",
+      "inn": "771313322227"
+    },
+    {
+      "buyer_id": "BUYER_43",
+      "fio_full": "Воробьёв Алексей Павлович",
+      "fio_initials": "Воробьёв А.П.",
+      "phone_canon10": "9991524453",
+      "email_canon": "synthetic.buyer43@example.com",
+      "email_mixed": "Synthetic.Buyer43@example.com",
+      "inn": "501413401391"
+    },
+    {
+      "buyer_id": "BUYER_44",
+      "fio_full": "Михайлова Полина Викторовна",
+      "fio_initials": "Михайлова П.В.",
+      "phone_canon10": "9991534324",
+      "email_canon": "synthetic.buyer44@example.com",
+      "email_mixed": "Synthetic.Buyer44@example.com",
+      "inn": "771513480446"
+    },
+    {
+      "buyer_id": "BUYER_45",
+      "fio_full": "Михайлов Артём Павлович",
+      "fio_initials": "Михайлов А.П.",
+      "phone_canon10": "9991544195",
+      "email_canon": "synthetic.buyer45@example.com",
+      "email_mixed": "Synthetic.Buyer45@example.com",
+      "inn": "501613559516"
+    },
+    {
+      "buyer_id": "BUYER_46",
+      "fio_full": "Тарасова Мария Викторовна",
+      "fio_initials": "Тарасова М.В.",
+      "phone_canon10": "9991554066",
+      "email_canon": "synthetic.buyer46@example.com",
+      "email_mixed": "Synthetic.Buyer46@example.com",
+      "inn": "771713638698"
+    },
+    {
+      "buyer_id": "BUYER_47",
+      "fio_full": "Тарасов Павел Павлович",
+      "fio_initials": "Тарасов П.П.",
+      "phone_canon10": "9991563937",
+      "email_canon": "synthetic.buyer47@example.com",
+      "email_mixed": "Synthetic.Buyer47@example.com",
+      "inn": "501813717752"
+    },
+    {
+      "buyer_id": "BUYER_48",
+      "fio_full": "Комарова Юлия Викторовна",
+      "fio_initials": "Комарова Ю.В.",
+      "phone_canon10": "9991573808",
+      "email_canon": "synthetic.buyer48@example.com",
+      "email_mixed": "Synthetic.Buyer48@example.com",
+      "inn": "771913796807"
+    },
+    {
+      "buyer_id": "BUYER_49",
+      "fio_full": "Комаров Олег Павлович",
+      "fio_initials": "Комаров О.П.",
+      "phone_canon10": "9991583679",
+      "email_canon": "synthetic.buyer49@example.com",
+      "email_mixed": "Synthetic.Buyer49@example.com",
+      "inn": "502013875906"
+    },
+    {
+      "buyer_id": "BUYER_50",
+      "fio_full": "Киселёва Елена Викторовна",
+      "fio_initials": "Киселёва Е.В.",
+      "phone_canon10": "9991593550",
+      "email_canon": "synthetic.buyer50@example.com",
+      "email_mixed": "Synthetic.Buyer50@example.com",
+      "inn": "772113955009"
+    },
+    {
+      "buyer_id": "BUYER_51",
+      "fio_full": "Киселёв Дмитрий Павлович",
+      "fio_initials": "Киселёв Д.П.",
+      "phone_canon10": "9991603421",
+      "email_canon": "synthetic.buyer51@example.com",
+      "email_mixed": "Synthetic.Buyer51@example.com",
+      "inn": "502214034195"
+    },
+    {
+      "buyer_id": "BUYER_52",
+      "fio_full": "Андреева Татьяна Викторовна",
+      "fio_initials": "Андреева Т.В.",
+      "phone_canon10": "9991613292",
+      "email_canon": "synthetic.buyer52@example.com",
+      "email_mixed": "Synthetic.Buyer52@example.com",
+      "inn": "772314113267"
+    },
+    {
+      "buyer_id": "BUYER_53",
+      "fio_full": "Андреев Алексей Павлович",
+      "fio_initials": "Андреев А.П.",
+      "phone_canon10": "9991623163",
+      "email_canon": "synthetic.buyer53@example.com",
+      "email_mixed": "Synthetic.Buyer53@example.com",
+      "inn": "502414192304"
+    },
+    {
+      "buyer_id": "BUYER_54",
+      "fio_full": "Ильина Полина Викторовна",
+      "fio_initials": "Ильина П.В.",
+      "phone_canon10": "9991633034",
+      "email_canon": "synthetic.buyer54@example.com",
+      "email_mixed": "Synthetic.Buyer54@example.com",
+      "inn": "772514271486"
+    },
+    {
+      "buyer_id": "BUYER_55",
+      "fio_full": "Ильин Артём Павлович",
+      "fio_initials": "Ильин А.П.",
+      "phone_canon10": "9991642905",
+      "email_canon": "synthetic.buyer55@example.com",
+      "email_mixed": "Synthetic.Buyer55@example.com",
+      "inn": "502614350540"
+    },
+    {
+      "buyer_id": "BUYER_56",
+      "fio_full": "Титова Мария Викторовна",
+      "fio_initials": "Титова М.В.",
+      "phone_canon10": "9991652776",
+      "email_canon": "synthetic.buyer56@example.com",
+      "email_mixed": "Synthetic.Buyer56@example.com",
+      "inn": "772714429628"
+    },
+    {
+      "buyer_id": "BUYER_57",
+      "fio_full": "Титов Павел Павлович",
+      "fio_initials": "Титов П.П.",
+      "phone_canon10": "9991662647",
+      "email_canon": "synthetic.buyer57@example.com",
+      "email_mixed": "Synthetic.Buyer57@example.com",
+      "inn": "502814508792"
+    },
+    {
+      "buyer_id": "BUYER_58",
+      "fio_full": "Кудрявцева Юлия Викторовна",
+      "fio_initials": "Кудрявцева Ю.В.",
+      "phone_canon10": "9991672518",
+      "email_canon": "synthetic.buyer58@example.com",
+      "email_mixed": "Synthetic.Buyer58@example.com",
+      "inn": "772914587847"
+    },
+    {
+      "buyer_id": "BUYER_59",
+      "fio_full": "Кудрявцев Олег Павлович",
+      "fio_initials": "Кудрявцев О.П.",
+      "phone_canon10": "9991682389",
+      "email_canon": "synthetic.buyer59@example.com",
+      "email_mixed": "Synthetic.Buyer59@example.com",
+      "inn": "503014666939"
+    },
+    {
+      "buyer_id": "BUYER_60",
+      "fio_full": "Мельникова Елена Викторовна",
+      "fio_initials": "Мельникова Е.В.",
+      "phone_canon10": "9991692260",
+      "email_canon": "synthetic.buyer60@example.com",
+      "email_mixed": "Synthetic.Buyer60@example.com",
+      "inn": "773114746031"
+    }
+  ],
+  "repeat_buyer_clusters": {
+    "BUYER_21": {
+      "phone_canon10": "9991307291",
+      "email_canon": "synthetic.buyer21@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1079",
+        "CRM-2026-1088",
+        "CRM-2026-1107"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 130-72-91",
+        "8-999-130-72-91",
+        "79991307291"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0066",
+        "ПКО-2026-0074",
+        "ПКО-2026-0090"
+      ]
+    },
+    "BUYER_22": {
+      "phone_canon10": "9991317162",
+      "email_canon": "synthetic.buyer22@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1035",
+        "CRM-2026-1069",
+        "CRM-2026-1100"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 131-71-62",
+        "8-999-131-71-62",
+        "79991317162"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0030",
+        "ПКО-2026-0058",
+        "ПКО-2026-0084"
+      ]
+    },
+    "BUYER_23": {
+      "phone_canon10": "9991327033",
+      "email_canon": "synthetic.buyer23@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1010",
+        "CRM-2026-1033",
+        "CRM-2026-1113"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 132-70-33",
+        "8-999-132-70-33",
+        "79991327033"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0009",
+        "ПКО-2026-0028"
+      ]
+    },
+    "BUYER_24": {
+      "phone_canon10": "9991336904",
+      "email_canon": "synthetic.buyer24@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1016",
+        "CRM-2026-1052",
+        "CRM-2026-1126"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 133-69-04",
+        "8-999-133-69-04",
+        "79991336904"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0014",
+        "ПКО-2026-0044"
+      ]
+    },
+    "BUYER_25": {
+      "phone_canon10": "9991346775",
+      "email_canon": "synthetic.buyer25@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1021",
+        "CRM-2026-1036",
+        "CRM-2026-1081"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 134-67-75",
+        "8-999-134-67-75",
+        "79991346775"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0018",
+        "ПКО-2026-0068"
+      ]
+    },
+    "BUYER_26": {
+      "phone_canon10": "9991356646",
+      "email_canon": "synthetic.buyer26@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1009",
+        "CRM-2026-1085",
+        "CRM-2026-1092"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 135-66-46",
+        "8-999-135-66-46",
+        "79991356646"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0008",
+        "ПКО-2026-0071",
+        "ПКО-2026-0077"
+      ]
+    },
+    "BUYER_27": {
+      "phone_canon10": "9991366517",
+      "email_canon": "synthetic.buyer27@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1070",
+        "CRM-2026-1111",
+        "CRM-2026-1138"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 136-65-17",
+        "8-999-136-65-17",
+        "79991366517"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0059"
+      ]
+    },
+    "BUYER_28": {
+      "phone_canon10": "9991376388",
+      "email_canon": "synthetic.buyer28@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1005",
+        "CRM-2026-1065",
+        "CRM-2026-1098"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 137-63-88",
+        "8-999-137-63-88",
+        "79991376388"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0005",
+        "ПКО-2026-0055",
+        "ПКО-2026-0082"
+      ]
+    },
+    "BUYER_29": {
+      "phone_canon10": "9991386259",
+      "email_canon": "synthetic.buyer29@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1074",
+        "CRM-2026-1076",
+        "CRM-2026-1136"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 138-62-59",
+        "8-999-138-62-59",
+        "79991386259"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0062",
+        "ПКО-2026-0064"
+      ]
+    },
+    "BUYER_30": {
+      "phone_canon10": "9991396130",
+      "email_canon": "synthetic.buyer30@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1095",
+        "CRM-2026-1112",
+        "CRM-2026-1142"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 139-61-30",
+        "8-999-139-61-30",
+        "79991396130"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0080"
+      ]
+    },
+    "BUYER_31": {
+      "phone_canon10": "9991406001",
+      "email_canon": "synthetic.buyer31@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1032",
+        "CRM-2026-1043",
+        "CRM-2026-1090"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 140-60-01",
+        "8-999-140-60-01",
+        "79991406001"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0027",
+        "ПКО-2026-0036"
+      ]
+    },
+    "BUYER_32": {
+      "phone_canon10": "9991415872",
+      "email_canon": "synthetic.buyer32@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1020",
+        "CRM-2026-1040",
+        "CRM-2026-1125"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 141-58-72",
+        "8-999-141-58-72",
+        "79991415872"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0017",
+        "ПКО-2026-0034"
+      ]
+    },
+    "BUYER_33": {
+      "phone_canon10": "9991425743",
+      "email_canon": "synthetic.buyer33@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1031",
+        "CRM-2026-1121",
+        "CRM-2026-1140"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 142-57-43",
+        "8-999-142-57-43",
+        "79991425743"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0026"
+      ]
+    },
+    "BUYER_34": {
+      "phone_canon10": "9991435614",
+      "email_canon": "synthetic.buyer34@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1034",
+        "CRM-2026-1072",
+        "CRM-2026-1143"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 143-56-14",
+        "8-999-143-56-14",
+        "79991435614"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0029"
+      ]
+    },
+    "BUYER_35": {
+      "phone_canon10": "9991445485",
+      "email_canon": "synthetic.buyer35@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1041",
+        "CRM-2026-1130",
+        "CRM-2026-1139"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 144-54-85",
+        "8-999-144-54-85",
+        "79991445485"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0035"
+      ]
+    },
+    "BUYER_36": {
+      "phone_canon10": "9991455356",
+      "email_canon": "synthetic.buyer36@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1028",
+        "CRM-2026-1058",
+        "CRM-2026-1137"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 145-53-56",
+        "8-999-145-53-56",
+        "79991455356"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0024",
+        "ПКО-2026-0049"
+      ]
+    },
+    "BUYER_37": {
+      "phone_canon10": "9991465227",
+      "email_canon": "synthetic.buyer37@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1001",
+        "CRM-2026-1128",
+        "CRM-2026-1146"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 146-52-27",
+        "8-999-146-52-27",
+        "79991465227"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0001"
+      ]
+    },
+    "BUYER_38": {
+      "phone_canon10": "9991475098",
+      "email_canon": "synthetic.buyer38@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1061",
+        "CRM-2026-1118",
+        "CRM-2026-1150"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 147-50-98",
+        "8-999-147-50-98",
+        "79991475098"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0051"
+      ]
+    },
+    "BUYER_39": {
+      "phone_canon10": "9991484969",
+      "email_canon": "synthetic.buyer39@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1025",
+        "CRM-2026-1094",
+        "CRM-2026-1117"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 148-49-69",
+        "8-999-148-49-69",
+        "79991484969"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0021",
+        "ПКО-2026-0079"
+      ]
+    },
+    "BUYER_40": {
+      "phone_canon10": "9991494840",
+      "email_canon": "synthetic.buyer40@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1017",
+        "CRM-2026-1024",
+        "CRM-2026-1042"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 149-48-40",
+        "8-999-149-48-40",
+        "79991494840"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0015"
+      ]
+    },
+    "BUYER_41": {
+      "phone_canon10": "9991504711",
+      "email_canon": "synthetic.buyer41@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1045",
+        "CRM-2026-1053",
+        "CRM-2026-1123"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 150-47-11",
+        "8-999-150-47-11",
+        "79991504711"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0038",
+        "ПКО-2026-0045"
+      ]
+    },
+    "BUYER_42": {
+      "phone_canon10": "9991514582",
+      "email_canon": "synthetic.buyer42@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1030",
+        "CRM-2026-1051",
+        "CRM-2026-1145"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 151-45-82",
+        "8-999-151-45-82",
+        "79991514582"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0043"
+      ]
+    },
+    "BUYER_43": {
+      "phone_canon10": "9991524453",
+      "email_canon": "synthetic.buyer43@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1023",
+        "CRM-2026-1039",
+        "CRM-2026-1071"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 152-44-53",
+        "8-999-152-44-53",
+        "79991524453"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0020",
+        "ПКО-2026-0033",
+        "ПКО-2026-0060"
+      ]
+    },
+    "BUYER_44": {
+      "phone_canon10": "9991534324",
+      "email_canon": "synthetic.buyer44@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1002",
+        "CRM-2026-1019",
+        "CRM-2026-1101"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 153-43-24",
+        "8-999-153-43-24",
+        "79991534324"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0002",
+        "ПКО-2026-0016",
+        "ПКО-2026-0085"
+      ]
+    },
+    "BUYER_45": {
+      "phone_canon10": "9991544195",
+      "email_canon": "synthetic.buyer45@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1006",
+        "CRM-2026-1046",
+        "CRM-2026-1056"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 154-41-95",
+        "8-999-154-41-95",
+        "79991544195"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0039",
+        "ПКО-2026-0047"
+      ]
+    },
+    "BUYER_46": {
+      "phone_canon10": "9991554066",
+      "email_canon": "synthetic.buyer46@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1038",
+        "CRM-2026-1091",
+        "CRM-2026-1120",
+        "CRM-2026-1149"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 155-40-66",
+        "8-999-155-40-66",
+        "79991554066",
+        "'8 (999) 155 40 66"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0032",
+        "ПКО-2026-0076"
+      ]
+    },
+    "BUYER_47": {
+      "phone_canon10": "9991563937",
+      "email_canon": "synthetic.buyer47@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1027",
+        "CRM-2026-1083",
+        "CRM-2026-1096",
+        "CRM-2026-1132"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 156-39-37",
+        "8-999-156-39-37",
+        "79991563937",
+        "'8 (999) 156 39 37"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0023",
+        "ПКО-2026-0070"
+      ]
+    },
+    "BUYER_48": {
+      "phone_canon10": "9991573808",
+      "email_canon": "synthetic.buyer48@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1014",
+        "CRM-2026-1037",
+        "CRM-2026-1124",
+        "CRM-2026-1129"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 157-38-08",
+        "8-999-157-38-08",
+        "79991573808",
+        "'8 (999) 157 38 08"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0012",
+        "ПКО-2026-0031"
+      ]
+    },
+    "BUYER_49": {
+      "phone_canon10": "9991583679",
+      "email_canon": "synthetic.buyer49@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1018",
+        "CRM-2026-1059",
+        "CRM-2026-1135",
+        "CRM-2026-1148"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 158-36-79",
+        "8-999-158-36-79",
+        "79991583679",
+        "'8 (999) 158 36 79"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0050"
+      ]
+    },
+    "BUYER_50": {
+      "phone_canon10": "9991593550",
+      "email_canon": "synthetic.buyer50@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1048",
+        "CRM-2026-1050",
+        "CRM-2026-1115",
+        "CRM-2026-1131"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 159-35-50",
+        "8-999-159-35-50",
+        "79991593550",
+        "'8 (999) 159 35 50"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0042"
+      ]
+    },
+    "BUYER_51": {
+      "phone_canon10": "9991603421",
+      "email_canon": "synthetic.buyer51@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1054",
+        "CRM-2026-1075",
+        "CRM-2026-1102",
+        "CRM-2026-1127"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 160-34-21",
+        "8-999-160-34-21",
+        "79991603421",
+        "'8 (999) 160 34 21"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0063"
+      ]
+    },
+    "BUYER_52": {
+      "phone_canon10": "9991613292",
+      "email_canon": "synthetic.buyer52@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1003",
+        "CRM-2026-1026",
+        "CRM-2026-1073",
+        "CRM-2026-1084"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 161-32-92",
+        "8-999-161-32-92",
+        "79991613292",
+        "'8 (999) 161 32 92"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0003",
+        "ПКО-2026-0022",
+        "ПКО-2026-0061"
+      ]
+    },
+    "BUYER_53": {
+      "phone_canon10": "9991623163",
+      "email_canon": "synthetic.buyer53@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1013",
+        "CRM-2026-1057",
+        "CRM-2026-1097",
+        "CRM-2026-1108"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 162-31-63",
+        "8-999-162-31-63",
+        "79991623163",
+        "'8 (999) 162 31 63"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0011",
+        "ПКО-2026-0048",
+        "ПКО-2026-0081"
+      ]
+    },
+    "BUYER_54": {
+      "phone_canon10": "9991633034",
+      "email_canon": "synthetic.buyer54@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1044",
+        "CRM-2026-1087",
+        "CRM-2026-1099",
+        "CRM-2026-1104"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 163-30-34",
+        "8-999-163-30-34",
+        "79991633034",
+        "'8 (999) 163 30 34"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0037",
+        "ПКО-2026-0073",
+        "ПКО-2026-0083",
+        "ПКО-2026-0087"
+      ]
+    },
+    "BUYER_55": {
+      "phone_canon10": "9991642905",
+      "email_canon": "synthetic.buyer55@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1007",
+        "CRM-2026-1060",
+        "CRM-2026-1062",
+        "CRM-2026-1106"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 164-29-05",
+        "8-999-164-29-05",
+        "79991642905",
+        "'8 (999) 164 29 05"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0006",
+        "ПКО-2026-0052",
+        "ПКО-2026-0089"
+      ]
+    },
+    "BUYER_56": {
+      "phone_canon10": "9991652776",
+      "email_canon": "synthetic.buyer56@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1015",
+        "CRM-2026-1029",
+        "CRM-2026-1066"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 165-27-76",
+        "8-999-165-27-76",
+        "79991652776"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0013",
+        "ПКО-2026-0025"
+      ]
+    },
+    "BUYER_57": {
+      "phone_canon10": "9991662647",
+      "email_canon": "synthetic.buyer57@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1067",
+        "CRM-2026-1080",
+        "CRM-2026-1147"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 166-26-47",
+        "8-999-166-26-47",
+        "79991662647"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0056",
+        "ПКО-2026-0067"
+      ]
+    },
+    "BUYER_58": {
+      "phone_canon10": "9991672518",
+      "email_canon": "synthetic.buyer58@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1047",
+        "CRM-2026-1064",
+        "CRM-2026-1141"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 167-25-18",
+        "8-999-167-25-18",
+        "79991672518"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0040",
+        "ПКО-2026-0054"
+      ]
+    },
+    "BUYER_59": {
+      "phone_canon10": "9991682389",
+      "email_canon": "synthetic.buyer59@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1068",
+        "CRM-2026-1086",
+        "CRM-2026-1133"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 168-23-89",
+        "8-999-168-23-89",
+        "79991682389"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0057",
+        "ПКО-2026-0072"
+      ]
+    },
+    "BUYER_60": {
+      "phone_canon10": "9991692260",
+      "email_canon": "synthetic.buyer60@example.com",
+      "crm_deal_ids": [
+        "CRM-2026-1049",
+        "CRM-2026-1082",
+        "CRM-2026-1119"
+      ],
+      "crm_phone_variants": [
+        "+7 (999) 169-22-60",
+        "8-999-169-22-60",
+        "79991692260"
+      ],
+      "xlsx_paid_doc_ids": [
+        "ПКО-2026-0041",
+        "ПКО-2026-0069"
+      ]
+    }
+  },
+  "crm_embedded_comment_pii": [
+    {
+      "deal_id": "CRM-2026-1001",
+      "row_index": 0,
+      "pii_type": "phone",
+      "token": "+7 (995) 810-43-21",
+      "digits": "9958104321"
+    },
+    {
+      "deal_id": "CRM-2026-1004",
+      "row_index": 3,
+      "pii_type": "email",
+      "token": "buh.otdel02@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1009",
+      "row_index": 8,
+      "pii_type": "fio",
+      "token": "Смирнова Вера Николаевна"
+    },
+    {
+      "deal_id": "CRM-2026-1011",
+      "row_index": 10,
+      "pii_type": "snils",
+      "token": "644-378-334 69"
+    },
+    {
+      "deal_id": "CRM-2026-1016",
+      "row_index": 15,
+      "pii_type": "card",
+      "token": "2202 6477 7412 6080",
+      "digits": "2202647774126080"
+    },
+    {
+      "deal_id": "CRM-2026-1020",
+      "row_index": 19,
+      "pii_type": "phone",
+      "token": "+7 (995) 812-59-26",
+      "digits": "9958125926"
+    },
+    {
+      "deal_id": "CRM-2026-1026",
+      "row_index": 25,
+      "pii_type": "email",
+      "token": "buh.otdel07@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1029",
+      "row_index": 28,
+      "pii_type": "fio",
+      "token": "Кузнецов Павел Игоревич"
+    },
+    {
+      "deal_id": "CRM-2026-1030",
+      "row_index": 29,
+      "pii_type": "snils",
+      "token": "649-463-489 17"
+    },
+    {
+      "deal_id": "CRM-2026-1037",
+      "row_index": 36,
+      "pii_type": "card",
+      "token": "2202 4197 5725 2626",
+      "digits": "2202419757252626"
+    },
+    {
+      "deal_id": "CRM-2026-1041",
+      "row_index": 40,
+      "pii_type": "phone",
+      "token": "+7 (995) 814-75-31",
+      "digits": "9958147531"
+    },
+    {
+      "deal_id": "CRM-2026-1049",
+      "row_index": 48,
+      "pii_type": "email",
+      "token": "buh.otdel12@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1054",
+      "row_index": 53,
+      "pii_type": "fio",
+      "token": "Смирнова Вера Николаевна"
+    },
+    {
+      "deal_id": "CRM-2026-1066",
+      "row_index": 65,
+      "pii_type": "snils",
+      "token": "654-548-644 64"
+    },
+    {
+      "deal_id": "CRM-2026-1086",
+      "row_index": 85,
+      "pii_type": "card",
+      "token": "2202 5604 4644 6515",
+      "digits": "2202560446446515"
+    },
+    {
+      "deal_id": "CRM-2026-1093",
+      "row_index": 92,
+      "pii_type": "phone",
+      "token": "+7 (995) 816-91-36",
+      "digits": "9958169136"
+    },
+    {
+      "deal_id": "CRM-2026-1095",
+      "row_index": 94,
+      "pii_type": "email",
+      "token": "buh.otdel17@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1097",
+      "row_index": 96,
+      "pii_type": "fio",
+      "token": "Кузнецов Павел Игоревич"
+    },
+    {
+      "deal_id": "CRM-2026-1099",
+      "row_index": 98,
+      "pii_type": "snils",
+      "token": "659-633-799 12"
+    },
+    {
+      "deal_id": "CRM-2026-1112",
+      "row_index": 111,
+      "pii_type": "card",
+      "token": "2202 7236 5924 4957",
+      "digits": "2202723659244957"
+    },
+    {
+      "deal_id": "CRM-2026-1118",
+      "row_index": 117,
+      "pii_type": "phone",
+      "token": "+7 (995) 819-07-41",
+      "digits": "9958190741"
+    },
+    {
+      "deal_id": "CRM-2026-1119",
+      "row_index": 118,
+      "pii_type": "email",
+      "token": "buh.otdel22@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1125",
+      "row_index": 124,
+      "pii_type": "fio",
+      "token": "Смирнова Вера Николаевна"
+    },
+    {
+      "deal_id": "CRM-2026-1128",
+      "row_index": 127,
+      "pii_type": "snils",
+      "token": "664-718-354 53"
+    },
+    {
+      "deal_id": "CRM-2026-1131",
+      "row_index": 130,
+      "pii_type": "card",
+      "token": "2202 0739 6935 4470",
+      "digits": "2202073969354470"
+    },
+    {
+      "deal_id": "CRM-2026-1136",
+      "row_index": 135,
+      "pii_type": "phone",
+      "token": "+7 (995) 821-23-46",
+      "digits": "9958212346"
+    },
+    {
+      "deal_id": "CRM-2026-1141",
+      "row_index": 140,
+      "pii_type": "email",
+      "token": "buh.otdel27@example.org"
+    },
+    {
+      "deal_id": "CRM-2026-1142",
+      "row_index": 141,
+      "pii_type": "fio",
+      "token": "Кузнецов Павел Игоревич"
+    },
+    {
+      "deal_id": "CRM-2026-1144",
+      "row_index": 143,
+      "pii_type": "snils",
+      "token": "669-803-509 01"
+    },
+    {
+      "deal_id": "CRM-2026-1145",
+      "row_index": 144,
+      "pii_type": "card",
+      "token": "2202 7023 1720 9784",
+      "digits": "2202702317209784"
+    }
+  ],
+  "xlsx_embedded_note_pii": [
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0001",
+      "row_index": 1,
+      "pii_type": "phone",
+      "token": "8 (995) 720-31-91",
+      "digits": "9957203191"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0002",
+      "row_index": 2,
+      "pii_type": "phone",
+      "token": "8 (995) 720-63-82",
+      "digits": "9957206382"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0003",
+      "row_index": 3,
+      "pii_type": "phone",
+      "token": "8 (995) 720-95-73",
+      "digits": "9957209573"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0004",
+      "row_index": 4,
+      "pii_type": "phone",
+      "token": "8 (995) 721-27-64",
+      "digits": "9957212764"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0005",
+      "row_index": 5,
+      "pii_type": "phone",
+      "token": "8 (995) 721-59-55",
+      "digits": "9957215955"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0006",
+      "row_index": 6,
+      "pii_type": "phone",
+      "token": "8 (995) 721-91-46",
+      "digits": "9957219146"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0007",
+      "row_index": 7,
+      "pii_type": "phone",
+      "token": "8 (995) 722-23-37",
+      "digits": "9957222337"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0008",
+      "row_index": 8,
+      "pii_type": "phone",
+      "token": "8 (995) 722-55-28",
+      "digits": "9957225528"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0009",
+      "row_index": 9,
+      "pii_type": "phone",
+      "token": "8 (995) 722-87-19",
+      "digits": "9957228719"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0010",
+      "row_index": 10,
+      "pii_type": "phone",
+      "token": "8 (995) 723-19-10",
+      "digits": "9957231910"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0011",
+      "row_index": 11,
+      "pii_type": "phone",
+      "token": "8 (995) 723-51-01",
+      "digits": "9957235101"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0012",
+      "row_index": 12,
+      "pii_type": "phone",
+      "token": "8 (995) 723-82-92",
+      "digits": "9957238292"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0013",
+      "row_index": 13,
+      "pii_type": "phone",
+      "token": "8 (995) 724-14-83",
+      "digits": "9957241483"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0014",
+      "row_index": 14,
+      "pii_type": "phone",
+      "token": "8 (995) 724-46-74",
+      "digits": "9957244674"
+    },
+    {
+      "sheet": "Оплаты1С",
+      "doc_id": "ПКО-2026-0015",
+      "row_index": 15,
+      "pii_type": "phone",
+      "token": "8 (995) 724-78-65",
+      "digits": "9957247865"
+    }
+  ],
+  "xlsx_hidden_sheet_pii": [
+    {
+      "emp_id": "EMP-001",
+      "fio": "Семёнов Дмитрий Павлович",
+      "phone": "+7 (995) 610-55-21",
+      "phone_digits": "9956105521",
+      "email": "staff.synth01@example.net",
+      "snils": "241-527-541 22",
+      "card": "2200 1499 3100 9731",
+      "card_digits": "2200149931009731"
+    },
+    {
+      "emp_id": "EMP-002",
+      "fio": "Голубев Кирилл Николаевич",
+      "phone": "+7 (995) 611-10-42",
+      "phone_digits": "9956111042",
+      "email": "staff.synth02@example.net",
+      "snils": "242-544-572 71",
+      "card": "4276 6267 9569 0164",
+      "card_digits": "4276626795690164"
+    },
+    {
+      "emp_id": "EMP-003",
+      "fio": "Виноградов Андрей Олегович",
+      "phone": "+7 (995) 611-65-63",
+      "phone_digits": "9956116563",
+      "email": "staff.synth03@example.net",
+      "snils": "243-561-603 21",
+      "card": "2200 7099 2111 4880",
+      "card_digits": "2200709921114880"
+    },
+    {
+      "emp_id": "EMP-004",
+      "fio": "Богданов Павел Андреевич",
+      "phone": "+7 (995) 612-20-84",
+      "phone_digits": "9956122084",
+      "email": "staff.synth04@example.net",
+      "snils": "244-578-634 70",
+      "card": "4276 6422 0795 1961",
+      "card_digits": "4276642207951961"
+    },
+    {
+      "emp_id": "EMP-005",
+      "fio": "Воробьёв Роман Михайлович",
+      "phone": "+7 (995) 612-76-05",
+      "phone_digits": "9956127605",
+      "email": "staff.synth05@example.net",
+      "snils": "245-595-665 20",
+      "card": "2200 8668 1782 8518",
+      "card_digits": "2200866817828518"
+    },
+    {
+      "emp_id": "EMP-006",
+      "fio": "Фёдоров Сергей Викторович",
+      "phone": "+7 (995) 613-31-26",
+      "phone_digits": "9956133126",
+      "email": "staff.synth06@example.net",
+      "snils": "246-612-696 69",
+      "card": "4276 0679 7034 6209",
+      "card_digits": "4276067970346209"
+    },
+    {
+      "emp_id": "EMP-007",
+      "fio": "Михайлов Алексей Игоревич",
+      "phone": "+7 (995) 613-86-47",
+      "phone_digits": "9956138647",
+      "email": "staff.synth07@example.net",
+      "snils": "247-629-727 19",
+      "card": "2200 6769 9331 7875",
+      "card_digits": "2200676993317875"
+    },
+    {
+      "emp_id": "EMP-008",
+      "fio": "Беляев Виктор Сергеевич",
+      "phone": "+7 (995) 614-41-68",
+      "phone_digits": "9956144168",
+      "email": "staff.synth08@example.net",
+      "snils": "248-646-758 68",
+      "card": "4276 5662 0421 5262",
+      "card_digits": "4276566204215262"
+    },
+    {
+      "emp_id": "EMP-009",
+      "fio": "Тарасов Николай Александрович",
+      "phone": "+7 (995) 614-96-89",
+      "phone_digits": "9956149689",
+      "email": "staff.synth09@example.net",
+      "snils": "249-663-789 18",
+      "card": "2200 6352 8339 4135",
+      "card_digits": "2200635283394135"
+    },
+    {
+      "emp_id": "EMP-010",
+      "fio": "Белов Олег Дмитриевич",
+      "phone": "+7 (995) 615-52-10",
+      "phone_digits": "9956155210",
+      "email": "staff.synth10@example.net",
+      "snils": "250-680-820 67",
+      "card": "4276 4019 4395 0146",
+      "card_digits": "4276401943950146"
+    },
+    {
+      "emp_id": "EMP-011",
+      "fio": "Комаров Денис Павлович",
+      "phone": "+7 (995) 616-07-31",
+      "phone_digits": "9956160731",
+      "email": "staff.synth11@example.net",
+      "snils": "251-697-851 17",
+      "card": "2200 1822 0176 3521",
+      "card_digits": "2200182201763521"
+    },
+    {
+      "emp_id": "EMP-012",
+      "fio": "Орлов Евгений Николаевич",
+      "phone": "+7 (995) 616-62-52",
+      "phone_digits": "9956166252",
+      "email": "staff.synth12@example.net",
+      "snils": "252-714-882 66",
+      "card": "4276 9824 3744 2757",
+      "card_digits": "4276982437442757"
+    },
+    {
+      "emp_id": "EMP-013",
+      "fio": "Киселёв Артём Олегович",
+      "phone": "+7 (995) 617-17-73",
+      "phone_digits": "9956171773",
+      "email": "staff.synth13@example.net",
+      "snils": "253-731-313 10",
+      "card": "2200 3069 2886 6529",
+      "card_digits": "2200306928866529"
+    },
+    {
+      "emp_id": "EMP-014",
+      "fio": "Макаров Илья Андреевич",
+      "phone": "+7 (995) 617-72-94",
+      "phone_digits": "9956177294",
+      "email": "staff.synth14@example.net",
+      "snils": "254-748-344 59",
+      "card": "4276 5634 4043 5622",
+      "card_digits": "4276563440435622"
+    },
+    {
+      "emp_id": "EMP-015",
+      "fio": "Андреев Максим Михайлович",
+      "phone": "+7 (995) 618-28-15",
+      "phone_digits": "9956182815",
+      "email": "staff.synth15@example.net",
+      "snils": "255-765-375 09",
+      "card": "2200 5434 4246 2662",
+      "card_digits": "2200543442462662"
+    },
+    {
+      "emp_id": "EMP-016",
+      "fio": "Ковалёв Дмитрий Викторович",
+      "phone": "+7 (995) 618-83-36",
+      "phone_digits": "9956188336",
+      "email": "staff.synth16@example.net",
+      "snils": "256-782-406 58",
+      "card": "4276 2208 1256 1424",
+      "card_digits": "4276220812561424"
+    },
+    {
+      "emp_id": "EMP-017",
+      "fio": "Ильин Кирилл Игоревич",
+      "phone": "+7 (995) 619-38-57",
+      "phone_digits": "9956193857",
+      "email": "staff.synth17@example.net",
+      "snils": "257-799-437 08",
+      "card": "2200 1569 0820 6927",
+      "card_digits": "2200156908206927"
+    },
+    {
+      "emp_id": "EMP-018",
+      "fio": "Гусев Андрей Сергеевич",
+      "phone": "+7 (995) 619-93-78",
+      "phone_digits": "9956199378",
+      "email": "staff.synth18@example.net",
+      "snils": "258-816-468 57",
+      "card": "4276 6392 4742 9941",
+      "card_digits": "4276639247429941"
+    },
+    {
+      "emp_id": "EMP-019",
+      "fio": "Титов Павел Александрович",
+      "phone": "+7 (995) 620-48-99",
+      "phone_digits": "9956204899",
+      "email": "staff.synth19@example.net",
+      "snils": "259-833-499 07",
+      "card": "2200 3096 9849 1668",
+      "card_digits": "2200309698491668"
+    },
+    {
+      "emp_id": "EMP-020",
+      "fio": "Кузьмин Роман Дмитриевич",
+      "phone": "+7 (995) 621-04-20",
+      "phone_digits": "9956210420",
+      "email": "staff.synth20@example.net",
+      "snils": "260-850-530 56",
+      "card": "4276 3515 7625 8483",
+      "card_digits": "4276351576258483"
+    },
+    {
+      "emp_id": "EMP-021",
+      "fio": "Кудрявцев Сергей Павлович",
+      "phone": "+7 (995) 621-59-41",
+      "phone_digits": "9956215941",
+      "email": "staff.synth21@example.net",
+      "snils": "261-867-561 06",
+      "card": "2200 0123 6793 6159",
+      "card_digits": "2200012367936159"
+    },
+    {
+      "emp_id": "EMP-022",
+      "fio": "Баранов Алексей Николаевич",
+      "phone": "+7 (995) 622-14-62",
+      "phone_digits": "9956221462",
+      "email": "staff.synth22@example.net",
+      "snils": "262-884-592 55",
+      "card": "4276 1518 9582 8994",
+      "card_digits": "4276151895828994"
+    },
+    {
+      "emp_id": "EMP-023",
+      "fio": "Соколов Виктор Олегович",
+      "phone": "+7 (995) 622-69-83",
+      "phone_digits": "9956226983",
+      "email": "staff.synth23@example.net",
+      "snils": "263-901-623 05",
+      "card": "2200 2040 0032 2976",
+      "card_digits": "2200204000322976"
+    },
+    {
+      "emp_id": "EMP-024",
+      "fio": "Морозов Николай Андреевич",
+      "phone": "+7 (995) 623-25-04",
+      "phone_digits": "9956232504",
+      "email": "staff.synth24@example.net",
+      "snils": "264-218-654 47",
+      "card": "4276 0209 8232 9564",
+      "card_digits": "4276020982329564"
+    },
+    {
+      "emp_id": "EMP-025",
+      "fio": "Волков Олег Михайлович",
+      "phone": "+7 (995) 623-80-25",
+      "phone_digits": "9956238025",
+      "email": "staff.synth25@example.net",
+      "snils": "265-235-685 96",
+      "card": "2200 0419 4192 0553",
+      "card_digits": "2200041941920553"
+    }
+  ],
+  "luhn_yclids": [
+    "173261000000100247",
+    "173261000000827963",
+    "173261000001556769",
+    "173261000002286952",
+    "173261000003020921",
+    "173261000003750204",
+    "173261000004479977",
+    "173261000005216121",
+    "173261000005941058",
+    "173261000006672173",
+    "173261000007404154",
+    "173261000008139734",
+    "173261000008872151",
+    "173261000009598805",
+    "173261000010332616",
+    "173261000011061883",
+    "173261000011790846",
+    "173261000012519368",
+    "173261000013254999"
+  ],
+  "luhn_client_ids": [
+    "1709400000000020207",
+    "1709400000000162975",
+    "1709400000000293853",
+    "1709400000000435447",
+    "1709400000000574880",
+    "1709400000000710195",
+    "1709400000000858085",
+    "1709400000000994195",
+    "1709400000001133710",
+    "1709400000001267880",
+    "1709400000001406009",
+    "1709400000001544387",
+    "1709400000001690842",
+    "1709400000001821181",
+    "1709400000001967935",
+    "1709400000002101963",
+    "1709400000002241769"
+  ]
+}

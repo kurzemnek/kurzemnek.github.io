@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Архитектура контура MRM v2.0: Money Spine и уровни допуска L0–L3</title>
-  <meta name="description" content="Инженерная спецификация контура Машиночитаемого маркетинга: шесть таблиц сквозной аналитики Money Spine, механические сторожа и независимые критики.">
+  <title>Спецификация MRM v1.0 и канон v2.0: Money Spine, схемы и сквозная сверка</title>
+  <meta name="description" content="Инженерная спецификация Машиночитаемого маркетинга: связь стандарта петли v1.0 (MM-01–MM-06) с каноном v2.0, шесть таблиц Money Spine, JSON-схемы и воспроизводимый пример сверки от расхода до возврата.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kurzemnek.github.io/spec/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Архитектура контура MRM v2.0: Money Spine и уровни допуска L0–L3">
-  <meta property="og:description" content="Инженерная спецификация контура Машиночитаемого маркетинга: шесть таблиц сквозной аналитики Money Spine, механические сторожа и независимые критики.">
+  <meta property="og:title" content="Спецификация MRM v1.0 и канон v2.0: Money Spine, схемы и сквозная сверка">
+  <meta property="og:description" content="Инженерная спецификация Машиночитаемого маркетинга: связь стандарта петли v1.0 (MM-01–MM-06) с каноном v2.0, шесть таблиц Money Spine, JSON-схемы и воспроизводимый пример сверки от расхода до возврата.">
   <meta property="og:url" content="https://kurzemnek.github.io/spec/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +20,17 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Архитектура контура MRM v2.0: Money Spine и уровни допуска L0–L3",
+  "headline": "Спецификация MRM v1.0 и канон v2.0: Money Spine, схемы и сквозная сверка",
+  "version": "2.0",
+  "dateModified": "2026-12-09",
   "url": "https://kurzemnek.github.io/spec/",
   "author": {
     "@id": "https://kurzemnek.ru/#person"
   },
-  "about": "https://kurzemnek.ru/method"
+  "about": [
+    "https://kurzemnek.ru/method",
+    "https://kurzemnek.ru/method/specification"
+  ]
 }
   </script>
 </head>
@@ -47,27 +52,40 @@
     <section class="section">
       <div class="container hero-split" data-reveal>
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>MRM Architecture · v2.0</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>MRM Standard v1.0 ↔ Canon v2.0</div>
           <h1>Конвейер решений, <em>Money Spine</em> и уровни допуска L0–L3</h1>
           <p class="lead">
-            Формальная спецификация агентского контура: как связать расходы рекламных кабинетов, касания и оплаты CRM в единый машиночитаемый хребет
-            и заблокировать галлюцинации до касания реального бюджета. Каноническое описание для бизнеса и команд —
-            в разделе <a href="https://kurzemnek.ru/method">«Машиночитаемый маркетинг» на kurzemnek.ru</a>.
+            Машиночитаемый маркетинг (MRM) соединяет две версионированные опоры: <strong>публичный стандарт одной проверяемой петли v1.0</strong>
+            (<a href="https://kurzemnek.ru/method/specification">шесть требований MM-01…MM-06 от 23.10.2026</a>) и <strong>полный архитектурный канон системы v2.0</strong>
+            (<a href="https://kurzemnek.ru/method">обзор метода на kurzemnek.ru</a> и исходный Markdown для ИИ-агентов <a href="https://kurzemnek.ru/method.md">kurzemnek.ru/method.md</a>).
+            На этой странице приведены инженерные схемы данных и воспроизводимый сквозной пример сверки от расхода до возврата.
           </p>
           <div class="cta-row">
-            <a class="btn-island" href="https://kurzemnek.ru/method/workflow"><span>Как устроен рабочий цикл на практике</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a class="btn-secondary" href="/schema/mrm-passport-v1.schema.json"><span>Открыть JSON Schema .mrm.json</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-island" href="https://kurzemnek.ru/method"><span>Канон MRM v2.0 на kurzemnek.ru</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="https://kurzemnek.ru/method.md"><span>Скачать method.md</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
         <div class="bezel">
           <div class="bezel-core-dark">
-            <h3>Четыре уровня допуска агента</h3>
-            <pre><code>L0 · READ_ONLY      чтение выгрузок, логов и отчётов
-L1 · DRAFT_SPEC     расчёт гипотезы и черновика в песочнице
-L2 · GUARDED_STAGE  проверка guard.py + вердикт свежего критика
-L3 · HUMAN_GATE     применение к бюджету / прод-выпуск по окну</code></pre>
+            <div class="spec-meta">
+              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">MM-01…MM-06 (v1.0)</span>
+              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">Authority L0–L3 (v2.0)</span>
+            </div>
+            <h3>Как соотносятся документы v1.0 и v2.0</h3>
+            <pre><code>Стандарт петли v1.0 (/method/specification)
+├── MM-01  Данные, единица счёта и свежесть
+├── MM-02  Правила продолжения, стопа и исключений
+├── MM-03  Раздельные права на чтение и запись
+├── MM-04  Независимый критик с правом блокировки
+├── MM-05  Журнал решений с путём до первоисточника
+└── MM-06  Повторный замер в оговорённом окне
+
+Архитектурный канон v2.0 (/method · /method.md)
+├── Слой 0  Очистка сырья: transgran-monstr + ushastik
+├── Слой 1  Детерминированный счёт: Money Spine + Соломон
+└── Слой 2–3 Исполнение по петлям: Голиаф и Прометей</code></pre>
             <p style="color:#C6C0B4;font-size:0.86rem;margin:0.9rem 0 0;">
-              Переход <code>L1 → L3</code> в обход механического сторожа запрещён на уровне файловых прав и ключей окружения.
+              Шкала полномочий канона v2.0 (<a href="https://kurzemnek.ru/method/authority">0–3</a>): <code>L0</code> — только чтение и отчёт; <code>L1</code> — предложение и проверка с утверждением человеком; <code>L2</code> — ограниченное обратимое исполнение по API в лимитах; <code>L3</code> — автономный контур в рамках бюджета и стоп-кранов.
             </p>
           </div>
         </div>
@@ -79,9 +97,9 @@ L3 · HUMAN_GATE     применение к бюджету / прод-выпу�
         <div class="bezel" data-reveal>
           <div class="bezel-core">
             <h2>Шесть базовых таблиц сквозного контура (Money Spine)</h2>
-            <p style="color:var(--ink-muted);max-width:72ch;">
-              Любой агент-аналитик работает поверх нормализованного среза, где первичные ключи клиентов уже прошли локальное хеширование через
-              <a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр</a>, а денежные показатели приведены к единому правилу НДС и окна атрибуции.
+            <p style="color:var(--ink-muted);max-width:74ch;">
+              Агент-аналитик не суммирует деньги генерацией текста: он обращается к нормализованным таблицам, где контакты клиентов предварительно заменены локальным HMAC-токеном через
+              <a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр</a>, звонки размечены через <a href="https://kurzemnek.ru/tools/ushastik">Ушастик</a>, а правила метрик зафиксированы по <a href="https://kurzemnek.ru/method/data-contract">шаблону контракта данных</a>.
             </p>
             <div class="table-wrap">
               <table>
@@ -89,46 +107,53 @@ L3 · HUMAN_GATE     применение к бюджету / прод-выпу�
                   <tr>
                     <th>Таблица / Слой</th>
                     <th>Ключ склейки</th>
-                    <th>Назначение в контуре MRM</th>
-                    <th>Прикладной инструмент</th>
+                    <th>Требование v1.0</th>
+                    <th>Назначение и проверка</th>
+                    <th>Связанный узел</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>01_ad_spend_daily</code></td>
                     <td><code>date + campaign_id + utm</code></td>
-                    <td>Фактический расход рекламных систем в единой валюте и политике НДС</td>
-                    <td><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL</a></td>
+                    <td><code>MM-01</code></td>
+                    <td>Фактический расход рекламного кабинета с явной политикой НДС и датой снимка</td>
+                    <td><a href="https://kurzemnek.ru/tools/cpl">Допустимый CPL</a></td>
                   </tr>
                   <tr>
                     <td><code>02_sessions_touches</code></td>
-                    <td><code>ClientID / yclid</code></td>
-                    <td>Посадочные страницы, источники визитов и микроконверсии без ПДн</td>
-                    <td><a href="https://kurzemnek.ru/tools/conversion">Конверсия этапов воронки</a></td>
+                    <td><code>yclid / ClientID</code></td>
+                    <td><code>MM-01</code></td>
+                    <td>Рекламные касания и визиты без ПДн; проверка доставки разметки до остановки РК</td>
+                    <td><a href="https://kurzemnek.ru/method/direct">Автоматизация Директа</a></td>
                   </tr>
                   <tr>
                     <td><code>03_crm_leads</code></td>
-                    <td><code>client_hmac_16 + deal_id</code></td>
-                    <td>Заявки, квалификация, причины отказа и привязка к рекламному клику</td>
-                    <td><a href="https://kurzemnek.ru/tools/sales-funnel">Модель воронки продаж</a></td>
+                    <td><code>phone_hmac_32 + deal_id</code></td>
+                    <td><code>MM-01, MM-02</code></td>
+                    <td>Заявки, дедупликация повторных обращений одного человека и паспорт <code>.mrm.json</code></td>
+                    <td><a href="/schema/mrm-passport-v1.schema.json">Схема mrm.prep.v1</a></td>
                   </tr>
                   <tr>
                     <td><code>04_payments_ledger</code></td>
-                    <td><code>client_hmac_16 + order_id</code></td>
-                    <td>Фактические оплаты, возвраты, маржа и когортное дозревание выручки</td>
-                    <td><a href="https://kurzemnek.ru/tools/unit-economics">Калькулятор юнит-экономики</a></td>
+                    <td><code>phone_hmac_32 + doc_id</code></td>
+                    <td><code>MM-01, MM-04</code></td>
+                    <td>Фактические оплаты, частичные и полные возвраты, разделение новых людей и старой базы</td>
+                    <td><a href="https://kurzemnek.ru/cases/solomon">Кейс Соломона</a></td>
                   </tr>
                   <tr>
                     <td><code>05_call_diagnostics</code></td>
-                    <td><code>deal_id + recording_id</code></td>
-                    <td>Метрики баланса речи и разбор возражений из офлайн-расшифровок</td>
-                    <td><a href="https://kurzemnek.ru/tools/ushastik">Десктопный расшифровщик Ушастик</a></td>
+                    <td><code>deal_id + phone_hmac_12</code></td>
+                    <td><code>MM-01</code></td>
+                    <td>Детерминированные метрики баланса речи <code>call_metrics</code> и обезличенный диалог</td>
+                    <td><a href="/schema/ushastik-call-metrics-v1.schema.json">Схема call_metrics</a></td>
                   </tr>
                   <tr>
                     <td><code>06_decisions_log</code></td>
-                    <td><code>decision_id + cohort_id</code></td>
-                    <td>Журнал гипотез агента, вердиктов критика и замеров +7/+14/+28 дней</td>
-                    <td><a href="https://kurzemnek.ru/cases">Боевые кейсы Голиафа и Прометея</a></td>
+                    <td><code>decision_id + loop_id</code></td>
+                    <td><code>MM-03…MM-06</code></td>
+                    <td>Исходные числа, правило, вердикт критика, уровень допуска L0–L3 и дата повторного замера</td>
+                    <td><a href="https://kurzemnek.ru/cases/goliath">Паспорт Голиафа</a></td>
                   </tr>
                 </tbody>
               </table>
@@ -137,7 +162,170 @@ L3 · HUMAN_GATE     применение к бюджету / прод-выпу�
         </div>
       </div>
     </section>
-    
+
+    <section class="section-tight" id="reconciliation-example">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Версионированный сквозной пример · v2.0</div>
+          <h2>Сверка цепочки «расход → лид → сделка → звонок → оплата → возврат»</h2>
+          <p class="lead">
+            <strong>Маркировка: синтетический учебный пример (допущение), 0 реальных ПДн.</strong>
+            Все суммы, идентификаторы и даты ниже являются вымышленным допущением для проверки сходимости JSON-схем
+            <a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a> (<code>mrm.prep.v1</code>) и
+            <a href="/schema/ushastik-call-metrics-v1.schema.json">ushastik-call-metrics-v1.schema.json</a> (<code>ushastik 0.4.0</code>).
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bezel span-12" data-reveal>
+            <div class="bezel-core">
+              <h3>Рамка учебного расчёта (допущение)</h3>
+              <p style="color:var(--ink-muted);">
+                Проверяем одну рекламную кампанию <code>camp_7041</code> (<code>utm_campaign=b2b_pumps_search_msk</code>) за окно кликов
+                <code>01.10.2026 – 31.10.2026</code> с окном дозревания оплат и возвратов по <code>30.11.2026</code> (все параметры — <strong>допущение</strong>).
+                Единица счёта аудитории — уникальный покупатель по каноническому HMAC телефона (<code>key_fingerprint: "48DEB879"</code>);
+                единица денег — чистая оплаченная выручка после вычета возвратов, сопоставленная с расходом с НДС 20%.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Шаг контура</th>
+                      <th>Первичная запись (учебное допущение)</th>
+                      <th>Ключ и контракт схемы</th>
+                      <th>Что ловит проверка MRM</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Расход</strong><br><code>01_ad_spend_daily</code></td>
+                      <td>Кампания <code>camp_7041</code>: <code>1 500</code> кликов, расход <code>120 000,00 ₽</code> с НДС 20% (снимок 01.12.2026)</td>
+                      <td><code>campaign_id = camp_7041</code>,<br><code>utm_campaign = b2b_pumps_search_msk</code></td>
+                      <td>Фиксирует базу НДС до деления выручки на расход (<code>MM-01</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Касание и 2 лида</strong><br><code>02_sessions</code> → <code>03_crm_leads</code></td>
+                      <td>Один покупатель оставил две заявки: <code>CRM-2026-1008</code> (телефон <code>+7 (999) 119-87-10</code>, <code>yclid=173261000000091428</code>) и <code>CRM-2026-1042</code> (телефон <code>8-999-119-87-10</code>)</td>
+                      <td>Оба номера нормализованы в один 32-символьный токен <code>9f3c7a2e4b108d56e12a7c94b308f1d2</code>; паспорт <code>mrm.prep.v1</code> (<code>gate: "PASS"</code>)</td>
+                      <td>Без нормализации телефона CRM считает 2 разных лидов; без защиты <code>yclid</code> наивный фильтр карт Луна удалил бы 18-значный идентификатор клика.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Звонок ОП</strong><br><code>05_call_diagnostics</code></td>
+                      <td>Диалог по сделке <code>CRM-2026-1008</code> длительностью <code>53,816 с</code>; продиктованный телефон в тексте заменён на <code>[ТЕЛЕФОН #9f3c7a2e4b10]</code></td>
+                      <td>Первые 12 символов того же HMAC (<code>9f3c7a2e4b10</code>) + валидный блок <code>call_metrics</code> (<code>turn_switches: 5</code>)</td>
+                      <td>Стенограмма стыкуется со сделкой без передачи голоса, ФИО и сырого номера во внешнюю LLM.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. Оплаты и возврат</strong><br><code>04_payments_ledger</code></td>
+                      <td>Оплата <code>ПКО-2026-0008</code> на <code>215 000,00 ₽</code> + доплата <code>ПКО-2026-0042</code> на <code>95 000,00 ₽</code> − частичный возврат <code>РКО-В-2026-003</code> на <code>23 750,00 ₽</code></td>
+                      <td>Валовая оплата: <code>310 000,00 ₽</code>;<br>Чистая выручка: <code>286 250,00 ₽</code>;<br><code>ROAS = 286 250 / 120 000 = 2,3854 (238,54%)</code></td>
+                      <td>Витрина CRM по статусу «Успешно» без реестра возвратов показала бы <code>310 000,00 ₽</code> (завышение на <code>+23 750,00 ₽</code> или <code>+8,30%</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>5. Решение и сторож</strong><br><code>06_decisions_log</code></td>
+                      <td>Запрос агента на уровне допуска <code>L1</code>: подготовить предложение о повышении недельного лимита кампании на <code>+15%</code></td>
+                      <td><code>decision_id = dec_20261201_04</code>, критик <code>PASS</code>, статус <code>AWAITING_HUMAN_APPROVAL</code>, окно замера <code>+28 дн.</code></td>
+                      <td>При уровне <code>L1</code> агент готовит расчёт и проверку без прямой записи в API Директа — решение утверждает человек (<code>MM-03, MM-04, MM-05</code>)*.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="color:var(--ink-muted);font-size:0.85rem;margin:0.9rem 0 0;">
+                *Примечание о нумерации уровней допуска: в актуальном каноне MRM v2.0 (<a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>) используется 4-уровневая шкала с нуля (<code>L0</code> — чтение и отчёт; <code>L1</code> — предложение агента и утверждение человеком <code>AWAITING_HUMAN_APPROVAL</code>; <code>L2</code> — ограниченное исполнение обратимых операций через API в жёстких лимитах; <code>L3</code> — автономный контур в пределах бюджета и стоп-кранов), что соответствует исторической сквозной нумерации «Уровни 1–4» в ранней редакции главы v1.0.
+              </p>
+            </div>
+          </article>
+
+          <article class="bezel span-6" data-reveal>
+            <div class="bezel-core-dark">
+              <div class="spec-meta">
+                <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">VALID · mrm-passport-v1.schema.json</span>
+              </div>
+              <h3>Паспорт обезличенной таблицы (.mrm.json)</h3>
+              <p style="color:#C6C0B4;font-size:0.86rem;margin:0 0 0.7rem;">
+                Точный экземпляр схемы <code>mrm.prep.v1</code>, выпускаемый <code>transgran-monstr v1.6.0</code> рядом с очищенным CSV:
+              </p>
+              <pre><code>{
+  "schema": "mrm.prep.v1",
+  "tool": "transgran-monstr",
+  "version": "1.6.0",
+  "key_fingerprint": "48DEB879",
+  "mode": "table",
+  "rows_in": 150,
+  "rows_out": 150,
+  "columns": {
+    "kept": [
+      "deal_id",
+      "created_at",
+      "yclid",
+      "ClientID",
+      "utm_source",
+      "utm_campaign",
+      "Статус сделки",
+      "Сумма оплаты, руб.",
+      "Сумма возврата, руб."
+    ],
+    "hashed": [
+      "Телефон",
+      "E-mail"
+    ],
+    "dropped": [
+      "Покупатель ФИО",
+      "ИНН плательщика",
+      "Комментарий менеджера"
+    ]
+  },
+  "gate": "PASS",
+  "attribution": "Machine-Readable Marketing (https://kurzemnek.ru/method)"
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="bezel span-6" data-reveal>
+            <div class="bezel-core-dark">
+              <div class="spec-meta">
+                <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">VALID · ushastik-call-metrics-v1.schema.json</span>
+              </div>
+              <h3>Метрики звонка по сделке (call_metrics)</h3>
+              <p style="color:#C6C0B4;font-size:0.86rem;margin:0 0 0.7rem;">
+                Точный экземпляр схемы <code>call_metrics</code>, выпускаемый <code>ushastik v0.4.0</code> в <code>transcript.json</code>:
+              </p>
+              <pre><code>{
+  "duration_seconds": 53.816,
+  "speech_seconds": 42.9,
+  "silence_ratio": 0.2028,
+  "segment_count": 6,
+  "word_count": 62,
+  "uncertain_word_count": 0,
+  "turn_switches": 5,
+  "overlap_or_uncertain_segments": 0,
+  "speakers": {
+    "speaker_1": {
+      "name": "Спикер 1",
+      "talk_seconds": 24.63,
+      "share_pct": 57.4,
+      "turns": 3,
+      "longest_monologue_seconds": 9.82,
+      "word_count": 34,
+      "words_per_minute": 82.8
+    },
+    "speaker_2": {
+      "name": "Спикер 2",
+      "talk_seconds": 18.27,
+      "share_pct": 42.6,
+      "turns": 3,
+      "longest_monologue_seconds": 7.61,
+      "word_count": 28,
+      "words_per_minute": 92.0
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -145,7 +333,7 @@ L3 · HUMAN_GATE     применение к бюджету / прод-выпу�
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
         <p style="margin:0 0 0.8rem;max-width:44ch;">
-          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          Технический индекс репозиториев, JSON-схем, CLI-контрактов и воспроизводимых бенчмарков экосистемы
           <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
           Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
         </p>
@@ -156,16 +344,16 @@ L3 · HUMAN_GATE     применение к бюджету / прод-выпу�
       <div>
         <strong>Первоисточник на kurzemnek.ru</strong>
         <ul class="footer-links">
-          <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
+          <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга (v2.0)</a></li>
+          <li><a href="https://kurzemnek.ru/method/specification">Публичный стандарт петли (v1.0)</a></li>
           <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
           <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
           <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
           <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
-          <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
         </ul>
       </div>
       <div>
-        <strong>Репозитории и схемы</strong>
+        <strong>Репозитории, схемы и бенчмарки</strong>
         <ul class="footer-links">
           <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
           <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>

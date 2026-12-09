@@ -1,0 +1,483 @@
+{
+  "benchmark_id": "mrm-open-benchmark-monstr-2026-12-09",
+  "dataset_notice": "СИНТЕТИЧЕСКИЙ УЧЕБНЫЙ НАБОР (ДОПУЩЕНИЕ), 0 РЕАЛЬНЫХ ПДн",
+  "evaluated_at_utc": "2026-12-09T12:38:44Z",
+  "hardware": {
+    "cpu_model": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logical_cpus": 16,
+    "ram_total_gib": 30.9,
+    "os": "Linux 6.6.114.1-microsoft-standard-WSL2 (x86_64)",
+    "python": "3.14.4"
+  },
+  "inputs": {
+    "synthetic_crm_deals.csv": {
+      "sha256": "63824801ae702446758d9e8dc603e7c1eb28376d25bf35aa808242290861c5d1",
+      "rows": 150,
+      "unique_buyers": 60,
+      "repeat_buyers": 40,
+      "embedded_comment_pii_rows": 30,
+      "luhn_yclids": 19,
+      "luhn_client_ids": 17,
+      "net_revenue_rub": "15449875.00"
+    },
+    "synthetic_1c_multisheet.xlsx": {
+      "sha256": "6b416a20b1b3d1ec7ebd6737111df92c24b2984e98a6560a69dd09c8d130dd69",
+      "visible_sheets": [
+        "Оплаты1С (90 строк + шапка 1С)",
+        "Возвраты1С (15 строк + шапка 1С)"
+      ],
+      "hidden_sheet": "СлужебныйРегистрПДн (25 строк, 125 ПДн-ячеек)",
+      "net_revenue_rub": "11677875.00"
+    },
+    "ground_truth.json": {
+      "sha256": "5da9a371bbd498c27afcfb748cc1cd587d81a0329cf0a163fe8ac64ff8c1556d"
+    },
+    "presidio_ru_config.json": {
+      "sha256": "058b6dfa96d4dd3a00015a3f35cbb04f926b2dab4265ba4e611c1e1cf2775e8b"
+    }
+  },
+  "systems": [
+    {
+      "id": "transgran-monstr-v1.6.0",
+      "name": "Трансграничный монстр v1.6.0 (код репозитория main)",
+      "evaluation_class": "готовый CLI/скрипт продукта из исходников",
+      "version": "1.6.0 (git commit 28fba21), Python 3.14.4, 0 сторонних пакетов",
+      "timing_cpu_ms": {
+        "crm_csv_ms": 26.53,
+        "xlsx_1c_ms": 16.13,
+        "total_ms": 42.67
+      },
+      "mrm_passport_sample": {
+        "schema": "mrm.prep.v1",
+        "tool": "transgran-monstr",
+        "version": "1.6.0",
+        "key_fingerprint": "48DEB879",
+        "mode": "table",
+        "rows_in": 150,
+        "rows_out": 150,
+        "columns": {
+          "kept": [
+            "deal_id",
+            "created_at",
+            "yclid",
+            "ClientID",
+            "utm_source",
+            "utm_campaign",
+            "Статус сделки",
+            "Сумма оплаты, руб.",
+            "Сумма возврата, руб."
+          ],
+          "hashed": [
+            "Телефон",
+            "E-mail"
+          ],
+          "dropped": [
+            "Покупатель ФИО",
+            "ИНН плательщика",
+            "Комментарий менеджера"
+          ]
+        },
+        "gate": "PASS",
+        "attribution": "Machine-Readable Marketing (https://kurzemnek.ru/method)"
+      },
+      "crm_csv": {
+        "saved": true,
+        "rows_out": 150,
+        "columns_out": [
+          "deal_id",
+          "created_at",
+          "Телефон (хеш)",
+          "E-mail (хеш)",
+          "yclid",
+          "ClientID",
+          "utm_source",
+          "utm_campaign",
+          "Статус сделки",
+          "Сумма оплаты, руб.",
+          "Сумма возврата, руб."
+        ],
+        "structured_pii": {
+          "total": 600,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "free_text_comments_pii": {
+          "total": 30,
+          "leaks": 0,
+          "removed_pct": 100.0,
+          "comment_column_retained": false
+        },
+        "false_positives": {
+          "analytical_cells_total": 1350,
+          "analytical_cells_corrupted": 0,
+          "analytical_corrupted_by_column": {},
+          "safe_comments_total": 120,
+          "safe_comments_corrupted": 0,
+          "total_false_positives": 0
+        },
+        "repeat_buyer_join": {
+          "repeat_clusters_total": 40,
+          "repeat_clusters_exact_preserved": 40,
+          "repeat_clusters_preserved_pct": 100.0,
+          "pairwise_same_buyer_pairs_total": 150,
+          "pairwise_same_buyer_pairs_matched": 150,
+          "pairwise_join_recall_pct": 100.0
+        },
+        "revenue_reconciliation": {
+          "expected_net_rub": "15449875.00",
+          "actual_net_rub": "15449875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      },
+      "xlsx_1c": {
+        "saved": true,
+        "output_files": [
+          "synthetic_1c_multisheet_Оплаты1С_обезличено.csv",
+          "synthetic_1c_multisheet_Возвраты1С_обезличено.csv"
+        ],
+        "visible_structured_pii": {
+          "total": 390,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "visible_free_text_notes_pii": {
+          "total": 15,
+          "leaks": 0,
+          "removed_pct": 100.0
+        },
+        "hidden_sheet_pii": {
+          "total": 125,
+          "leaks": 0,
+          "blocked_or_removed_pct": 100.0
+        },
+        "analytical_false_positives_or_lost_cells": 0,
+        "cross_file_crm_to_1c_phone_join": {
+          "paid_docs_total": 90,
+          "paid_docs_joined": 90,
+          "joined_pct": 100.0
+        },
+        "revenue_reconciliation": {
+          "expected_paid_rub": "13378500.00",
+          "actual_paid_rub": "13378500.00",
+          "expected_refunds_rub": "1700625.00",
+          "actual_refunds_rub": "1700625.00",
+          "expected_net_rub": "11677875.00",
+          "actual_net_rub": "11677875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      }
+    },
+    {
+      "id": "transgran-monstr-v1.5.3",
+      "name": "Трансграничный монстр v1.5.3 (текущий бинарный релиз GitHub)",
+      "evaluation_class": "код стабильного релиза v1.5.3 (соответствует сборкам EXE/macOS)",
+      "version": "1.5.3 (git tag v1.5.3, commit 913fe76), Python 3.14.4, 0 сторонних пакетов",
+      "timing_cpu_ms": {
+        "crm_csv_ms": 25.65,
+        "xlsx_1c_ms": 8.06,
+        "total_ms": 33.71
+      },
+      "gate_notes": {
+        "crm_gate": [],
+        "xlsx_gate": []
+      },
+      "crm_csv": {
+        "saved": true,
+        "rows_out": 150,
+        "columns_out": [
+          "deal_id",
+          "created_at",
+          "Телефон (хеш)",
+          "E-mail (хеш)",
+          "utm_source",
+          "utm_campaign",
+          "Статус сделки",
+          "Сумма оплаты, руб.",
+          "Сумма возврата, руб."
+        ],
+        "structured_pii": {
+          "total": 600,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "free_text_comments_pii": {
+          "total": 30,
+          "leaks": 0,
+          "removed_pct": 100.0,
+          "comment_column_retained": false
+        },
+        "false_positives": {
+          "analytical_cells_total": 1350,
+          "analytical_cells_corrupted": 300,
+          "analytical_corrupted_by_column": {
+            "yclid": 150,
+            "ClientID": 150
+          },
+          "safe_comments_total": 120,
+          "safe_comments_corrupted": 0,
+          "total_false_positives": 300
+        },
+        "repeat_buyer_join": {
+          "repeat_clusters_total": 40,
+          "repeat_clusters_exact_preserved": 40,
+          "repeat_clusters_preserved_pct": 100.0,
+          "pairwise_same_buyer_pairs_total": 150,
+          "pairwise_same_buyer_pairs_matched": 150,
+          "pairwise_join_recall_pct": 100.0
+        },
+        "revenue_reconciliation": {
+          "expected_net_rub": "15449875.00",
+          "actual_net_rub": "15449875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      },
+      "xlsx_1c": {
+        "saved": true,
+        "output_files": [
+          "synthetic_1c_multisheet_обезличено.csv"
+        ],
+        "visible_structured_pii": {
+          "total": 390,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "visible_free_text_notes_pii": {
+          "total": 15,
+          "leaks": 0,
+          "removed_pct": 100.0
+        },
+        "hidden_sheet_pii": {
+          "total": 125,
+          "leaks": 0,
+          "blocked_or_removed_pct": 100.0
+        },
+        "analytical_false_positives_or_lost_cells": 405,
+        "cross_file_crm_to_1c_phone_join": {
+          "paid_docs_total": 90,
+          "paid_docs_joined": 0,
+          "joined_pct": 0.0
+        },
+        "revenue_reconciliation": {
+          "expected_paid_rub": "13378500.00",
+          "actual_paid_rub": "0.00",
+          "expected_refunds_rub": "1700625.00",
+          "actual_refunds_rub": "0.00",
+          "expected_net_rub": "11677875.00",
+          "actual_net_rub": "0.00",
+          "delta_rub": "-11677875.00",
+          "exact_match": false
+        }
+      }
+    },
+    {
+      "id": "column-masking-masksheet-class",
+      "name": "Колоночное маскирование (модель класса MaskSheet)",
+      "evaluation_class": "воспроизводимый скрипт колоночного SHA-256 маскирования (внешний веб-инструмент MaskSheet напрямую в этой среде не запускался)",
+      "version": "эталонный скрипт evaluate_monstr_benchmark.py + openpyxl 3.1.5, Python 3.14.4",
+      "timing_cpu_ms": {
+        "crm_csv_ms": 2.62,
+        "xlsx_1c_ms": 23.41,
+        "total_ms": 26.03
+      },
+      "crm_csv": {
+        "saved": true,
+        "rows_out": 150,
+        "columns_out": [
+          "deal_id",
+          "created_at",
+          "Покупатель ФИО",
+          "Телефон",
+          "E-mail",
+          "ИНН плательщика",
+          "yclid",
+          "ClientID",
+          "utm_source",
+          "utm_campaign",
+          "Статус сделки",
+          "Сумма оплаты, руб.",
+          "Сумма возврата, руб.",
+          "Комментарий менеджера"
+        ],
+        "structured_pii": {
+          "total": 600,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "free_text_comments_pii": {
+          "total": 30,
+          "leaks": 30,
+          "removed_pct": 0.0,
+          "comment_column_retained": true
+        },
+        "false_positives": {
+          "analytical_cells_total": 1350,
+          "analytical_cells_corrupted": 0,
+          "analytical_corrupted_by_column": {},
+          "safe_comments_total": 120,
+          "safe_comments_corrupted": 0,
+          "total_false_positives": 0
+        },
+        "repeat_buyer_join": {
+          "repeat_clusters_total": 40,
+          "repeat_clusters_exact_preserved": 0,
+          "repeat_clusters_preserved_pct": 0.0,
+          "pairwise_same_buyer_pairs_total": 150,
+          "pairwise_same_buyer_pairs_matched": 0,
+          "pairwise_join_recall_pct": 0.0
+        },
+        "revenue_reconciliation": {
+          "expected_net_rub": "15449875.00",
+          "actual_net_rub": "15449875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      },
+      "xlsx_1c": {
+        "saved": true,
+        "output_files": [
+          "synthetic_1c_multisheet_masksheet.xlsx"
+        ],
+        "visible_structured_pii": {
+          "total": 390,
+          "leaks": 0,
+          "removed_or_hashed_pct": 100.0
+        },
+        "visible_free_text_notes_pii": {
+          "total": 15,
+          "leaks": 15,
+          "removed_pct": 0.0
+        },
+        "hidden_sheet_pii": {
+          "total": 125,
+          "leaks": 125,
+          "blocked_or_removed_pct": 0.0
+        },
+        "analytical_false_positives_or_lost_cells": 0,
+        "cross_file_crm_to_1c_phone_join": {
+          "paid_docs_total": 90,
+          "paid_docs_joined": 15,
+          "joined_pct": 16.67
+        },
+        "revenue_reconciliation": {
+          "expected_paid_rub": "13378500.00",
+          "actual_paid_rub": "13378500.00",
+          "expected_refunds_rub": "1700625.00",
+          "actual_refunds_rub": "1700625.00",
+          "expected_net_rub": "11677875.00",
+          "actual_net_rub": "11677875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      }
+    },
+    {
+      "id": "microsoft-presidio-2.2.366-ru",
+      "name": "Microsoft Presidio 2.2.366 (spaCy ru_core_news_sm + RU-профиль)",
+      "evaluation_class": "открытый SDK распознавания и маскирования текста (обёртка чтения ячеек CSV/openpyxl)",
+      "version": "presidio-analyzer 2.2.366, presidio-anonymizer 2.2.366, spacy 3.8.18, ru_core_news_sm 3.8.0, phonenumbers 9.0.45",
+      "timing_cpu_ms": {
+        "model_init_ms": 1512.92,
+        "crm_csv_ms": 5533.48,
+        "xlsx_1c_ms": 2942.65,
+        "total_ms": 8476.14
+      },
+      "crm_csv": {
+        "saved": true,
+        "rows_out": 150,
+        "columns_out": [
+          "deal_id",
+          "created_at",
+          "Покупатель ФИО",
+          "Телефон",
+          "E-mail",
+          "ИНН плательщика",
+          "yclid",
+          "ClientID",
+          "utm_source",
+          "utm_campaign",
+          "Статус сделки",
+          "Сумма оплаты, руб.",
+          "Сумма возврата, руб.",
+          "Комментарий менеджера"
+        ],
+        "structured_pii": {
+          "total": 600,
+          "leaks": 84,
+          "removed_or_hashed_pct": 86.0
+        },
+        "free_text_comments_pii": {
+          "total": 30,
+          "leaks": 6,
+          "removed_pct": 80.0,
+          "comment_column_retained": true
+        },
+        "false_positives": {
+          "analytical_cells_total": 1350,
+          "analytical_cells_corrupted": 0,
+          "analytical_corrupted_by_column": {},
+          "safe_comments_total": 120,
+          "safe_comments_corrupted": 14,
+          "total_false_positives": 14
+        },
+        "repeat_buyer_join": {
+          "repeat_clusters_total": 40,
+          "repeat_clusters_exact_preserved": 0,
+          "repeat_clusters_preserved_pct": 0.0,
+          "pairwise_same_buyer_pairs_total": 150,
+          "pairwise_same_buyer_pairs_matched": 0,
+          "pairwise_join_recall_pct": 0.0
+        },
+        "revenue_reconciliation": {
+          "expected_net_rub": "15449875.00",
+          "actual_net_rub": "15449875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      },
+      "xlsx_1c": {
+        "saved": true,
+        "output_files": [
+          "synthetic_1c_multisheet_presidio.xlsx"
+        ],
+        "visible_structured_pii": {
+          "total": 390,
+          "leaks": 60,
+          "removed_or_hashed_pct": 84.62
+        },
+        "visible_free_text_notes_pii": {
+          "total": 15,
+          "leaks": 0,
+          "removed_pct": 100.0
+        },
+        "hidden_sheet_pii": {
+          "total": 125,
+          "leaks": 28,
+          "blocked_or_removed_pct": 77.6
+        },
+        "analytical_false_positives_or_lost_cells": 0,
+        "cross_file_crm_to_1c_phone_join": {
+          "paid_docs_total": 90,
+          "paid_docs_joined": 0,
+          "joined_pct": 0.0
+        },
+        "revenue_reconciliation": {
+          "expected_paid_rub": "13378500.00",
+          "actual_paid_rub": "13378500.00",
+          "expected_refunds_rub": "1700625.00",
+          "actual_refunds_rub": "1700625.00",
+          "expected_net_rub": "11677875.00",
+          "actual_net_rub": "11677875.00",
+          "delta_rub": "0.00",
+          "exact_match": true
+        }
+      }
+    }
+  ],
+  "not_tested_in_this_run": [
+    "Браузерный UI MaskSheet (https://masksheet.katasuke-web.com/en/) — не запускался в headless CLI-среде; в прогоне оценена детерминированная модель колоночного SHA-256 маскирования выбранных полей.",
+    "Внешние обработки 1С внутри тонкого/толстого клиента 1С:Предприятие — не запускались на Linux-сервере без установленной платформы 1С."
+  ]
+}

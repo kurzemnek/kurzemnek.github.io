@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов</title>
-  <meta name="description" content="Справочник расчётных моделей маркетинговой экономики (CPL, ROMI, юнит-экономика, A/B-тесты) и русских сценариев работы ИИ-агента с API Яндекс Директа.">
+  <title>Детерминированные формулы CPL, ROMI/ROAS, выборки A/B и API Яндекс Директа</title>
+  <meta name="description" content="Справочник проверяемых формул и контрольных расчётов экономики маркетинга (допустимый CPL с резервом, ROAS и ROMI от маржи, планирование выборки A/B-теста до старта) и сценариев API Яндекс Директа.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kurzemnek.github.io/calculators-and-direct/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов">
-  <meta property="og:description" content="Справочник расчётных моделей маркетинговой экономики (CPL, ROMI, юнит-экономика, A/B-тесты) и русских сценариев работы ИИ-агента с API Яндекс Директа.">
+  <meta property="og:title" content="Детерминированные формулы CPL, ROMI/ROAS, выборки A/B и API Яндекс Директа">
+  <meta property="og:description" content="Справочник проверяемых формул и контрольных расчётов экономики маркетинга (допустимый CPL с резервом, ROAS и ROMI от маржи, планирование выборки A/B-теста до старта) и сценариев API Яндекс Директа.">
   <meta property="og:url" content="https://kurzemnek.github.io/calculators-and-direct/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,12 +20,18 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Детерминированные формулы маркетинга и API Яндекс Директа для ИИ-агентов",
+  "headline": "Детерминированные формулы CPL, ROMI/ROAS, выборки A/B и API Яндекс Директа",
+  "dateModified": "2026-12-09",
   "url": "https://kurzemnek.github.io/calculators-and-direct/",
   "author": {
     "@id": "https://kurzemnek.ru/#person"
   },
-  "about": "https://kurzemnek.ru/tools"
+  "about": [
+    "https://kurzemnek.ru/tools/cpl",
+    "https://kurzemnek.ru/tools/romi",
+    "https://kurzemnek.ru/tools/ab-test",
+    "https://kurzemnek.ru/method/direct"
+  ]
 }
   </script>
 </head>
@@ -50,19 +56,18 @@
           <div class="eyebrow"><span class="eyebrow-dot"></span>Deterministic Math &amp; Direct API</div>
           <h1>Расчётные контуры экономики и <em>API Яндекс Директа</em> для агентов</h1>
           <p class="lead">
-            Справочник открытых расчётных инструментов и проверенных сценариев работы ИИ-агента с API Яндекс Директа.
-            Интерактивные веб-версии всех формул доступны без регистрации в разделе
-            <a href="https://kurzemnek.ru/tools">инструментов на kurzemnek.ru</a>, а архитектурный разбор управления ставками —
-            на странице <a href="https://kurzemnek.ru/method/direct">автоматизации Директа</a>.
+            В архитектуре MRM языковая модель не считает денежные пороги и размеры выборок генерацией текста: арифметику исполняют проверяемые детерминированные модули.
+            Интерактивные расчёты открыты без регистрации в <a href="https://kurzemnek.ru/tools">каталоге инструментов на kurzemnek.ru</a>,
+            а правила допуска ИИ-агента к кампаниям описаны на странице <a href="https://kurzemnek.ru/method/direct">автоматизации Яндекс Директа</a>.
           </p>
           <div class="cta-row">
-            <a class="btn-island" href="https://kurzemnek.ru/tools"><span>Открыть все калькуляторы на kurzemnek.ru</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-island" href="https://kurzemnek.ru/method/direct"><span>Метод запуска агента в Директе</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
             <a class="btn-secondary" href="https://github.com/kurzemnek/yandex-direct-api-docs"><span>Репозиторий yandex-direct-api-docs</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
         <div class="bezel">
           <div class="bezel-core-dark">
-            <h3>Офлайн-поиск по справочнику API Директа</h3>
+            <h3>Офлайн-поиск по справочнику API Директа v5</h3>
             <pre><code>git clone https://github.com/kurzemnek/yandex-direct-api-docs.git
 cd yandex-direct-api-docs
 
@@ -70,7 +75,8 @@ python3 tools/docs.py find "Reports"
 python3 tools/docs.py find "создать кампанию" --route
 python3 tools/docs.py check</code></pre>
             <p style="color:#C6C0B4;font-size:0.86rem;margin:0.9rem 0 0;">
-              6 русских маршрутов от OAuth и выгрузки Reports с учётом НДС до сверки с оплатами CRM и защищённого исполнения.
+              Шесть маршрутов от OAuth и выгрузки Reports с явным правилом НДС до сверки с реестром оплат CRM и стоп-условием при обрыве атрибуции.
+              Подробнее о полномочиях в бою — <a href="https://kurzemnek.ru/cases/goliath">паспорт кейса Голиаф</a>.
             </p>
           </div>
         </div>
@@ -81,50 +87,174 @@ python3 tools/docs.py check</code></pre>
       <div class="container">
         <div class="bezel" data-reveal>
           <div class="bezel-core">
-            <h2>Канонические калькуляторы для проверки гипотез до запуска трафика</h2>
+            <h2>Разделение задач по каноническим калькуляторам</h2>
+            <p style="color:var(--ink-muted);max-width:74ch;">
+              Каждый инструмент решает строго одну расчётную задачу. Подмена планового потолка CPL фактическим расходом или подмена предварительного расчёта выборки пост-оценкой p-value ломает управленческое решение.
+            </p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Задача маркетолога / агента</th>
-                    <th>Контролируемые переменные</th>
-                    <th>Канонический инструмент</th>
+                    <th>Управленческая задача</th>
+                    <th>Входы и границы формулы</th>
+                    <th>Чего инструмент НЕ делает</th>
+                    <th>Канонический URL</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Потолок цены заявки и клика перед стартом РК</td>
-                    <td>Средний чек, маржинальность, конверсия в оплату, CR сайта</td>
-                    <td><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL и CPC</a></td>
+                    <td><strong>Потолок цены заявки и клика до старта РК</strong></td>
+                    <td>Средний чек первой продажи, маржинальность, резерв от маржинального дохода, прочие расходы на клиента, CR заявки в первую оплату, опционально CR клика и факт CPL той же когорты</td>
+                    <td>Не домысливает LTV повторных продаж и не заменяет пустые поля нулями (округляет пределы вниз до копеек)</td>
+                    <td><a href="https://kurzemnek.ru/tools/cpl">kurzemnek.ru/tools/cpl</a></td>
                   </tr>
                   <tr>
-                    <td>Сходимость юнит-экономики и возврата инвестиций</td>
-                    <td>CAC, LTV, маржа на клиента, возврат рекламного бюджета</td>
-                    <td><a href="https://kurzemnek.ru/tools/unit-economics">Юнит-экономика</a> и <a href="https://kurzemnek.ru/tools/romi">калькулятор ROMI</a></td>
+                    <td><strong>Одновременная сверка ROAS, ROMI от маржи и порога выручки</strong></td>
+                    <td>Объявленная рамка периода/когорты, выручка после возвратов, маржинальность до маркетинга, расходы на рекламу и прочий маркетинг</td>
+                    <td>Не смешивает валовую отдачу рекламы (<code>ROAS = выручка / реклама</code>) с окупаемостью всего маркетинга от маржи (<code>ROMI</code>)</td>
+                    <td><a href="https://kurzemnek.ru/tools/romi">kurzemnek.ru/tools/romi</a></td>
                   </tr>
                   <tr>
-                    <td>Проверка достоверности сплит-теста посадочных и объявлений</td>
-                    <td>Выборка, конверсия контроля и теста, статзначимость</td>
-                    <td><a href="https://kurzemnek.ru/tools/ab-test">Калькулятор A/B-тестов</a></td>
+                    <td><strong>Планирование размера выборки A/B-теста ДО запуска</strong></td>
+                    <td>Базовая конверсия <code>p₁</code>, минимальный обнаруживаемый эффект <code>MDE</code> (в относительных <code>%</code> от базы или абсолютных <code>п.п.</code>), 2 группы 1:1, двусторонний <code>α = 5%</code>, мощность <code>80%</code>, опционально суточный трафик и окно набора</td>
+                    <td><strong>Не проверяет достоверность уже проведённого теста</strong>, не считает p-value по наблюдавшимся конверсиям и не разрешает досрочную остановку при подглядывании</td>
+                    <td><a href="https://kurzemnek.ru/tools/ab-test">kurzemnek.ru/tools/ab-test</a></td>
                   </tr>
                   <tr>
-                    <td>Экономика SEO и контент-конвейера</td>
-                    <td>Себестоимость выпуска, трафик, конверсия и срок окупаемости</td>
-                    <td><a href="https://kurzemnek.ru/tools/content-cost">Калькулятор стоимости контента</a></td>
+                    <td><strong>Юнит-экономика первой услуги и обратный план воронки</strong></td>
+                    <td>Вклад клиента после привлечения vs постоянные расходы месяца; обратный счёт кликов и бюджета от плана первых оплат с округлением вверх на каждом шаге</td>
+                    <td>Не гарантирует ёмкость спроса в аукционе при кратном росте бюджета</td>
+                    <td><a href="https://kurzemnek.ru/tools/unit-economics">unit-economics</a> · <a href="https://kurzemnek.ru/tools/sales-funnel">sales-funnel</a></td>
                   </tr>
                   <tr>
-                    <td>Оценка окупаемости и очерёдности внедрения ИИ-агентов</td>
-                    <td>Трудозатраты команды, стоимость контура, риски и приоритет</td>
-                    <td><a href="https://kurzemnek.ru/tools/ai-roi">Окупаемость ИИ (AI ROI)</a>, <a href="https://kurzemnek.ru/tools/ai-priority">Матрица приоритетов</a> и <a href="https://kurzemnek.ru/tools/ai-brief">AI-бриф</a></td>
+                    <td><strong>Экономика контент-конвейера и внедрения ИИ-агентов</strong></td>
+                    <td>Себестоимость выпуска статьи, срок окупаемости SEO, трудозатраты команды и матрица рисков автоматизации</td>
+                    <td>Не подменяет пилотную диагностику готовности данных</td>
+                    <td><a href="https://kurzemnek.ru/tools/content-cost">content-cost</a> · <a href="https://kurzemnek.ru/tools/ai-roi">ai-roi</a> · <a href="https://kurzemnek.ru/tools/ai-priority">ai-priority</a></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
-    
+
+    <section class="section-tight" id="verified-calculations">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Контрольные расчёты · 100% воспроизводимость</div>
+          <h2>Эталонные формулы и сверяемые контрольные примеры</h2>
+          <p class="lead">
+            <strong>Все входные числа в примерах ниже — вымышленное учебное допущение</strong> для независимой проверки кода и сравнения онлайн-калькуляторов на одинаковых вводных.
+            Каждый ответ сверен напрямую с расчётными модулями <code>kurzemnek.ru</code>.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bezel span-6" data-reveal>
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">1 · Допустимый CPL и CPC</span>
+                <span class="tag">Первая продажа</span>
+              </div>
+              <h3><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL</a>: формула с резервом</h3>
+              <pre><code>Маржинальный доход (M) = Чек × (Маржа% / 100)
+Резерв (R)             = M × (Доля_резерва% / 100)
+Рекламный CAC с рез.   = max(0, M − R − Прочие_расходы)
+Допустимый CPL         = Рекламный_CAC × (CR_заявка_оплата% / 100)
+Порог CPL без резерва  = max(0, M − Прочие_расходы) × (CR_заявка_оплата% / 100)
+Допустимый CPC         = Допустимый_CPL × (CR_клик_заявка% / 100)</code></pre>
+              <p style="color:var(--ink-muted);margin:1rem 0 0.4rem;">
+                <strong>Контрольный расчёт (все входы — учебное допущение):</strong>
+                чек первой продажи <code>20 000 ₽</code>, маржинальность <code>40%</code>, резерв от маржинального дохода <code>50%</code>,
+                прочие расходы на привлечение клиента <code>500 ₽</code>, конверсия из заявки в первую оплату <code>10%</code>, из клика в заявку <code>3%</code>.
+              </p>
+              <ul class="clean-list">
+                <li>Маржинальный доход <code>M = 8 000 ₽</code>; выбранный резерв <code>R = 4 000 ₽</code>.</li>
+                <li>Рекламный CAC с резервом = <code>3 500 ₽</code> → <strong>допустимый CPL = <code>350 ₽</code></strong>; <strong>допустимый CPC = <code>10,5 ₽</code></strong>.</li>
+                <li><strong>Порог CPL без резерва = <code>750 ₽</code></strong> (покрывает только переменные затраты и прочее привлечение <code>500 ₽</code>, оставляя <code>0 ₽</code> на постоянные расходы и прибыль).</li>
+                <li>При фактическом рекламном CPL той же когорты <code>300 ₽</code> (<strong>допущение</strong>) отклонение факт − предел составляет <code>−50 ₽</code> за заявку.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bezel span-6" data-reveal>
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">2 · ROAS против ROMI</span>
+                <span class="tag">Когорта после возвратов</span>
+              </div>
+              <h3><a href="https://kurzemnek.ru/tools/romi">Калькулятор ROMI и ROAS</a>: почему высокий ROAS бывает убыточным</h3>
+              <pre><code>Маржинальный доход (M) = Выручка_после_возвратов × (Маржа% / 100)
+Весь маркетинг (K)     = Расход_на_рекламу + Прочий_маркетинг
+ROAS                   = Выручка_после_возвратов / Расход_на_рекламу
+ROMI (%)               = ((M − K) / K) × 100%
+Порог выручки ROMI=0%  = K / (Маржа% / 100)   [при K &gt; 0 и Маржа% &gt; 0]</code></pre>
+              <p style="color:var(--ink-muted);margin:1rem 0 0.4rem;">
+                <strong>Два контрольных сценария (все входы — учебное допущение):</strong>
+              </p>
+              <ul class="clean-list">
+                <li><strong>Сценарий А (маржа покрывает маркетинг):</strong> выручка когорты после возвратов <code>600 000 ₽</code>, маржа <code>40%</code>, реклама <code>120 000 ₽</code>, прочий маркетинг <code>40 000 ₽</code> → <code>M = 240 000 ₽</code>, <code>K = 160 000 ₽</code>, остаток <code>+80 000 ₽</code>, <strong><code>ROAS = 5</code> (<code>500%</code>)</strong>, <strong><code>ROMI = 50%</code></strong>, порог выручки <code>400 000 ₽</code>.</li>
+                <li><strong>Сценарий Б (ловушка положительного ROAS):</strong> выручка <code>500 000 ₽</code>, маржа <code>25%</code>, реклама <code>125 000 ₽</code>, прочий маркетинг <code>45 000 ₽</code> → <strong><code>ROAS = 4</code> (<code>400%</code>)</strong> выглядит успешным, но <code>M = 125 000 ₽</code> меньше <code>K = 170 000 ₽</code>: остаток <code>−45 000 ₽</code>, <strong><code>ROMI = −26,47%</code></strong>, до порога окупаемости маркетинга (<code>680 000 ₽</code>) не хватает <code>180 000 ₽</code> выручки.</li>
+                <li>При <code>K = 0 ₽</code> процент <code>ROMI</code> математически не определён (деление на ноль блокируется).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bezel span-12" data-reveal>
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">3 · Планирование выборки A/B-теста до старта</span>
+                <span class="tag">R power.prop.test (strict=FALSE)</span>
+              </div>
+              <h3><a href="https://kurzemnek.ru/tools/ab-test">Калькулятор выборки A/B-теста</a>: проценты против процентных пунктов</h3>
+              <p style="color:var(--ink-muted);max-width:78ch;">
+                Инструмент рассчитывает <strong>объём выборки на каждый вариант до запуска эксперимента</strong> для одной бинарной метрики на двух независимых группах <code>1:1</code>
+                при двустороннем уровне значимости <code>α = 5%</code> (<code>z<sub>1−α/2</sub> = 1,959964</code>) и мощности <code>1 − β = 80%</code> (<code>z<sub>1−β</sub> = 0,841621</code>)
+                по нормальному приближению двух долей без поправки на непрерывность (эквивалентно решению <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.prop.test.html"><code>power.prop.test</code> в R</a> относительно <code>n</code>).
+              </p>
+              <pre><code>p̄ = (p₁ + p₂) / 2
+n_per_variant = ceil( ( (z_{1−α/2} · √(2 · p̄ · (1 − p̄)) + z_{1−β} · √(p₁(1 − p₁) + p₂(1 − p₂))) / (p₂ − p₁) )² )
+n_total       = 2 · n_per_variant</code></pre>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Режим ввода MDE в форме</th>
+                      <th>Учебные входы (допущение)</th>
+                      <th>Целевая конверсия p₂</th>
+                      <th>Выборка на вариант</th>
+                      <th>Всего на 2 группы (1:1)</th>
+                      <th>Проверка срока при 1 000 уч./сут и окне 14 дн. (допущение)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Относительный MDE, % от базы</strong></td>
+                      <td>База <code>p₁ = 5%</code>, относительный рост <code>+20%</code></td>
+                      <td><code>6%</code> (разница <code>+1 п.п.</code>)</td>
+                      <td><strong><code>8 158</code></strong> чел.</td>
+                      <td><strong><code>16 316</code></strong> чел.</td>
+                      <td>Набор займёт <strong><code>17 дн.</code></strong>; для набора за 14 дн. нужно не менее <strong><code>1 166 уч./сут</code></strong> (трафика не хватает)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Абсолютный MDE, п.п.</strong></td>
+                      <td>База <code>p₁ = 5%</code>, абсолютная прибавка <code>+1 п.п.</code></td>
+                      <td><code>6%</code> (относительный рост <code>+20%</code>)</td>
+                      <td><strong><code>8 158</code></strong> чел.</td>
+                      <td><strong><code>16 316</code></strong> чел.</td>
+                      <td>Тождественный результат; если по ошибке ввести <code>20 п.п.</code> вместо <code>20%</code>, цель станет <code>25%</code> (<code>n = 49</code> на группу — занижение выборки в 166 раз)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -132,7 +262,7 @@ python3 tools/docs.py check</code></pre>
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
         <p style="margin:0 0 0.8rem;max-width:44ch;">
-          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          Технический индекс репозиториев, JSON-схем, CLI-контрактов и воспроизводимых бенчмарков экосистемы
           <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
           Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
         </p>
@@ -144,11 +274,11 @@ python3 tools/docs.py check</code></pre>
         <strong>Первоисточник на kurzemnek.ru</strong>
         <ul class="footer-links">
           <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
-          <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
-          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
-          <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
-          <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
-          <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
+          <li><a href="https://kurzemnek.ru/method/direct">Автоматизация Яндекс Директа с ИИ</a></li>
+          <li><a href="https://kurzemnek.ru/tools/cpl">Калькулятор допустимого CPL</a></li>
+          <li><a href="https://kurzemnek.ru/tools/romi">Калькулятор ROMI и ROAS</a></li>
+          <li><a href="https://kurzemnek.ru/tools/ab-test">Калькулятор выборки A/B-теста</a></li>
+          <li><a href="https://kurzemnek.ru/cases/goliath">Кейс ИИ-агента Голиаф</a></li>
         </ul>
       </div>
       <div>

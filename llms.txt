@@ -1,20 +1,28 @@
-# Machine-Readable Marketing (MRM) — Open-Source Developer Specification
+# Machine-Readable Marketing (MRM) — Open-Source Specifications, JSON Schemas & Reproducible Benchmarks
 
-> Technical specification index, JSON Schemas, and CLI contracts for open-source AI marketing infrastructure by Valery Kurzemnek. Canonical methodology, interactive calculators, desktop builds, and verified production case studies live at https://kurzemnek.ru.
+> Developer index, validated JSON Schemas (Draft 2020-12), deterministic marketing formulas, and open CPU benchmarks for the Machine-Readable Marketing (MRM) ecosystem by Valery Kurzemnek. Canonical methodology, downloadable desktop builds, interactive calculators, and production case studies live at https://kurzemnek.ru.
 
-## Canonical Hubs (kurzemnek.ru)
-- [Авторский сайт Валерия Курземнека](https://kurzemnek.ru/)
-- [Методология Машиночитаемого маркетинга](https://kurzemnek.ru/method)
-- [Трансграничный монстр — обезличивание выгрузок из CRM для нейросетей](https://kurzemnek.ru/tools/monstr)
-- [Ушастик — локальная расшифровка звонков и встреч без интернета](https://kurzemnek.ru/tools/ushastik)
-- [Бесплатные калькуляторы экономики маркетинга и ИИ](https://kurzemnek.ru/tools)
-- [Проверенные кейсы ИИ-агентов (Голиаф, Прометей, 152-ФЗ)](https://kurzemnek.ru/cases)
-- [Инженерный блог о маркетинге и ИИ](https://kurzemnek.ru/blog)
+## Five Primary Routes on kurzemnek.ru
+- [Управление Яндекс Директом и ИИ-агент Голиаф](https://kurzemnek.ru/cases/goliath): проверенные рамки расходов с НДС, оплат и ROAS; методика запуска агента — https://kurzemnek.ru/method/direct
+- [Машиночитаемый маркетинг (канон v2.0 и стандарт петли v1.0)](https://kurzemnek.ru/method): полный Markdown канона — https://kurzemnek.ru/method.md ; шесть требований одной проверяемой петли v1.0 (MM-01..MM-06) — https://kurzemnek.ru/method/specification ; аудит сквозной аналитики Соломон — https://kurzemnek.ru/cases/solomon
+- [Трансграничный монстр — локальное обезличивание CRM и 1С](https://kurzemnek.ru/tools/monstr): готовые сборки стабильного релиза v1.5.3 для Windows (.exe) и macOS (.zip), запуск на Linux из исходников Python 3.9+ (ветка main v1.6.0); правовые границы 152-ФЗ — https://kurzemnek.ru/cases/transgran-monstr
+- [Ушастик — локальная офлайн-расшифровка звонков по ролям](https://kurzemnek.ru/tools/ushastik): доступные бинарные архивы v0.3.1 для Windows x64 и macOS 15+ (Apple Silicon и Intel, файлы до 90 минут, выходы TXT / SRT / JSON); исходный код v0.4.0 (до 240 минут, transcript.md, call_metrics, --cli) — https://github.com/kurzemnek/ushastik
+- [Детерминированные калькуляторы экономики и выборки A/B](https://kurzemnek.ru/tools): допустимый CPL с резервом — https://kurzemnek.ru/tools/cpl ; ROAS и ROMI от маржи — https://kurzemnek.ru/tools/romi ; планирование размера выборки A/B-теста до запуска (MDE в % и п.п.) — https://kurzemnek.ru/tools/ab-test
 
-## Technical Specifications & Schemas (kurzemnek.github.io)
-- [MRM Architecture & L0–L3 Gate Specification](https://kurzemnek.github.io/spec/)
-- [transgran-monstr CLI & HMAC Pseudonymization Spec](https://kurzemnek.github.io/transgran-monstr/)
-- [ushastik Offline ASR & call_metrics Spec](https://kurzemnek.github.io/ushastik/)
-- [Deterministic Formulas & Yandex Direct API Reference](https://kurzemnek.github.io/calculators-and-direct/)
-- [JSON Schema: .mrm.json Dataset Passport v1](https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json)
-- [JSON Schema: ushastik call_metrics v1](https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json)
+## Technical Specifications & Validated JSON Schemas (kurzemnek.github.io)
+- [MRM Standard v1.0 ↔ Canon v2.0, Money Spine & End-to-End Reconciliation Example](https://kurzemnek.github.io/spec/)
+- [transgran-monstr (v1.5.3 Release / v1.6.0 Spec) & CRM/1C Benchmark vs MaskSheet-class & Presidio](https://kurzemnek.github.io/transgran-monstr/)
+- [ushastik (v0.3.1 Binaries / v0.4.0 CLI) & Russian Telephony CPU Benchmark (2-ch PBX vs Mono, GigaAM-v3, Whisper)](https://kurzemnek.github.io/ushastik/)
+- [Verified Control Calculations (CPL, ROMI/ROAS, Pre-Launch A/B Sample Size) & Yandex Direct API v5](https://kurzemnek.github.io/calculators-and-direct/)
+- [JSON Schema: .mrm.json Sanitization Passport (mrm.prep.v1)](https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json)
+- [JSON Schema: ushastik Deterministic Call Metrics (v0.4.0+)](https://kurzemnek.github.io/schema/ushastik-call-metrics-v1.schema.json)
+
+## Open Reproducible Benchmarks (100% Synthetic Datasets, 0 Real PII)
+- [Benchmark 1 Protocol & Results JSON (CRM CSV + 3-Sheet 1C XLSX with Hidden Sheet)](https://kurzemnek.github.io/benchmarks/monstr/results.json)
+- [Benchmark 1 Evaluator Script](https://kurzemnek.github.io/benchmarks/monstr/evaluate_monstr_benchmark.py)
+- [Benchmark 1 Synthetic CRM Dataset (seed=20261209)](https://kurzemnek.github.io/benchmarks/monstr/synthetic_crm_deals.csv)
+- [Benchmark 1 Synthetic 1C Multi-Sheet Workbook](https://kurzemnek.github.io/benchmarks/monstr/synthetic_1c_multisheet.xlsx)
+- [Benchmark 1 Microsoft Presidio RU Profile](https://kurzemnek.github.io/benchmarks/monstr/presidio_ru_config.json)
+- [Benchmark 2 Protocol & Results JSON (Russian Calls on CPU: Ushastik, GigaAM-v3, faster-whisper, whisper.cpp)](https://kurzemnek.github.io/benchmarks/ushastik/results.json)
+- [Benchmark 2 Evaluator Script](https://kurzemnek.github.io/benchmarks/ushastik/evaluate_ushastik_benchmark.py)
+- [Benchmark 2 Ground Truth & Audio SHA-256 Manifest](https://kurzemnek.github.io/benchmarks/ushastik/ground_truth_calls.json)

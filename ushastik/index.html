@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ushastik — CLI-конвейер офлайн-расшифровки и JSON-схема call_metrics</title>
-  <meta name="description" content="Техническая спецификация ushastik: локальное распознавание русской речи, диаризация спикеров и детерминированный расчёт метрик звонка call_metrics без облака.">
+  <title>ushastik: сборка v0.3.1, код v0.4.0 и открытый бенчмарк с GigaAM-v3 и Whisper на CPU</title>
+  <meta name="description" content="Техническая спецификация и воспроизводимый CPU-бенчмарк программы Ушастик: отличие релиза v0.3.1 (до 90 мин, TXT/SRT/JSON) от кода v0.4.0 (240 мин, MD, call_metrics, CLI), сравнение 2 каналов АТС и моно-диаризации с GigaAM-v3, faster-whisper и whisper.cpp.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kurzemnek.github.io/ushastik/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="ushastik — CLI-конвейер офлайн-расшифровки и JSON-схема call_metrics">
-  <meta property="og:description" content="Техническая спецификация ushastik: локальное распознавание русской речи, диаризация спикеров и детерминированный расчёт метрик звонка call_metrics без облака.">
+  <meta property="og:title" content="ushastik: сборка v0.3.1, код v0.4.0 и открытый бенчмарк с GigaAM-v3 и Whisper на CPU">
+  <meta property="og:description" content="Техническая спецификация и воспроизводимый CPU-бенчмарк программы Ушастик: отличие релиза v0.3.1 (до 90 мин, TXT/SRT/JSON) от кода v0.4.0 (240 мин, MD, call_metrics, CLI), сравнение 2 каналов АТС и моно-диаризации с GigaAM-v3, faster-whisper и whisper.cpp.">
   <meta property="og:url" content="https://kurzemnek.github.io/ushastik/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,12 +21,16 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "ushastik",
+  "version": "0.4.0",
+  "dateModified": "2026-12-09",
   "codeRepository": "https://github.com/kurzemnek/ushastik",
   "programmingLanguage": "Python",
   "license": "https://opensource.org/licenses/MIT",
   "targetProduct": {
     "@type": "SoftwareApplication",
     "name": "Ушастик",
+    "softwareVersion": "0.3.1",
+    "operatingSystem": "Windows 10/11 x64, macOS 15+ (Apple Silicon, Intel)",
     "url": "https://kurzemnek.ru/tools/ushastik"
   },
   "author": {
@@ -53,77 +57,281 @@
     <section class="section">
       <div class="container hero-split" data-reveal>
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>kurzemnek/ushastik · v0.4</div>
-          <h1>Спецификация <em>ushastik</em>: офлайн-распознавание и метрики звонков</h1>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Сборка v0.3.1 · Исходный код v0.4.0</div>
+          <h1>Спецификация и бенчмарк <em>ushastik</em>: русские звонки и роли на CPU</h1>
           <p class="lead">
-            Локальный конвейер русской речи и диаризации спикеров для отделов продаж, кастдевов и рабочих встреч.
-            Готовые сборки для Windows и macOS (Apple Silicon и Intel) с визуальным плеером опубликованы на странице
-            <a href="https://kurzemnek.ru/tools/ushastik">программы Ушастик на kurzemnek.ru</a>.
+            Локальный офлайн-конвейер распознавания русской речи и разделения говорящих для отделов продаж, кастдевов и рабочих встреч без отправки записей в облако.
+            Готовые бинарные архивы <strong>доступной сборки v0.3.1</strong> (файлы до <strong>90 минут</strong>, экспорт <code>TXT / SRT / JSON</code>, модели уже внутри архива ~600 МБ)
+            опубликованы на странице <a href="https://kurzemnek.ru/tools/ushastik">программы Ушастик на kurzemnek.ru</a> и в репозитории <a href="https://github.com/kurzemnek/ushastik">github.com/kurzemnek/ushastik</a>.
           </p>
           <div class="cta-row">
-            <a class="btn-island" href="https://kurzemnek.ru/tools/ushastik"><span>Скачать Ушастик для Windows и macOS</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-            <a class="btn-secondary" href="/schema/ushastik-call-metrics-v1.schema.json"><span>Открыть схему call_metrics</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-island" href="https://kurzemnek.ru/tools/ushastik"><span>Скачать Ушастик v0.3.1 (Windows / macOS)</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="https://github.com/kurzemnek/ushastik"><span>Исходный код v0.4.0 на GitHub</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </div>
         </div>
         <div class="bezel">
           <div class="bezel-core-dark">
-            <h3>CLI-режим для агентских конвейеров</h3>
-            <pre><code>python engine.py --cli ./calls/2026-11 \
+            <div class="spec-meta">
+              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">v0.4.0 CLI · Offline CPU</span>
+              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">0 сетевых вызовов</span>
+            </div>
+            <h3>Пакетный CLI-режим в ветке кода v0.4.0</h3>
+            <pre><code>python3 engine.py --cli ./calls/2026-11 \
   --output ./transcripts \
   --mode speakers --speakers 2 --language ru
 
-# Выходные файлы на каждую запись (до 240 мин):
-# transcript.md   · компактный диалог + таблица баланса
-# transcript.json · таймкоды слов + блок call_metrics
-# transcript.txt  · чистый текст
-# transcript.srt  · субтитры</code></pre>
+# Атомарные выходные файлы в коде v0.4.0 (до 240 мин):
+# transcript.txt  · читаемый диалог с таймкодами
+# transcript.srt  · субтитры
+# transcript.md   · сжатый отчёт для LLM + баланс речи
+# transcript.json · сегменты, слова и блок call_metrics</code></pre>
+            <p style="color:#C6C0B4;font-size:0.85rem;margin:0.9rem 0 0;">
+              В скачиваемых архивах релиза <code>v0.3.1</code> действуют лимит <strong>90 минут</strong> и три выходных файла (<code>TXT / SRT / JSON</code>).
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-tight">
-      <div class="container bento-grid">
-        <article class="bezel span-7" data-reveal>
+    <section class="section-tight" id="versions">
+      <div class="container">
+        <div class="bezel" data-reveal>
           <div class="bezel-core">
-            <h2>Детерминированный блок <code>call_metrics</code></h2>
-            <p style="color:var(--ink-muted);">
-              Чтобы языковая модель не угадывала темп беседы и долю монолога продавца «на глаз», движок рассчитывает физические метрики по таймкодам сегментов до передачи текста агенту:
-            </p>
-            <pre><code>{
-  "duration_sec": 612.4,
-  "speech_sec": 524.1,
-  "silence_ratio": 0.144,
-  "turn_switches": 46,
-  "overlap_segments": 3,
-  "speakers": [
-    {
-      "speaker_id": "SPEAKER_00",
-      "label": "Менеджер Анна",
-      "speech_sec": 241.0,
-      "share_ratio": 0.46,
-      "turns": 23,
-      "max_monologue_sec": 38.5,
-      "words_per_min": 134.2
-    }
-  ]
-}</code></pre>
+            <h2>Точная граница версий: готовая сборка v0.3.1 против ветки кода v0.4.0</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Поставка</th>
+                    <th>Версия и коммит</th>
+                    <th>ОС и автономность</th>
+                    <th>Максимальная длина файла и выходы</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Готовые бинарные архивы для скачивания</strong></td>
+                    <td><code>v0.3.1</code> · тег <code>6393d60</code> (<a href="https://github.com/kurzemnek/ushastik/releases/tag/v0.3.1">релиз 05.11.2026</a>)</td>
+                    <td><strong>Windows 10/11 x64</strong> (<code>Ushastik.exe</code> + <code>_internal</code>), <strong>macOS 15+ Apple Silicon</strong> и <strong>macOS 15+ Intel</strong> (отдельные нативные <code>.app</code>, подпись ad-hoc). Модели включены в архив (~600 МБ), Python и FFmpeg не нужны; на Mac проверена работа под <code>sandbox-exec (deny network*)</code>.</td>
+                    <td>До <strong>90 минут</strong> на файл. Выходы: <code>transcript.txt</code>, <code>transcript.srt</code>, <code>transcript.json</code>. Режимы: «По голосам», «Два канала», «Общий текст».</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Исходный код репозитория (CLI + MRM v2.0)</strong></td>
+                    <td><code>v0.4.0</code> · ветка <code>main</code>, коммит <code>53dbd3b</code> (актуально на 01.12.2026)</td>
+                    <td>Запуск из исходников Python 3.11+ на Windows, macOS и Linux после однократной загрузки моделей скриптом <code>fetch_models.py</code>. Нативные архивы <code>0.4.0</code> для витрины выпускаются отдельной сборкой.</td>
+                    <td>До <strong>240 минут (4 часов)</strong> с потоковым декодированием PCM; добавлены 4-й файл <code>transcript.md</code>, детерминированный блок <a href="/schema/ushastik-call-metrics-v1.schema.json"><code>call_metrics</code></a>, рекурсивный обход вложенных папок АТС и флаг <code>--cli</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </article>
-
-        <article class="bezel span-5" data-reveal>
-          <div class="bezel-core">
-            <h2>Связка со сквозной воронкой и обезличиванием</h2>
-            <ul class="clean-list">
-              <li>Перед отправкой расшифровки во внешнюю LLM файл <code>transcript.md</code> или <code>transcript.json</code> очищается от телефонов и имён через <a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр</a>.</li>
-              <li>Влияние качества обработки звонков на узкие места сделок считается через <a href="https://kurzemnek.ru/tools/sales-funnel">калькулятор воронки продаж</a> и <a href="https://kurzemnek.ru/tools/conversion">калькулятор конверсии</a>.</li>
-              <li>Примеры промптов и регламентов разбора звонков собраны в <a href="https://kurzemnek.ru/blog">блоге Курземнека</a>.</li>
-            </ul>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
-    
+
+    <section class="section-tight" id="benchmark">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый CPU-бенчмарк · 09.12.2026</div>
+          <h2>Сравнение на CPU: Ушастик, GigaAM-v3, faster-whisper и whisper.cpp + 2 канала АТС против моно</h2>
+          <p class="lead">
+            <strong>Маркировка набора: СИНТЕТИЧЕСКИЙ УЧЕБНЫЙ НАБОР (ДОПУЩЕНИЕ), 0 РЕАЛЬНЫХ ПДн.</strong>
+            Все 6 конфигураций запущены в отдельных изолированных процессах с заблокированным сокетом (<code>socket.socket.connect</code> запрещён) и фиксированным числом потоков
+            <code>CPU_THREADS = 8</code> на одном процессоре <code>AMD Ryzen 7 7800X3D</code> (8 ядер / 16 потоков, <code>30,9 ГиБ</code> ОЗУ,
+            <code>Linux 6.6.114.1-microsoft-standard-WSL2 x86_64</code>, <code>Python 3.14.4</code>).
+            Чтобы не штрафовать модели за запись чисел цифрами (<code>148 500</code> у Whisper) против числительных словами (<code>сто сорок восемь тысяч пятьсот</code> у буквенного <code>GigaAM-v3 CTC</code>),
+            применена открытая каноническая нормализация русских числительных (в <code>results.json</code> параллельно сохранён и сырой <code>raw_unnormalized_wer_pct</code>).
+          </p>
+        </div>
+
+        <div class="bezel" data-reveal>
+          <div class="bezel-core">
+            <h3>Таблица 1. Агрегированное сравнение движков и готового конвейера на CPU (8 потоков)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Система, точные версии пакетов и класс испытания</th>
+                    <th>Корпус прогона</th>
+                    <th>WER / CER (норм.)</th>
+                    <th>Точность ролей (100% − cpWER)</th>
+                    <th>Скорость CPU (RTF)</th>
+                    <th>Пиковая память (Peak RSS)</th>
+                    <th>Экспорт TXT/SRT/MD/JSON</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ушастик v0.4.0 — режим «Два канала» (stereo АТС)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Готовый конвейер продукта (<code>commit 53dbd3b</code>, <code>faster-whisper 1.2.1 small int8</code>, <code>ctranslate2 4.9.2</code>, <code>av 18.1.0</code>)</span></td>
+                    <td>2 стереофайла 16 кГц (<code>66,25 с</code>, вкл. перебивание)</td>
+                    <td>По каналам <code>cpWER</code>: <strong>7,98%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(линейная склейка без word-таймкодов: 62,58%*)</span></td>
+                    <td><strong>92,02%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(0 спорных слов; на перебивании — <strong>97,30%</strong>)</span></td>
+                    <td><strong>0,0983</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(6,51 с на 66,25 с)</span></td>
+                    <td><strong>941,2 МиБ</strong></td>
+                    <td><strong>100% (4 из 4 файлов)</strong> + <code>call_metrics</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ушастик v0.4.0 — режим «По голосам» (моно + диаризация)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Готовый конвейер продукта (<code>faster-whisper 1.2.1 small int8</code> + <code>sherpa-onnx 2.0.3</code> <code>pyannote-3.0 + eres2netv2</code>, <code>onnxruntime 1.32.0</code>)</span></td>
+                    <td>4 монофайла (<code>156,51 с</code>: три 16 кГц + один узкополосный 8 кГц)</td>
+                    <td><strong>16,88%</strong> / <strong>10,08%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(на 16 кГц: 0,00%…10,11%; на 8 кГц: 47,19%)</span></td>
+                    <td><strong>80,57%</strong> по всем 4;<br><strong>91,56%</strong> на 16 кГц<br><span style="font-size:0.8rem;color:var(--ink-muted);">(100,0% на call_03)</span></td>
+                    <td><strong>0,2235</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(34,98 с на 156,51 с)</span></td>
+                    <td><strong>1 163,1 МиБ</strong></td>
+                    <td><strong>100% (4 из 4 файлов)</strong> + <code>call_metrics</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>GigaAM-v3 CTC (чистый ASR-движок без ролей)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Отдельный акустический движок (<a href="https://github.com/salute-developers/GigaAM/blob/main/evaluation.md"><code>ai-sage/GigaAM-v3</code></a>, <code>revision ctc</code>, <code>torch 2.15.0+cpu fp32</code>)</span></td>
+                    <td>4 монофайла (<code>156,51 с</code>)</td>
+                    <td><strong>2,23%</strong> / <strong>0,58%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(лучшая точность на 8 кГц: <strong>1,12%</strong>)</span></td>
+                    <td><em>Функция отсутствует</em> в самом ASR-движке</td>
+                    <td><strong>0,0258</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(4,03 с — в 39× быстрее речи)</span></td>
+                    <td><strong>1 782,4 МиБ</strong></td>
+                    <td><em>Отсутствует</em> (строка без пунктуации, SRT и метрик)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>whisper.cpp (ggml-small, C++ CPU без VAD и ролей)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Отдельный C++ движок (<a href="https://github.com/ggml-org/whisper.cpp"><code>whisper.cpp</code></a> через <code>pywhispercpp 1.5.1</code>, <code>ggml-small.bin</code>)</span></td>
+                    <td>4 монофайла (<code>156,51 с</code>)</td>
+                    <td><strong>7,01%</strong> / <strong>1,16%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(на 8 кГц без среза VAD: 13,48%)</span></td>
+                    <td><em>Функция отсутствует</em> в базовом движке</td>
+                    <td><strong>0,1215</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(19,02 с на 156,51 с)</span></td>
+                    <td><strong>828,2 МиБ</strong></td>
+                    <td><em>Отсутствует</em> (массив сегментов)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>faster-whisper 1.2.1 (large-v3-turbo, int8)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Отдельный ASR-движок (<a href="https://github.com/SYSTRAN/faster-whisper"><code>faster-whisper 1.2.1</code></a>, <code>ctranslate2 4.9.2</code>, <code>Silero VAD</code>)</span></td>
+                    <td>4 монофайла (<code>156,51 с</code>)</td>
+                    <td><strong>13,69%</strong> / <strong>10,44%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(на 16 кГц: 0,00%…3,37%; на 8 кГц срез VAD: 42,70%)</span></td>
+                    <td><em>Функция отсутствует</em> в самом ASR-движке</td>
+                    <td><strong>0,1455</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(22,77 с + 10,76 с старт)</span></td>
+                    <td><strong>1 717,4 МиБ</strong></td>
+                    <td><em>Отсутствует</em> (генератор Python)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>faster-whisper 1.2.1 (small, int8)</strong><br><span style="font-size:0.82rem;color:var(--ink-muted);">Отдельный ASR-движок (<code>Systran/faster-whisper-small</code>, <code>int8</code>, <code>Silero VAD</code>)</span></td>
+                    <td>4 монофайла (<code>156,51 с</code>)</td>
+                    <td><strong>17,83%</strong> / <strong>10,81%</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(на 16 кГц: 0,00%…12,36%; на 8 кГц срез VAD: 48,31%)</span></td>
+                    <td><em>Функция отсутствует</em> в самом ASR-движке</td>
+                    <td><strong>0,0742</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">(11,62 с на 156,51 с)</span></td>
+                    <td><strong>720,3 МиБ</strong></td>
+                    <td><em>Отсутствует</em> (генератор Python)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="color:var(--ink-muted);font-size:0.86rem;margin:0.9rem 0 0;">
+              *Примечание по режиму <code>channels</code> в <code>v0.4.0</code>: на записях короче 5 минут пословные таймкоды отключены (<code>word_timestamps=False</code>), поэтому паузы собеседника внутри отдельной дорожки объединяются VAD в длинный сегмент канала. Текст и роль каждого участника сохраняются с <code>cpWER = 7,98%</code>, но для мелкого чередования коротких реплик по секундам предпочтительно включать пословные таймкоды или выгружать 2 канала АТС.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bezel span-7" data-reveal>
+            <div class="bezel-core">
+              <h3>Таблица 2. 2 канала АТС против моно-диаризации и узкой полосы 8 кГц</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Сценарий записи</th>
+                      <th>Ушастик: 2 канала АТС</th>
+                      <th>Ушастик: моно + диаризация</th>
+                      <th>GigaAM-v3 CTC (моно текст)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>call_01 (16 кГц, цены 148 500 ₽ / 400 950 ₽, счёт № 412)</strong></td>
+                      <td><code>cpWER 12,36%</code> · роли <strong>87,64%</strong> · <code>RTF 0,0955</code></td>
+                      <td><code>WER 10,11%</code> · роли <strong>89,89%</strong> · <code>RTF 0,2653</code></td>
+                      <td><code>WER 3,37%</code> · без ролей · <code>RTF 0,0258</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>call_02 (16 кГц, перебивание клиента −1,15 с)</strong></td>
+                      <td><code>cpWER 2,70%</code> · роли <strong>97,30%</strong> · <code>0</code> спорных слов</td>
+                      <td><code>WER 2,70%</code> · роли <strong>86,49%</strong> · <code>uncertain_word_count = 3</code> слова ASR в <code>call_metrics</code> (<code>unassigned_words = 4</code> канонических слова после раскрытия числительных в <code>cpWER</code>)</td>
+                      <td><code>WER 4,05%</code> · без ролей · <code>RTF 0,0267</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>call_01 (8 кГц узкая полоса 300–3400 Гц + шум линии)</strong></td>
+                      <td><em>Моно-тракт</em></td>
+                      <td><code>WER 47,19%</code> (Silero VAD отрезал 2 глухие мужские реплики)</td>
+                      <td><code>WER 1,12%</code> (все 6 реплик сохранены)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>call_03 (16 кГц моно, фикстура Irina / Pavel, 53,8 с)</strong></td>
+                      <td><em>Моно-запись</em></td>
+                      <td><code>WER 0,00%</code> · роли <strong>100,00%</strong> · <code>RTF 0,1880</code></td>
+                      <td><code>WER 0,00%</code> · без ролей · <code>RTF 0,0257</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="color:var(--ink-muted);font-size:0.86rem;margin:0.9rem 0 0;">
+                <strong>Практический вывод для отдела продаж:</strong> если виртуальная АТС (UIS, CoMagic, Манго, Битрикс24) умеет отдавать стереозапись в два раздельных канала, выгружайте стерео — на перебиваниях аппаратное разделение каналов даёт <strong>97,30%</strong> ролевой точности и ускоряет обработку на CPU в 2,4 раза (<code>RTF 0,1017</code> против <code>0,2443</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="bezel span-5" data-reveal>
+            <div class="bezel-core-dark">
+              <div class="spec-meta">
+                <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">VALID · ushastik-call-metrics-v1.schema.json</span>
+              </div>
+              <h3>Детерминированный блок <code>call_metrics</code> (v0.4.0)</h3>
+              <p style="color:#C6C0B4;font-size:0.85rem;margin:0 0 0.7rem;">
+                Фактический срез <code>call_metrics</code> из прогона <code>call_02_overlap_mono_16k.wav</code> (внутренний счётчик движка фиксирует <code>uncertain_word_count: 3</code> слова распознанного текста на стыке голосов; после нормализации числительных для расчёта ролевого <code>cpWER</code> им соответствуют <code>unassigned_words: 4</code> канонических слова):
+              </p>
+              <pre><code>{
+  "duration_seconds": 29.804,
+  "speech_seconds": 25.58,
+  "silence_ratio": 0.1417,
+  "segment_count": 8,
+  "word_count": 70,
+  "uncertain_word_count": 3,
+  "turn_switches": 5,
+  "overlap_or_uncertain_segments": 2,
+  "speakers": {
+    "speaker_1": {
+      "name": "Спикер 1",
+      "talk_seconds": 12.94,
+      "share_pct": 51.2,
+      "turns": 3,
+      "longest_monologue_seconds": 5.2,
+      "word_count": 31,
+      "words_per_minute": 143.7
+    },
+    "speaker_2": {
+      "name": "Спикер 2",
+      "talk_seconds": 12.32,
+      "share_pct": 48.8,
+      "turns": 3,
+      "longest_monologue_seconds": 5.14,
+      "word_count": 36,
+      "words_per_minute": 175.3
+    }
+  }
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="bezel span-12" data-reveal>
+            <div class="bezel-core">
+              <h3>Архив воспроизведения и границы испытания</h3>
+              <p style="color:var(--ink-muted);max-width:78ch;">
+                Все синтетические WAV-записи, эталон реплик и скрипт изолированного замера открыты в каталоге <code>/benchmarks/ushastik/</code>.
+                Перед отправкой готовых расшифровок <code>transcript.md</code> или <code>transcript.json</code> во внешнюю LLM очистите их от продиктованных телефонов и ФИО через <a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр</a>.
+              </p>
+              <ul class="clean-list">
+                <li>Протокол и скрипты: <a href="/benchmarks/ushastik/results.json"><code>results.json</code></a> · <a href="/benchmarks/ushastik/ground_truth_calls.json"><code>ground_truth_calls.json</code></a> · <a href="/benchmarks/ushastik/evaluate_ushastik_benchmark.py"><code>evaluate_ushastik_benchmark.py</code></a> · <a href="/benchmarks/ushastik/generate_synthetic_calls.py"><code>generate_synthetic_calls.py</code></a> · <a href="/schema/ushastik-call-metrics-v1.schema.json"><code>ushastik-call-metrics-v1.schema.json</code></a>.</li>
+                <li>Синтетические аудиозаписи (<code>0</code> реальных ПДн): <a href="/benchmarks/ushastik/audio/call_01_stereo_16k.wav"><code>call_01_stereo_16k.wav</code></a> · <a href="/benchmarks/ushastik/audio/call_01_mono_16k.wav"><code>call_01_mono_16k.wav</code></a> · <a href="/benchmarks/ushastik/audio/call_01_telephony_8k_mono.wav"><code>call_01_telephony_8k_mono.wav</code></a> · <a href="/benchmarks/ushastik/audio/call_02_overlap_stereo_16k.wav"><code>call_02_overlap_stereo_16k.wav</code></a> · <a href="/benchmarks/ushastik/audio/call_02_overlap_mono_16k.wav"><code>call_02_overlap_mono_16k.wav</code></a> · <a href="/benchmarks/ushastik/audio/call_03_fixture_irina_pavel_mono_16k.wav"><code>call_03_fixture_irina_pavel_mono_16k.wav</code></a>.</li>
+                <li><strong>Не запускалось в данном прогоне:</strong> (1) упакованные GUI-архивы <code>v0.3.1</code> под Windows и macOS (их нативная проверка без сети задокументирована в <a href="https://github.com/kurzemnek/ushastik/blob/v0.3.1/docs/VERIFICATION.md"><code>docs/VERIFICATION.md</code></a>); (2) вариант <code>GigaAM-v3 RNNT</code> и связки с облачным <code>pyannote.audio</code> по токену HuggingFace (<a href="https://github.com/gvp013/call2text"><code>call2text</code></a>); (3) сторонние десктопные программы Traart и Scrieb.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -131,7 +339,7 @@
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>Открытый инженерный контур</div>
         <p style="margin:0 0 0.8rem;max-width:44ch;">
-          Технический индекс репозиториев, JSON-схем и CLI-контрактов экосистемы
+          Технический индекс репозиториев, JSON-схем, CLI-контрактов и воспроизводимых бенчмарков экосистемы
           <a href="https://kurzemnek.ru/method">Машиночитаемого маркетинга</a>.
           Автор стандарта и прикладных систем — <a href="https://kurzemnek.ru/">Валерий Курземнек</a>.
         </p>
@@ -142,23 +350,23 @@
       <div>
         <strong>Первоисточник на kurzemnek.ru</strong>
         <ul class="footer-links">
+          <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — скачать сборки v0.3.1 (Windows / macOS)</a></li>
+          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр — очистка расшифровок от ПДн</a></li>
           <li><a href="https://kurzemnek.ru/method">Методология Машиночитаемого маркетинга</a></li>
-          <li><a href="https://kurzemnek.ru/tools">Все бесплатные инструменты и калькуляторы</a></li>
-          <li><a href="https://kurzemnek.ru/tools/monstr">Трансграничный монстр (Windows / macOS)</a></li>
-          <li><a href="https://kurzemnek.ru/tools/ushastik">Ушастик — расшифровка звонков офлайн</a></li>
-          <li><a href="https://kurzemnek.ru/cases">Проверенные кейсы внедрения ИИ-агентов</a></li>
+          <li><a href="https://kurzemnek.ru/tools/sales-funnel">Калькулятор воронки продаж</a></li>
+          <li><a href="https://kurzemnek.ru/tools/conversion">Калькулятор конверсии этапов</a></li>
           <li><a href="https://kurzemnek.ru/blog">Инженерный блог о маркетинге и ИИ</a></li>
         </ul>
       </div>
       <div>
-        <strong>Репозитории и схемы</strong>
+        <strong>Репозитории, схемы и бенчмарки</strong>
         <ul class="footer-links">
-          <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
-          <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
           <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>
-          <li><a href="https://github.com/kurzemnek/yandex-direct-api-docs">kurzemnek/yandex-direct-api-docs</a></li>
-          <li><a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a></li>
+          <li><a href="/benchmarks/ushastik/results.json">benchmarks/ushastik/results.json</a></li>
+          <li><a href="/benchmarks/ushastik/evaluate_ushastik_benchmark.py">evaluate_ushastik_benchmark.py</a></li>
           <li><a href="/schema/ushastik-call-metrics-v1.schema.json">ushastik-call-metrics-v1.schema.json</a></li>
+          <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
+          <li><a href="/schema/mrm-passport-v1.schema.json">mrm-passport-v1.schema.json</a></li>
         </ul>
       </div>
     </div>

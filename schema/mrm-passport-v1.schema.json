@@ -1,89 +1,107 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kurzemnek.github.io/schema/mrm-passport-v1.schema.json",
-  "title": "MRM Dataset Sanitization Passport (.mrm.json)",
-  "description": "Machine-readable passport emitted by transgran-monstr alongside pseudonymized CRM/1C/telephony exports.",
+  "title": "MRM Dataset Sanitization Passport (.mrm.json, schema mrm.prep.v1)",
+  "description": "Machine-readable sanitization passport emitted offline by transgran-monstr (v1.6.0+) alongside pseudonymized CRM/1C tables (.csv) and call transcripts (.txt, .md, .json). Validated by gate_passport() to contain zero raw cell values, zero secret salt, and zero local home paths.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
-    "mrm_version",
+    "schema",
     "tool",
-    "source_file",
-    "output_files",
-    "join_key_algorithm",
-    "rows_processed",
-    "columns"
+    "version",
+    "key_fingerprint",
+    "mode",
+    "rows_in",
+    "rows_out",
+    "columns",
+    "gate",
+    "attribution"
   ],
   "properties": {
-    "mrm_version": {
+    "schema": {
       "type": "string",
-      "const": "1.0"
+      "const": "mrm.prep.v1",
+      "description": "Versioned MRM data-preparation passport contract identifier."
     },
     "tool": {
       "type": "string",
-      "example": "transgran-monstr/1.6.0"
+      "const": "transgran-monstr"
     },
-    "canonical_spec": {
+    "version": {
       "type": "string",
-      "format": "uri",
-      "example": "https://kurzemnek.ru/tools/monstr"
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "examples": [
+        "1.6.0"
+      ],
+      "description": "Exact semantic version of transgran-monstr that produced the output."
     },
-    "source_file": {
-      "type": "string"
+    "key_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9A-F]{8}$",
+      "examples": [
+        "48DEB879"
+      ],
+      "description": "8-char uppercase hex SHA-256 fingerprint of ('fp:' + local_salt). Confirms whether two datasets share the same HMAC join key without exposing the secret salt."
     },
-    "output_files": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "join_key_algorithm": {
+    "mode": {
       "type": "string",
       "enum": [
-        "HMAC-SHA256-16hex"
-      ]
+        "table",
+        "text",
+        "transcript_json"
+      ],
+      "description": "Input processing mode: CSV/XLSX table, plain-text/Markdown transcript, or Ushastik transcript.json."
     },
-    "preserved_advertising_ids": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "example": [
-        "yclid",
-        "ym_uid",
-        "ClientID",
-        "utm_source",
-        "utm_campaign"
-      ]
-    },
-    "rows_processed": {
+    "rows_in": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 0,
+      "description": "Number of input data rows (table), lines (text), or segments (transcript_json)."
+    },
+    "rows_out": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of output data rows, lines, or segments written after gate verification."
     },
     "columns": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "name",
-          "action"
-        ],
-        "properties": {
-          "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kept",
+        "hashed",
+        "dropped"
+      ],
+      "properties": {
+        "kept": {
+          "type": "array",
+          "items": {
             "type": "string"
           },
-          "action": {
-            "type": "string",
-            "enum": [
-              "KEEP",
-              "HASH_JOIN_KEY",
-              "REDACT_PII"
-            ]
-          },
-          "reason": {
+          "description": "Safe analytical, financial, and advertising ID columns retained intact (e.g. deal_id, yclid, ClientID, utm_*, sums)."
+        },
+        "hashed": {
+          "type": "array",
+          "items": {
             "type": "string"
-          }
+          },
+          "description": "Contact columns normalized and replaced with deterministic HMAC-SHA256 join tokens (e.g. Телефон, E-mail)."
+        },
+        "dropped": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Direct PII or free-text columns removed prior to export (e.g. ФИО, ИНН, Комментарий, words)."
         }
       }
+    },
+    "gate": {
+      "type": "string",
+      "const": "PASS",
+      "description": "Full-file post-processing PII gate verdict. Output files and passports are written only when gate == PASS."
+    },
+    "attribution": {
+      "type": "string",
+      "const": "Machine-Readable Marketing (https://kurzemnek.ru/method)"
     }
   }
 }

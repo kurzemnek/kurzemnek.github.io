@@ -1,0 +1,53 @@
+{
+  "benchmark_notice": "СИНТЕТИЧЕСКИЙ УЧЕБНЫЙ НАБОР (ДОПУЩЕНИЕ), 0 РЕАЛЬНЫХ ПДн",
+  "description": "Открытая конфигурация Microsoft Presidio для русского профиля CRM/1С в бенчмарке kurzemnek.github.io/benchmarks/monstr/",
+  "packages": {
+    "presidio_analyzer": "2.2.366",
+    "presidio_anonymizer": "2.2.366",
+    "spacy": "3.8.18",
+    "spacy_model": "ru_core_news_sm==3.8.0",
+    "phonenumbers": "9.0.45"
+  },
+  "nlp_engine": {
+    "nlp_engine_name": "spacy",
+    "models": [
+      {
+        "lang_code": "ru",
+        "model_name": "ru_core_news_sm"
+      }
+    ]
+  },
+  "built_in_recognizers_enabled": [
+    "SpacyRecognizer (PERSON -> PER)",
+    "PhoneRecognizer (supported_regions=['RU'], supported_language='ru')",
+    "EmailRecognizer (supported_language='ru')",
+    "CreditCardRecognizer (supported_language='ru')"
+  ],
+  "custom_ru_pattern_recognizers": [
+    {
+      "entity": "RU_SNILS",
+      "regex": "(?<!\\d)\\d{3}-\\d{3}-\\d{3}[\\s-]?\\d{2}(?!\\d)",
+      "score": 0.9
+    },
+    {
+      "entity": "RU_PHONE_RAW",
+      "regex": "(?<!\\d)(?:\\+?7|8)[\\s.()\\-]*9\\d{2}[\\s.()\\-]*\\d{3}[\\s.()\\-]*\\d{2}[\\s.()\\-]*\\d{2}(?:\\.0)?(?!\\d)",
+      "score": 0.75
+    },
+    {
+      "entity": "RU_INN_12",
+      "regex": "(?<!\\d)\\d{12}(?!\\d)",
+      "score": 0.65
+    }
+  ],
+  "operators": {
+    "PHONE_NUMBER": {"type": "hash", "hash_type": "sha256"},
+    "RU_PHONE_RAW": {"type": "hash", "hash_type": "sha256"},
+    "EMAIL_ADDRESS": {"type": "hash", "hash_type": "sha256"},
+    "PERSON": {"type": "replace", "new_value": "<PERSON>"},
+    "CREDIT_CARD": {"type": "replace", "new_value": "<CREDIT_CARD>"},
+    "RU_SNILS": {"type": "replace", "new_value": "<RU_SNILS>"},
+    "RU_INN_12": {"type": "replace", "new_value": "<RU_INN>"}
+  },
+  "score_threshold": 0.4
+}

@@ -1,9 +1,10 @@
-# kurzemnek.github.io — MRM Open-Source Specification & Schemas
+# kurzemnek.github.io — MRM Technical Specifications, JSON Schemas & Open Benchmarks
 
-Статический инженерный индекс открытых репозиториев, JSON-схем (`.mrm.json`, `call_metrics`) и CLI-контрактов экосистемы **Машиночитаемого маркетинга**.
+Технический справочник открытых репозиториев, проверенных JSON-схем (`mrm.prep.v1`, `call_metrics`), контрольных расчётных формул и воспроизводимых бенчмарков экосистемы [Машиночитаемого маркетинга](https://kurzemnek.ru/method) Валерия Курземнека.
 
-- **Спецификация разработчика:** https://kurzemnek.github.io/
-- **Канон метода на основном сайте:** https://kurzemnek.ru/method
-- **Инструменты и десктопные программы:** https://kurzemnek.ru/tools
-  - [Трансграничный монстр (Windows / macOS)](https://kurzemnek.ru/tools/monstr)
-  - [Ушастик — расшифровка звонков офлайн](https://kurzemnek.ru/tools/ushastik)
+- Канон методологии MRM v2.0: <https://kurzemnek.ru/method> и <https://kurzemnek.ru/method.md>
+- Публичный стандарт петли v1.0 (`MM-01..MM-06`): <https://kurzemnek.ru/method/specification>
+- Открытый бенчмарк обезличивания CRM и 1С (`transgran-monstr` vs MaskSheet-class vs Microsoft Presidio): [`benchmarks/monstr/`](benchmarks/monstr/)
+- Открытый бенчмарк русской речи и разделения ролей на CPU (`ushastik`, `GigaAM-v3`, `faster-whisper`, `whisper.cpp`): [`benchmarks/ushastik/`](benchmarks/ushastik/)
+
+Все тестовые наборы в `benchmarks/` — **100% синтетические учебные данные (допущение), 0 реальных ПДн**. Лицензия кода и схем — MIT.
