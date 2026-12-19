@@ -1,0 +1,22 @@
+{
+  "benchmark_version": "1.1.0",
+  "n_scenarios": 60,
+  "csv_tables_per_scenario": 5,
+  "csv_data_rows_min": 19,
+  "csv_data_rows_max": 155,
+  "csv_data_rows_median": 84,
+  "csv_data_rows_mean": 82.7,
+  "csv_total_lines_with_headers_min": 24,
+  "csv_total_lines_with_headers_max": 160,
+  "guard_benchmark_iterations": 9000,
+  "guard_only_latency_ms_per_packet": 0.116,
+  "guard_plus_decomposition_latency_ms_per_packet": 0.263,
+  "f3_f4_apparent_gross_roas_min_max": [
+    67.0,
+    115.7
+  ],
+  "ctrl_scale_apparent_gross_roas_min_max": [
+    237.3,
+    355.2
+  ]
+}

@@ -1,26 +1,28 @@
 {
-  "elapsed_seconds": 4783.49,
-  "n_scenarios": 45,
-  "llm_calls_cond_a": 45,
-  "llm_calls_cond_b": 29,
-  "llm_calls_cond_c_critic": 21,
+  "benchmark_version": "1.1.0",
+  "elapsed_seconds": 6600.11,
+  "v11_expansion_elapsed_seconds": 1816.62,
+  "n_scenarios": 60,
+  "llm_calls_cond_a": 60,
+  "llm_calls_cond_b": 40,
+  "llm_calls_cond_c_critic": 32,
   "tokens_after_cond_a": {
-    "input_tokens": 334501,
-    "output_tokens": 721395,
+    "input_tokens": 447883,
+    "output_tokens": 1259041,
     "cache_read_tokens": 0,
-    "total_tokens": 1055896
+    "total_tokens": 1706924
   },
   "tokens_after_cond_b": {
-    "input_tokens": 552156,
-    "output_tokens": 1285875,
+    "input_tokens": 749480,
+    "output_tokens": 2170695,
     "cache_read_tokens": 0,
-    "total_tokens": 1838031
+    "total_tokens": 2920175
   },
   "tokens_total": {
-    "input_tokens": 729968,
-    "output_tokens": 1747059,
+    "input_tokens": 1025479,
+    "output_tokens": 2731697,
     "cache_read_tokens": 0,
-    "total_tokens": 2477027
+    "total_tokens": 3757176
   },
   "pilot_raw_csv_3_scenarios_reference": {
     "protocol": "Pure isolated Raw 5-CSV evaluation (3 calls ONLY, identical naive_marketing_agent prompt & schema as main ablation)",

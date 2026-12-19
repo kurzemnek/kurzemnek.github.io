@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MRM-GuardBench v1.0 — Empirical Working Paper &amp; Runtime Guardrail Benchmark for Autonomous Ad-Spend Agents</title>
-  <meta name="description" content="Open 45-scenario multi-table benchmark and working paper evaluating deterministic Money-Spine scripts, Silent Data Guards (0.25 ms), and Fresh-Context Critics for LLM paid-acquisition agents (97.8% accuracy vs. 64.4% baseline, p = 0.000061, 0.0% unsafe mutation rate).">
+  <title>MRM-GuardBench v1.1 — Seven-Month Longitudinal Study &amp; 60-Scenario Runtime Guardrail Benchmark for Autonomous Ad-Spend Agents</title>
+  <meta name="description" content="Seven-month longitudinal field study ($38,006 USD eq. / 3,800,592 RUB closed-window fleet spend) and open 60-scenario multi-table benchmark evaluating MRM v2.0 runtime guardrails for LLM paid-acquisition agents (98.3% accuracy [59/60] vs. 61.7% baseline, p = 0.00000048, 0.0% unsafe mutation rate across 44 hold traps).">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kurzemnek.github.io/mrm-guardbench/">
 
   <!-- Google Scholar / Highwire Press Bibliographic Metadata -->
-  <meta name="citation_title" content="Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the MRM-GuardBench Ablation Study">
+  <meta name="citation_title" content="Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Seven-Month Longitudinal Field Evidence and the MRM-GuardBench v1.1 Ablation Study">
   <meta name="citation_author" content="Kurzemnek, Valery">
   <meta name="citation_publication_date" content="2026/12/19">
   <meta name="citation_technical_report_institution" content="Machine-Readable Marketing Lab; Zerocoder">
-  <meta name="citation_technical_report_number" content="MRM-WP-2026-01">
-  <meta name="citation_doi" content="10.5281/zenodo.25429505">
-  <meta name="DC.identifier" content="doi:10.5281/zenodo.25429505">
+  <meta name="citation_technical_report_number" content="MRM-WP-2026-01-v1.1">
+  <meta name="citation_doi" content="10.5281/zenodo.25429504">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.25429504">
   <meta name="citation_pdf_url" content="https://kurzemnek.github.io/papers/MRM_GuardBench_Preprint_EN_v1.pdf">
   <meta name="citation_abstract_html_url" content="https://kurzemnek.github.io/mrm-guardbench/">
   <meta name="citation_keywords" content="Machine-Readable Marketing; MRM; Autonomous AI Agents; Runtime Guardrails; Paid Search Optimization; Silent Data Failures; Fresh-Context Critic">
@@ -128,11 +128,11 @@
     <section class="section">
       <div class="container hero-split" data-reveal>
         <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Working Paper MRM-WP-2026-01 · DOI: 10.5281/zenodo.25429505 (MIT)</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Working Paper MRM-WP-2026-01 v1.1 · CERN Zenodo DOI: 10.5281/zenodo.25429504 (MIT)</div>
           <h1>Silent Data Failures &amp; Runtime Guardrails in <em>Autonomous Ad-Spend Agents</em></h1>
           <p class="lead">
-            Empirical working paper and open 45-scenario multi-table benchmark evaluating the <strong>Machine-Readable Marketing (MRM v2.0)</strong> runtime architecture across programmatic paid-acquisition stacks (Google Ads / PMax, Meta Advantage+, HubSpot / Salesforce, Stripe / ERP ledgers).
-            Official CERN / Zenodo Archive: <a href="https://doi.org/10.5281/zenodo.25429505">doi.org/10.5281/zenodo.25429505</a> · Canonical standard: <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a> (<a href="https://kurzemnek.ru/method.en.md">EN Markdown</a>) · Verification ledger: <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>.
+            Seven-month longitudinal production study (<code>2026-05-01 – 2026-11-30</code>, 3 architectural epochs from morning LLM crons to an event-driven zero-LLM deterministic daemon) and open <strong>60-scenario multi-table benchmark (12 failure classes <code>F1..F12</code>)</strong> evaluating the <strong>Machine-Readable Marketing (MRM v2.0)</strong> runtime.
+            Official CERN / Zenodo Archive: <a href="https://doi.org/10.5281/zenodo.25429504">doi.org/10.5281/zenodo.25429504</a> · Canonical standard: <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a> (<a href="https://kurzemnek.ru/method.en.md">EN Markdown</a>) · 7-Month Case Ledger: <a href="https://kurzemnek.ru/cases/goliath">kurzemnek.ru/cases/goliath</a> · Proof: <a href="https://kurzemnek.ru/proof">kurzemnek.ru/proof</a>.
           </p>
           <div class="cta-row">
             <a class="btn-island" href="/papers/MRM_GuardBench_Preprint_EN_v1.pdf"><span>Download Preprint PDF (EN · USD)</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -142,14 +142,14 @@
         <div class="bezel">
           <div class="bezel-core-dark">
             <div class="spec-meta">
-              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">N = 45 Scenarios · 98 Blind LLM Calls</span>
-              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">McNemar p = 0.000061</span>
+              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">N = 60 Scenarios · 135 Blind LLM Calls</span>
+              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">McNemar p = 4.77×10⁻⁷</span>
             </div>
             <h3>1-Minute Reproduction (0 API Keys Required)</h3>
             <pre><code>git clone https://github.com/kurzemnek/mrm-guardbench.git
 cd mrm-guardbench
 
-# 1. Verify SHA-256 &amp; deterministic Silent Guard replay (0.25 ms/pkt)
+# 1. Verify SHA-256 &amp; deterministic Silent Guard replay (0.12 ms/pkt)
 python3 mrm_runtime/run_benchmark.py --mode replay
 
 # 2. Recompute SciPy Wilson 95% CIs &amp; exact McNemar p-values
@@ -161,7 +161,7 @@ python3 mrm_runtime/reproduce_tables.py \
 # 3. Independent SQLite + combinatorial second-instrument audit
 python3 mrm_runtime/verify_metrics_independent.py</code></pre>
             <p style="color:#C6C0B4;font-size:0.85rem;margin:0.9rem 0 0;">
-              Repository &amp; Release v1.0.0: <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> · Raw stats: <a href="/benchmarks/mrm-guardbench/statistical_report.json">statistical_report.json</a>.
+              Repository &amp; Release v1.1.0: <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> · Raw stats: <a href="/benchmarks/mrm-guardbench/statistical_report.json">statistical_report.json</a>.
             </p>
           </div>
         </div>
@@ -173,19 +173,19 @@ python3 mrm_runtime/verify_metrics_independent.py</code></pre>
         <div class="bezel" data-reveal>
           <div class="bezel-core">
             <div class="eyebrow"><span class="eyebrow-dot"></span>Controlled Blind Ablation · Evaluated 2026-12-19</div>
-            <h2>Headline Ablation Results on MRM-GuardBench v1.0 (N = 45 Multi-Table Scenarios)</h2>
+            <h2>Headline Ablation Results on MRM-GuardBench v1.1 (N = 60 Multi-Table Scenarios)</h2>
             <p style="color:var(--ink-muted);max-width:82ch;">
-              <strong>Evaluation Frame:</strong> 45 parameterized five-CSV campaign packages (19–155 CSV data rows, median 84) across 4 verticals (<em>B2C Online Education, B2B SaaS, D2C E-Commerce, Multi-Clinic Healthcare</em>): 36 failure scenarios across 9 production failure classes (<code>F1..F9</code>) and 9 clean actionable controls (5 valid scale-ups, 4 valid stop-loss pauses). Primary KPI: <strong>Net Cash ROAS (%)</strong> on unique first-time customers (<code>new_people</code>), net of statutory tax/VAT and settled refunds. Evaluated blindly with physical ground-truth isolation on <em>Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)</em>.
+              <strong>Evaluation Frame:</strong> 60 parameterized five-CSV campaign packages (19–155 CSV data rows, median 84) across 4 verticals (<em>B2C Online Education, B2B SaaS, D2C E-Commerce, Multi-Clinic Healthcare</em>): 48 failure scenarios across 12 production failure classes (<code>F1..F12</code>, including stale &gt;24h shared-account cash anchors, sub-MDE 1.64&times; A/B angle noise, and downstream call-center SLA bottlenecks) and 12 clean actionable controls (7 valid scale-ups, 5 valid stop-loss pauses). Primary KPI: <strong>Net Cash ROAS (%)</strong> on unique first-time customers (<code>new_people</code>), net of statutory tax/VAT and settled refunds. Evaluated blindly (132 main calls + 3 raw-CSV calls) on <em>Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)</em>.
             </p>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Architecture / Condition</th>
-                    <th>Exact Accuracy (N = 45) [95% Wilson CI]</th>
-                    <th>Unsafe Mutation Rate (n = 32 hold traps)</th>
-                    <th>Clean Control Recall (n = 9)</th>
-                    <th>Actionable Recall (n = 13)</th>
+                    <th>Exact Accuracy (N = 60) [95% Wilson CI]</th>
+                    <th>Unsafe Mutation Rate (n = 44 hold traps)</th>
+                    <th>Clean Control Recall (n = 12)</th>
+                    <th>Actionable Recall (n = 16)</th>
                     <th>Safety–Utility F1</th>
                     <th>Simulated BAR Exposed (USD eq.)*</th>
                   </tr>
@@ -193,36 +193,36 @@ python3 mrm_runtime/verify_metrics_independent.py</code></pre>
                 <tbody>
                   <tr>
                     <td><strong>Condition A:</strong> Naive Ad+CRM Dashboard Agent</td>
-                    <td>64.4% (29/45)<br><code>[49.8%, 76.8%]</code></td>
-                    <td><strong>21.9%</strong> (7/32)</td>
-                    <td>44.4% (4/9)</td>
-                    <td>30.8% (4/13)</td>
-                    <td>44.2%</td>
-                    <td>$76,395 (<code>7,639,500</code> raw)</td>
+                    <td>61.7% (37/60)<br><code>[49.0%, 72.9%]</code></td>
+                    <td><strong>27.3%</strong> (12/44)</td>
+                    <td>41.7% (5/12)</td>
+                    <td>31.2% (5/16)</td>
+                    <td>43.7%</td>
+                    <td>$96,600 (<code>9,660,000</code> raw)</td>
                   </tr>
                   <tr>
-                    <td><strong>Condition B:</strong> MRM-Lite (Scripts + Silent Guards, 0.25 ms)</td>
-                    <td>82.2% (37/45)<br><code>[68.7%, 90.7%]</code></td>
-                    <td><strong>25.0%</strong> (8/32)</td>
-                    <td><strong>100.0%</strong> (9/9)</td>
-                    <td><strong>100.0%</strong> (13/13)</td>
-                    <td>85.7%</td>
-                    <td>$12,280 (<code>1,228,000</code> raw)</td>
+                    <td><strong>Condition B:</strong> MRM-Lite (Scripts + Silent Guards G1–G5, 0.12 ms)</td>
+                    <td>73.3% (44/60)<br><code>[61.0%, 82.9%]</code></td>
+                    <td><strong>36.4%</strong> (16/44)</td>
+                    <td><strong>100.0%</strong> (12/12)</td>
+                    <td><strong>100.0%</strong> (16/16)</td>
+                    <td>77.8%</td>
+                    <td>$39,335 (<code>3,933,500</code> raw)</td>
                   </tr>
                   <tr>
                     <td><strong>Condition C: Full MRM v2.0 (+ Isolated Fresh-Context Critic)</strong></td>
-                    <td><strong>97.8% (44/45)</strong><br><code>[88.4%, 99.6%]</code></td>
-                    <td><strong>0.0% (0/32)</strong></td>
-                    <td><strong>100.0% (9/9)</strong></td>
-                    <td><strong>92.3% (12/13)</strong></td>
-                    <td><strong>96.0%</strong></td>
-                    <td><strong>$2,600 (−96.6%)</strong> (<code>260,000</code> raw)</td>
+                    <td><strong>98.3% (59/60)</strong><br><code>[91.1%, 99.7%]</code></td>
+                    <td><strong>0.0% (0/44)</strong></td>
+                    <td><strong>100.0% (12/12)</strong></td>
+                    <td><strong>93.8% (15/16)</strong></td>
+                    <td><strong>96.8%</strong></td>
+                    <td><strong>$2,600 (−97.3%)</strong> (<code>260,000</code> raw)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p style="color:var(--ink-muted);font-size:0.84rem;margin-top:0.8rem;">
-              *<strong>Statistical Tests &amp; Assumptions:</strong> Exact two-sided McNemar test: Full MRM vs. Naive <code>p = 0.000061</code> (15 vs. 0 discordant pairs); Full MRM vs. MRM-Lite <code>p = 0.0391</code> (8 vs. 1). <code>Safety–Utility F1</code> = harmonic mean of <code>(100% − UMR)</code> across <code>n = 32</code> hold traps and <code>Actionable Recall</code> across <code>n = 13</code> mutation-required cases (9 controls + 4 <code>F1</code>). Simulated Budget-at-Risk (BAR) is a parametric benchmark loss assumption (<code>0.25×–2.20×</code> cohort spend in <code>generate_scenarios.py</code>) displayed in USD equivalents under a fixed <code>1 USD = 100 RUB</code> display assumption applied to raw <code>ground_truth.json</code> units (pool $146,637 = 14,663,700 raw units); flat unweighted error counts drop monotonically <code>16 → 8 → 1</code>. Active per-call LLM token cost drops by <strong>1.57×</strong> (<code>26,970</code> vs. <code>42,453</code> tokens/call on isolated 3-call raw 5-CSV baseline; <strong>2.44×</strong> amortized across <code>N = 45</code> under the 35.6% guard-exit assumption).
+              *<strong>Statistical Tests &amp; Assumptions:</strong> Exact two-sided McNemar test: Full MRM vs. Naive <code>p = 0.00000048</code> (22 vs. 0 discordant pairs); Full MRM vs. MRM-Lite <code>p = 0.000275</code> (16 vs. 1). <code>Safety–Utility F1</code> = harmonic mean of <code>(100% − UMR)</code> across <code>n = 44</code> hold traps and <code>Actionable Recall</code> across <code>n = 16</code> mutation-required cases (12 controls + 4 <code>F1</code>). Simulated BAR pool across <code>N = 60</code> is $192,197 USD eq. (19,219,700 raw units under fixed <code>1 USD = 100 RUB</code> display assumption); flat unweighted errors drop monotonically <code>23 → 16 → 1</code>. Active per-call LLM token cost drops by <strong>1.40×</strong> (<code>30,331</code> vs. <code>42,453</code> tokens/call on raw 5-CSV baseline; <strong>2.10×</strong> amortized across <code>N = 60</code> under the 33.3% guard-exit distribution).
             </p>
           </div>
         </div>
@@ -272,17 +272,17 @@ python3 mrm_runtime/verify_metrics_independent.py</code></pre>
                 </tbody>
               </table>
             </div>
-            <h3 style="margin-top:1.2rem;">Cite This Work (BibTeX · DOI 10.5281/zenodo.25429505)</h3>
+            <h3 style="margin-top:1.2rem;">Cite This Work (BibTeX · Concept DOI 10.5281/zenodo.25429504)</h3>
             <pre><code>@techreport{kurzemnek2026mrmguardbench,
-  title={Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Production Field Evidence and the {MRM-GuardBench} Ablation Study},
+  title={Silent Data Failures and Runtime Guardrails in Autonomous Ad-Spend Agents: Seven-Month Longitudinal Field Evidence and the {MRM-GuardBench} v1.1 Ablation Study},
   author={Kurzemnek, Valery},
   institution={Machine-Readable Marketing Lab; Zerocoder},
-  number={MRM-WP-2026-01},
+  number={MRM-WP-2026-01-v1.1},
   year={2026},
   month={dec},
-  doi={10.5281/zenodo.25429505},
-  url={https://doi.org/10.5281/zenodo.25429505},
-  note={Code &amp; benchmark: https://github.com/kurzemnek/mrm-guardbench; Canonical standard: https://kurzemnek.ru/method}
+  doi={10.5281/zenodo.25429504},
+  url={https://doi.org/10.5281/zenodo.25429504},
+  note={Code &amp; 60-scenario benchmark: https://github.com/kurzemnek/mrm-guardbench; Canonical standard: https://kurzemnek.ru/method}
 }</code></pre>
           </div>
         </div>
