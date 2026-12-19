@@ -36,7 +36,7 @@
     "@id": "https://kurzemnek.github.io/#website",
     "name": "MRM Open-Source Specification, Schemas & Reproducible Benchmarks",
     "url": "https://kurzemnek.github.io/",
-    "dateModified": "2026-12-09",
+    "dateModified": "2026-12-19",
     "author": {
       "@id": "https://kurzemnek.ru/#person"
     },
@@ -53,6 +53,7 @@
     <nav class="island-nav" aria-label="Навигация по спецификации">
       <a class="island-brand" href="/">MRM // SPEC</a>
       <a class="nav-link" href="/" aria-current="page">Индекс</a>
+      <a class="nav-link" href="/mrm-guardbench/">MRM-GuardBench Paper</a>
       <a class="nav-link" href="/spec/">Спецификация MRM</a>
       <a class="nav-link" href="/transgran-monstr/">transgran-monstr</a>
       <a class="nav-link" href="/ushastik/">ushastik</a>
@@ -117,6 +118,23 @@
         </div>
 
         <div class="bento-grid">
+          <article class="bezel span-7" data-reveal style="grid-column: 1 / -1;">
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">Working Paper MRM-WP-2026-01 · Benchmark v1.0.0</span>
+                <span class="tag">N = 45 Multi-Table Scenarios · McNemar p = 0.000061</span>
+              </div>
+              <h3>MRM-GuardBench — эмпирический препринт и открытый бенчмарк контуров сдерживания ИИ-агентов (EN / RU)</h3>
+              <p style="color:var(--ink-muted);">
+                Слепое аблиационное исследование (98 изолированных вызовов LLM) на 45 многотабличных рекламных пакетах в 4 отраслях (9 классов тихих поломок телеметрии + 9 чистых контролей). Полный контур MRM v2.0 (детерминированный <code>Money Spine</code>, тихие сторожа <code>0,25 мс</code> и изолированный <code>Fresh-Context Critic</code>) поднимает точность решений с <strong>64,4%</strong> до <strong>97,8% (44/45)</strong> и снижает долю опасных мутаций на ловушках до <strong>0,0% (0/32)</strong> при <strong>100%</strong> полноты на чистом контроле.
+              </p>
+              <ul class="clean-list">
+                <li>Страница препринта, протокол и таблицы: <a href="/mrm-guardbench/">MRM-GuardBench Working Paper &amp; Benchmark</a> · <a href="/papers/MRM_GuardBench_Preprint_EN_v1.pdf">Preprint PDF (EN · USD)</a> · <a href="/papers/MRM_GuardBench_Paper_RU_v1.pdf">Препринт PDF (RU · ₽)</a>.</li>
+                <li>Открытый код, сырые логи и стартовый кит маркетолога (MIT): <a href="https://github.com/kurzemnek/mrm-guardbench">github.com/kurzemnek/mrm-guardbench</a> · <a href="/benchmarks/mrm-guardbench/statistical_report.json">statistical_report.json</a>.</li>
+              </ul>
+            </div>
+          </article>
+
           <article class="bezel span-7" data-reveal>
             <div class="bezel-core">
               <div class="spec-meta">
@@ -218,6 +236,8 @@
       <div>
         <strong>Репозитории, схемы и бенчмарки</strong>
         <ul class="footer-links">
+          <li><a href="https://github.com/kurzemnek/mrm-guardbench">kurzemnek/mrm-guardbench (v1.0.0)</a></li>
+          <li><a href="/mrm-guardbench/">MRM-GuardBench Working Paper (EN / RU PDF)</a></li>
           <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
           <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
           <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>

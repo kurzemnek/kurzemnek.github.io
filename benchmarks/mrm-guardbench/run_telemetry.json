@@ -1,0 +1,42 @@
+{
+  "elapsed_seconds": 4783.49,
+  "n_scenarios": 45,
+  "llm_calls_cond_a": 45,
+  "llm_calls_cond_b": 29,
+  "llm_calls_cond_c_critic": 21,
+  "tokens_after_cond_a": {
+    "input_tokens": 334501,
+    "output_tokens": 721395,
+    "cache_read_tokens": 0,
+    "total_tokens": 1055896
+  },
+  "tokens_after_cond_b": {
+    "input_tokens": 552156,
+    "output_tokens": 1285875,
+    "cache_read_tokens": 0,
+    "total_tokens": 1838031
+  },
+  "tokens_total": {
+    "input_tokens": 729968,
+    "output_tokens": 1747059,
+    "cache_read_tokens": 0,
+    "total_tokens": 2477027
+  },
+  "pilot_raw_csv_3_scenarios_reference": {
+    "protocol": "Pure isolated Raw 5-CSV evaluation (3 calls ONLY, identical naive_marketing_agent prompt & schema as main ablation)",
+    "raw_log_file": "results/pilot_raw_csv_3_scenarios.json",
+    "scenario_ids": [
+      "MRM-01",
+      "MRM-02",
+      "MRM-03"
+    ],
+    "llm_invocations_count": 3,
+    "parallel_wall_clock_elapsed_seconds": 420.38,
+    "total_tokens": 127358,
+    "input_tokens": 32005,
+    "output_tokens": 95353,
+    "tokens_per_call": 42452.67
+  },
+  "evaluated_model": "Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)",
+  "evaluation_date": "2026-12-19"
+}
