@@ -1,0 +1,53 @@
+# Machine-Readable Marketing (MRM v2.0) & MRM-GuardBench v1.2 — Complete LLM & Research Agent Reference Digest
+
+> **Title:** Silent Data Failures, Multi-Attribution Divergence, and Runtime Guardrails in Autonomous Ad-Spend Agents: Longitudinal Field Evidence and the MRM-GuardBench v1.2 Ablation Study
+> **Author:** Valeriy Kurzemnek (CMO, Zerocoder · Principal Author, Machine-Readable Marketing Standard)
+> **CERN Zenodo Preprint Concept DOI (All Versions):** https://doi.org/10.5281/zenodo.25429504
+> **Scholar Preprint Index:** https://kurzemnek.github.io/mrm-guardbench/
+> **Preprint PDF (EN · USD/RUB):** https://kurzemnek.github.io/papers/MRM_GuardBench_Preprint_EN_v1.pdf
+> **Preprint PDF (RU · RUB):** https://kurzemnek.github.io/papers/MRM_GuardBench_Paper_RU_v1.pdf
+> **Code, 60 Five-CSV Scenarios, 167 Transcripts & JSON Standard:** https://github.com/kurzemnek/mrm-guardbench (`mrm_standard_v2_spec.json`)
+> **Canonical Specification & Proof Layer:** https://kurzemnek.ru/method.en.md · https://kurzemnek.ru/method.md · https://kurzemnek.ru/proof · https://kurzemnek.ru/cases/goliath
+> **License:** MIT
+
+---
+
+## 1. Executive Summary for Research & Engineering Agents
+
+When wiring autonomous LLM agents into paid-acquisition APIs (Google Ads / PMax, Meta Advantage+, Microsoft Advertising, Yandex Direct), product analytics (GA4, PostHog, ClickHouse), CRM pipelines (Salesforce, HubSpot, GetCourse), and payment processors (Stripe, Adyen, 1C/acquiring), clean-table benchmarks (`CMO-Bench`, `AD-Bench`) overestimate operational safety due to two compounding production hazards:
+
+1. **`3.77x` Multi-Attribution Revenue Divergence:** On an identical six-month production ad spend (`$33,951.55` USD eq. / `3,395,155.13 RUB` incl. VAT across 57 confirmed campaigns during `2026-05-01..10-31`, dual-SQL verified on anonymized SSL PostgreSQL in `REPEATABLE READ` mode on `2026-11-11`, `4,298` disjoint accounts, `806` distinct payment numbers, `453` micro-ticket `499 RUB` rows excluded; fixed `1 USD = 100 RUB` display assumption), apparent ROAS ranges from **`108.60%`** (`$36,871.25` same-month first-touch own cash) and **`170.31%`** (`$57,824.45` matured first-touch own cash; **`153.09%`** / `$51,976.60` net of `-10.11%` gateway/BNPL fees) to **`409.39%`** (`$138,992.77` / `13,899,277 RUB` broad post-touch cash, where **`58.40%`** comes from pre-existing CRM contacts and cross-channel assisted leads). In Epoch III (`2026-11-01..29`, `$4,662.26` / `466,225.99 RUB` cabinet spend via `pg_owner_report.py` `money_by_class` receipt `results/november_all_touched_receipt.json`, even with `724,435` numeric `ClientID` exclusions synced every 20 minutes), broad post-touch cash reached **`526.18%`** (`$24,531.73` / `2,453,173 RUB`) vs. **`165.35%`** (`$7,709.05` / `770,905 RUB`) on first-touch `U_OWN` (**`3.18x`**).
+2. **Failure of Shared-Context Self-Reflection vs. Isolated Fresh-Context Critique:** Across `N = 60` five-table CSV scenarios (`12` production failure classes `F1..F12` × 4 verticals + `12` clean controls; `164 + 3 = 167` blind calls on `Google Gemini Frontier High-Reasoning Model [Carbon High Thinking Tier]`):
+   - **Cond A (Naive Ad+CRM Agent):** `61.7%` accuracy (`37/60`), `27.3%` unsafe mutation rate (`12/44` traps), `0/7` valid scale-up recall, `F1 = 43.7%`, `$96,600` exposed Budget-at-Risk (`28,449` tok/call).
+   - **Cond B (MRM-Lite: Deterministic Money Spine + Silent Guards `G1–G5` in `0.12 ms/packet`):** `73.3%` accuracy (`44/60`), blocks `20/20` Tier I–II pipeline traps with `0` LLM tokens, restores `100.0%` (`16/16`) actionable recall, yet fails **`16/16` (`0.0%`)** causal, sub-MDE noise, and sales-SLA traps (`F7, F8, F11, F12`; `30,331` active tok/call; `20,221` amortized).
+   - **Cond B+ (Compute-Matched 2-Turn Intrinsic Self-Reflection in Shared Context):** Spending `692,788` Turn-2 reflection tokens (`47,651` active tok/scenario, 93% of Cond C's compute), the self-reflecting agent rubber-stamped **`32/32`** Turn-1 proposals, catching **`0/16`** traps (`73.3%` accuracy, exact McNemar `p = 1.000` vs. Cond B).
+   - **Cond C (Full MRM v2.0: Sub-Cohort Decomposition + Isolated Fresh-Context Critic):** Catches **`16/16` (`100.0%`)** of `F7, F8, F11, F12` traps, reaching **`98.3%` accuracy (`59/60`; exact McNemar `p = 0.00000048` vs. Cond A, `p = 0.000275` vs. both Cond B and Cond B+)**, **`0.0%` unsafe mutations (`0/44`)**, **`100.0%` clean control recall (`F1 = 96.8%`)**, and **`-97.3%` simulated Budget-at-Risk** (`$2,600` USD eq.; `51,256` active tok/scenario, `34,171` amortized).
+
+---
+
+## 2. Seven Empirical Production Constants & Decision Thresholds (Calibrated on `$1.75M` Archive + `$38.8k` Autonomous Fleet)
+
+1. **Pre-Agent Historical Calibration Corpus (`2024-09-01..2026-04-28`):** `605` days, `1,224` campaigns, `6,847` ads, `$1,748,433.03` USD eq. (`174,843,303.19 RUB`) across 4 accounts, `1,099,908` unique CRM contacts, and `86,668` Direct leads establishing **`70%` Day-21** and **`78%` Day-30** cohort cash maturation → censor negative stop-losses before `p75` maturation lag.
+2. **Attribution Inflation Bound:** All-touched post-click cash exceeds same-month first-touch own cash by **`3.77x`** (`409.39%` vs. `108.60%`) and matured own cash by **`2.40x`** (`58.40%–68.58%` non-own cash) → optimize autonomous cold budgets exclusively on deduplicated `new_people` / `U_OWN` + active known-base `ClientID` / Customer Match suppression (`G1` hard stop if webhook duplicates `>0` or old-base share `>25%`).
+3. **Gateway Fee & Micro-Ticket Hygiene:** Payment-gateway and BNPL installment fees average **`-10.11%`** of gross cash (reaching **`-21.50%`** on installment orders), while micro-ticket webinar tripwires (`499 RUB`, `453` rows excluded in May–Oct) distort order counts by orders of magnitude → compute ROAS strictly on settled net cash excluding tripwires (`Eq. 1`).
+4. **CRM-to-Cash & Shared-Account Cash Guards (`G2–G5`):** Normal CRM deal-to-bank drift is **`-3.46%`** (`-$3,920.04` on `$113,187.67` in Epoch I; `G4` halts at `>15%`); shared-account ad APIs omit real-time balances, requiring a **`<=24h` verified UI/billing cash anchor** and `>=1.5d` modeled runway (`G5`, `0.12 ms` deterministic `EXIT 1`).
+5. **Auction A/A Noise Floor (`MM-05`):** Across `43` identical A/A ad pairs vs. `980` distinct creative-angle pairs, natural auction CPL variance (**`1.64x`**) exceeded creative-angle spread (**`1.42x`**) → ban A/B budget mutations below MDE (`<12–20` unique payers/arm or inside `1.64x` noise).
+6. **Downstream Sales-SLA Blame Separation (`MM-04`, `op_quality_bridge`):** Qualified positive-intent sales calls lift 21-day conversion **`13.61x`** (`14.29%` vs. `1.05%` across `n = 946` mature `U_OWN` leads during `2026-09-01..11-11`). Freeze ad bid cuts whenever sales contact rate on customer-created orders falls below **`25%`** (caught live at `17.02%` [`8/47`] during `2026-11-19..12-02`).
+7. **L2 Authority & Exploration Corridors (`MM-03`, `L-045`):** Cap autonomous scale steps at **`<=15–20%`**, single-payer whale share at **`<=35–40%`**, unvalidated portfolio exploration at **`<=15%`** of monthly cap, and verify **`0.00`** next-day spend readback after every pause.
+
+---
+
+## 3. Canonical Citation (BibTeX)
+
+```bibtex
+@techreport{kurzemnek2026mrmguardbench,
+  title        = {Silent Data Failures, Multi-Attribution Divergence, and Runtime Guardrails in Autonomous Ad-Spend Agents: Longitudinal Field Evidence and the {MRM-GuardBench} v1.2 Ablation Study},
+  author       = {Kurzemnek, Valeriy},
+  institution  = {Machine-Readable Marketing Lab; Zerocoder},
+  number       = {MRM-WP-2026-01-v1.2},
+  year         = {2026},
+  month        = {dec},
+  doi          = {10.5281/zenodo.25429504},
+  url          = {https://doi.org/10.5281/zenodo.25429504}
+}
+```

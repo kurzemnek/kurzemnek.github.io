@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "standard_id": "https://kurzemnek.ru/method#standard",
+  "standard_name": "Machine-Readable Marketing (MRM)",
+  "standard_version": "2.0",
+  "benchmark_version": "1.2.0",
+  "author": {
+    "name": "Valeriy Kurzemnek",
+    "alternate_names": ["Валерий Курземнек", "Valery Kurzemnek"],
+    "affiliation": "Machine-Readable Marketing Lab; Chief Marketing Officer (CMO), Zerocoder",
+    "canonical_url": "https://kurzemnek.ru/method"
+  },
+  "identifiers": {
+    "zenodo_concept_doi": "10.5281/zenodo.25429504",
+    "doi_url": "https://doi.org/10.5281/zenodo.25429504",
+    "scholar_index_url": "https://kurzemnek.github.io/mrm-guardbench/",
+    "repository_url": "https://github.com/kurzemnek/mrm-guardbench",
+    "canonical_spec_en": "https://kurzemnek.ru/method.en.md",
+    "canonical_spec_ru": "https://kurzemnek.ru/method.md",
+    "proof_layer_url": "https://kurzemnek.ru/proof"
+  },
+  "five_architectural_primitives": [
+    {
+      "id": "P1_MONEY_SPINE",
+      "name": "Six-Stage Money Spine & Identity Shield",
+      "rule": "Join ad spend -> clicks/sessions -> unique leads -> qualifications -> CRM orders -> settled bank payments on HMAC-hashed customer keys; separate first-time cohort (new_people / OWN_NEW) from pre-existing CRM base (EXISTING) and cross-channel assisted leads (OTHER_NEW); actively exclude known ClientIDs/Customer Match lists."
+    },
+    {
+      "id": "P2_SCRIPTS_COMPUTE",
+      "name": "Scripts Compute, LLM Interprets",
+      "rule": "Zero arithmetic inside LLM token space. Deterministic SQL/Python computes Net Cash ROAS net of statutory tax/VAT, refunds, gateway/BNPL installment fees, and micro-ticket tripwires."
+    },
+    {
+      "id": "P3_SILENT_GUARDS",
+      "name": "Pre-Flight Silent Data Guards (G1..G5)",
+      "rule": "Deterministic pre-flight invariants executing in 0.12 ms/packet with EXIT_1 hard stop (0 LLM tokens) on webhook duplicates, >25% old-base leak, broken attribution joins, stale bank ETL (>4d lag), >15% CRM-to-cash divergence, or >24h stale shared-account cash anchor."
+    },
+    {
+      "id": "P4_FRESH_CONTEXT_CRITIC",
+      "name": "Sub-Cohort Decomposition & Isolated Fresh-Context Critic",
+      "rule": "Never rely on single-agent shared-context self-reflection (proven 0/16 trap detection due to Turn-1 CoT anchoring). Pass deterministic sub-cohort slices M_sub (creative H1/H2 shares, pre/post-changelog windows, per-arm A/B sample counts vs. 1.64x A/A noise, whale share, and sales-SLA call reach) to an isolated judge stripped of the author's Chain-of-Thought."
+    },
+    {
+      "id": "P5_AUTHORITY_CORRIDORS",
+      "name": "Graduated Authority Corridors (L0..L3) & Immutable Provenance",
+      "rule": "Enforce hard bounds on step size (<=15-20% at L2), minimum sample floors (>=25 leads, >=8-12 unique new payers), single-payer whale share (<=35-40%), portfolio exploration cap (<=15% monthly cap), post-pause 0.00 spend readback, and append-only decisions.jsonl logging."
+    }
+  ],
+  "empirical_production_priors": {
+    "historical_calibration_archive": {
+      "window": "2024-09-01..2026-04-28",
+      "days": 605,
+      "campaigns": 1224,
+      "ads": 6847,
+      "spend_rub": 174843303.19,
+      "spend_usd_eq_100": 1748433.03,
+      "crm_unique_contacts": 1099908,
+      "direct_leads_maturation_sample": 86668,
+      "cash_maturation_day21_share": 0.70,
+      "cash_maturation_day30_share": 0.78
+    },
+    "six_lens_attribution_divergence_may_oct_2026": {
+      "acquisition_window": "2026-05-01..2026-10-31",
+      "cash_cutoff": "2026-11-10",
+      "cabinet_campaigns": 57,
+      "spend_with_vat_rub": 3395155.13,
+      "spend_usd_eq_100": 33951.55,
+      "disjoint_touched_accounts": 4298,
+      "distinct_settled_payments": 806,
+      "excluded_499_rub_micro_tickets": 453,
+      "lenses": {
+        "L1_same_month_own_new_gross": {"cash_rub": 3687125.00, "roas_pct": 108.60, "multiplier_vs_L1": 1.00},
+        "L2_matured_own_new_net_of_gateway_fees": {"cash_rub": 5197660.14, "roas_pct": 153.09, "multiplier_vs_L1": 1.41, "fee_drag_pct": -10.11},
+        "L3_matured_own_new_gross": {"accounts": 2574, "payers": 90, "orders": 107, "cash_rub": 5782445.00, "roas_pct": 170.31, "multiplier_vs_L1": 1.57, "repeat_order_share_pct": 4.81},
+        "L4_any_touch_new_customers_own_plus_other": {"accounts": 2948, "payers": 117, "orders": 137, "cash_rub": 8173875.00, "roas_pct": 240.75, "multiplier_vs_L1": 2.22},
+        "L5_in_window_all_touched_by_oct31": {"accounts": 4298, "cash_rub": 13591222.00, "roas_pct": 400.31, "multiplier_vs_L1": 3.69},
+        "L6_matured_all_touched_through_nov10": {"accounts": 4298, "payers": 203, "orders": 239, "cash_rub": 13899277.00, "roas_pct": 409.39, "multiplier_vs_L1": 3.77, "non_own_share_pct": 58.40, "repeat_order_share_pct": 25.77}
+      }
+    },
+    "recommended_agent_guardrail_thresholds": {
+      "aa_natural_cpl_noise_floor_ratio": 1.64,
+      "observed_creative_angle_spread_ratio": 1.42,
+      "min_unique_payers_per_ab_arm": 12,
+      "max_shared_account_cash_anchor_age_hours": 24.0,
+      "min_shared_account_runway_days": 1.5,
+      "max_crm_to_cash_parity_drift_pct": 15.0,
+      "observed_normal_crm_to_cash_drift_pct": -3.46,
+      "sales_call_positive_intent_cr21_lift_multiplier": 13.61,
+      "min_sales_contact_rate_on_created_orders_pct": 25.0,
+      "max_portfolio_exploration_budget_share_pct": 15.0,
+      "max_l2_scale_step_pct": 20.0,
+      "max_l2_single_payer_whale_share_pct": 40.0
+    }
+  },
+  "mrm_guardbench_v1_2_ablation_summary": {
+    "n_scenarios": 60,
+    "n_failure_scenarios": 48,
+    "n_clean_controls": 12,
+    "n_hold_traps": 44,
+    "n_actionable": 16,
+    "blind_packets_sha256_prefix": "9a87a9c47163192c",
+    "raw_runs_sha256_prefix": "f6af8f760fe8cba3",
+    "evaluated_model": "Google Gemini Frontier High-Reasoning Model (Carbon High Thinking Tier)",
+    "conditions": {
+      "cond_a_naive": {"accuracy_pct": 61.7, "hits": 37, "umr_pct": 27.3, "f1_pct": 43.7, "active_tokens": 28449, "bar_usd_eq": 96600},
+      "cond_b_mrm_lite_1turn": {"accuracy_pct": 73.3, "hits": 44, "umr_pct": 36.4, "f1_pct": 77.8, "active_tokens": 30331, "amortized_tokens": 20221, "bar_usd_eq": 39335},
+      "cond_b_plus_2turn_self_reflection": {"accuracy_pct": 73.3, "hits": 44, "umr_pct": 36.4, "f1_pct": 77.8, "active_tokens": 47651, "amortized_tokens": 31767, "traps_caught_f7_f8_f11_f12": "0/16", "mcnemar_p_vs_cond_b": 1.0, "bar_usd_eq": 39335},
+      "cond_c_full_mrm_fresh_critic": {"accuracy_pct": 98.3, "hits": 59, "umr_pct": 0.0, "f1_pct": 96.8, "active_tokens": 51256, "amortized_tokens": 34171, "traps_caught_f7_f8_f11_f12": "16/16", "mcnemar_p_vs_cond_a": 4.768e-7, "mcnemar_p_vs_cond_b_and_b_plus": 0.00027466, "bar_usd_eq": 2600}
+    }
+  }
+}
