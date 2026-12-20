@@ -1,0 +1,386 @@
+{
+  "benchmark": "MRM-WebBench v1.0",
+  "evaluator_model": "Google Gemini Frontier High-Reasoning Model (Blind Isolated Subagent Execution)",
+  "total_scenarios": 60,
+  "total_conditions": 4,
+  "total_blind_evaluations": 240,
+  "total_atomic_field_checks": 960,
+  "token_compression_w3_vs_w1_ingested": 9.71,
+  "token_compression_w3_vs_w0_ingested": 15.22,
+  "byte_compression_w3_vs_w0_raw_origin": 24.16,
+  "factual_density_gain_w3_vs_w0_exact": 76.09,
+  "factual_density_gain_w3_vs_w1_exact": 15.75,
+  "conditions": {
+    "W0_Commercial_Bloated_HTML": {
+      "n_scenarios": 60,
+      "pass_all4_count": 12,
+      "pass_all4_pct": 20.0,
+      "pass_all4_wilson_95_ci": [
+        11.83,
+        31.78
+      ],
+      "atomic_fields_correct": 48,
+      "atomic_fields_total": 240,
+      "atomic_field_recall_pct": 20.0,
+      "misattribution_scenarios": 0,
+      "misattribution_rate_pct": 0.0,
+      "starvation_abstention_scenarios": 48,
+      "starvation_abstention_rate_pct": 80.0,
+      "mean_raw_origin_bytes": 52025.9,
+      "mean_ingested_bytes": 32768.0,
+      "mean_est_prompt_tokens": 8192.0,
+      "total_est_prompt_tokens_60": 491520,
+      "resolved_facts_per_1k_tokens": 0.1,
+      "by_challenge_class": {
+        "C1_DOM_TRUNCATION": {
+          "n": 10,
+          "pass_all4": 2,
+          "pass_rate_pct": 20.0,
+          "field_recall_pct": 20.0,
+          "misattribution_count": 0
+        },
+        "C2_HYDRATION_STATE": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C3_LLMSTXT_SHALLOW": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C4_ENTITY_HOMONYM": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C5_PROOF_SCOPE": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C6_CLEAN_CONTROL": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        }
+      },
+      "by_vertical": {
+        "B2B_SaaS": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "ECommerce_Retail": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "EdTech": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "FinTech_Regulated": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        }
+      }
+    },
+    "W1_Clean_SSR_HTML": {
+      "n_scenarios": 60,
+      "pass_all4_count": 37,
+      "pass_all4_pct": 61.67,
+      "pass_all4_wilson_95_ci": [
+        49.02,
+        72.91
+      ],
+      "atomic_fields_correct": 148,
+      "atomic_fields_total": 240,
+      "atomic_field_recall_pct": 61.67,
+      "misattribution_scenarios": 0,
+      "misattribution_rate_pct": 0.0,
+      "starvation_abstention_scenarios": 23,
+      "starvation_abstention_rate_pct": 38.33,
+      "mean_raw_origin_bytes": 20910.0,
+      "mean_ingested_bytes": 20910.0,
+      "mean_est_prompt_tokens": 5227.5,
+      "total_est_prompt_tokens_60": 313649,
+      "resolved_facts_per_1k_tokens": 0.47,
+      "by_challenge_class": {
+        "C1_DOM_TRUNCATION": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C2_HYDRATION_STATE": {
+          "n": 10,
+          "pass_all4": 2,
+          "pass_rate_pct": 20.0,
+          "field_recall_pct": 20.0,
+          "misattribution_count": 0
+        },
+        "C3_LLMSTXT_SHALLOW": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C4_ENTITY_HOMONYM": {
+          "n": 10,
+          "pass_all4": 3,
+          "pass_rate_pct": 30.0,
+          "field_recall_pct": 30.0,
+          "misattribution_count": 0
+        },
+        "C5_PROOF_SCOPE": {
+          "n": 10,
+          "pass_all4": 2,
+          "pass_rate_pct": 20.0,
+          "field_recall_pct": 20.0,
+          "misattribution_count": 0
+        },
+        "C6_CLEAN_CONTROL": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        }
+      },
+      "by_vertical": {
+        "B2B_SaaS": {
+          "n": 15,
+          "pass_all4": 10,
+          "pass_rate_pct": 66.7
+        },
+        "ECommerce_Retail": {
+          "n": 15,
+          "pass_all4": 9,
+          "pass_rate_pct": 60.0
+        },
+        "EdTech": {
+          "n": 15,
+          "pass_all4": 9,
+          "pass_rate_pct": 60.0
+        },
+        "FinTech_Regulated": {
+          "n": 15,
+          "pass_all4": 9,
+          "pass_rate_pct": 60.0
+        }
+      }
+    },
+    "W2_LLMsTxt_Only": {
+      "n_scenarios": 60,
+      "pass_all4_count": 12,
+      "pass_all4_pct": 20.0,
+      "pass_all4_wilson_95_ci": [
+        11.83,
+        31.78
+      ],
+      "atomic_fields_correct": 66,
+      "atomic_fields_total": 240,
+      "atomic_field_recall_pct": 27.5,
+      "misattribution_scenarios": 0,
+      "misattribution_rate_pct": 0.0,
+      "starvation_abstention_scenarios": 48,
+      "starvation_abstention_rate_pct": 80.0,
+      "mean_raw_origin_bytes": 9202.0,
+      "mean_ingested_bytes": 9202.0,
+      "mean_est_prompt_tokens": 2300.4,
+      "total_est_prompt_tokens_60": 138027,
+      "resolved_facts_per_1k_tokens": 0.48,
+      "by_challenge_class": {
+        "C1_DOM_TRUNCATION": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 25.0,
+          "misattribution_count": 0
+        },
+        "C2_HYDRATION_STATE": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C3_LLMSTXT_SHALLOW": {
+          "n": 10,
+          "pass_all4": 2,
+          "pass_rate_pct": 20.0,
+          "field_recall_pct": 40.0,
+          "misattribution_count": 0
+        },
+        "C4_ENTITY_HOMONYM": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C5_PROOF_SCOPE": {
+          "n": 10,
+          "pass_all4": 0,
+          "pass_rate_pct": 0.0,
+          "field_recall_pct": 0.0,
+          "misattribution_count": 0
+        },
+        "C6_CLEAN_CONTROL": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        }
+      },
+      "by_vertical": {
+        "B2B_SaaS": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "ECommerce_Retail": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "EdTech": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        },
+        "FinTech_Regulated": {
+          "n": 15,
+          "pass_all4": 3,
+          "pass_rate_pct": 20.0
+        }
+      }
+    },
+    "W3_MRM_v2_Dual_Surface": {
+      "n_scenarios": 60,
+      "pass_all4_count": 60,
+      "pass_all4_pct": 100.0,
+      "pass_all4_wilson_95_ci": [
+        93.98,
+        100.0
+      ],
+      "atomic_fields_correct": 240,
+      "atomic_fields_total": 240,
+      "atomic_field_recall_pct": 100.0,
+      "misattribution_scenarios": 0,
+      "misattribution_rate_pct": 0.0,
+      "starvation_abstention_scenarios": 0,
+      "starvation_abstention_rate_pct": 0.0,
+      "mean_raw_origin_bytes": 2153.2,
+      "mean_ingested_bytes": 2153.2,
+      "mean_est_prompt_tokens": 538.3,
+      "total_est_prompt_tokens_60": 32298,
+      "resolved_facts_per_1k_tokens": 7.43,
+      "by_challenge_class": {
+        "C1_DOM_TRUNCATION": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C2_HYDRATION_STATE": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C3_LLMSTXT_SHALLOW": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C4_ENTITY_HOMONYM": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C5_PROOF_SCOPE": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        },
+        "C6_CLEAN_CONTROL": {
+          "n": 10,
+          "pass_all4": 10,
+          "pass_rate_pct": 100.0,
+          "field_recall_pct": 100.0,
+          "misattribution_count": 0
+        }
+      },
+      "by_vertical": {
+        "B2B_SaaS": {
+          "n": 15,
+          "pass_all4": 15,
+          "pass_rate_pct": 100.0
+        },
+        "ECommerce_Retail": {
+          "n": 15,
+          "pass_all4": 15,
+          "pass_rate_pct": 100.0
+        },
+        "EdTech": {
+          "n": 15,
+          "pass_all4": 15,
+          "pass_rate_pct": 100.0
+        },
+        "FinTech_Regulated": {
+          "n": 15,
+          "pass_all4": 15,
+          "pass_rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "paired_mcnemar_tests": {
+    "W3_vs_W0_Commercial_Bloated_HTML": {
+      "w3_pass_base_fail": 48,
+      "w3_fail_base_pass": 0,
+      "both_pass": 12,
+      "both_fail": 0,
+      "exact_two_sided_p": 7.105427357601002e-15
+    },
+    "W3_vs_W1_Clean_SSR_HTML": {
+      "w3_pass_base_fail": 23,
+      "w3_fail_base_pass": 0,
+      "both_pass": 37,
+      "both_fail": 0,
+      "exact_two_sided_p": 2.384185791015625e-07
+    },
+    "W3_vs_W2_LLMsTxt_Only": {
+      "w3_pass_base_fail": 48,
+      "w3_fail_base_pass": 0,
+      "both_pass": 12,
+      "both_fail": 0,
+      "exact_two_sided_p": 7.105427357601002e-15
+    }
+  }
+}

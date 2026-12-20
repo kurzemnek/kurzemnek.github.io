@@ -5,6 +5,34 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://kurzemnek.github.io/mrm-webbench/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/mrm-webbench/llms-full.txt</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/papers/MRM_WebBench_Preprint_EN_v1.pdf</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/papers/MRM_WebBench_Paper_RU_v1.pdf</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/benchmarks/mrm-webbench/mrm_webbench_summary.json</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/benchmarks/mrm-webbench/server_crawler_telemetry.json</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/benchmarks/mrm-webbench/three_domain_field_study.json</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://kurzemnek.github.io/mrm-guardbench/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>

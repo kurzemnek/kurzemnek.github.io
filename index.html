@@ -36,7 +36,7 @@
     "@id": "https://kurzemnek.github.io/#website",
     "name": "MRM Open-Source Specification, Schemas & Reproducible Benchmarks",
     "url": "https://kurzemnek.github.io/",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-20",
     "author": {
       "@id": "https://kurzemnek.ru/#person"
     },
@@ -53,7 +53,8 @@
     <nav class="island-nav" aria-label="Навигация по спецификации">
       <a class="island-brand" href="/">MRM // SPEC</a>
       <a class="nav-link" href="/" aria-current="page">Индекс</a>
-      <a class="nav-link" href="/mrm-guardbench/">MRM-GuardBench Paper</a>
+      <a class="nav-link" href="/mrm-guardbench/">Paper I: GuardBench</a>
+      <a class="nav-link" href="/mrm-webbench/">Paper II: WebBench</a>
       <a class="nav-link" href="/spec/">Спецификация MRM</a>
       <a class="nav-link" href="/transgran-monstr/">transgran-monstr</a>
       <a class="nav-link" href="/ushastik/">ushastik</a>
@@ -118,6 +119,23 @@
         </div>
 
         <div class="bento-grid">
+          <article class="bezel span-7" data-reveal style="grid-column: 1 / -1;">
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">Preprint MRM-WP-2026-02 · Benchmark &amp; Inspector v1.0.0</span>
+                <span class="tag">1.16M Server Hits · 3 Domains · N = 60 (240 Runs) · McNemar p = 7.11×10⁻¹⁵</span>
+              </div>
+              <h3>MRM-WebBench v1.0 &amp; mrm-inspect — серверная телеметрия 21 категории ИИ-ботов, 3 домена и 4-контурный бенчмарк веб-упаковки MRM v2.0 (EN / RU)</h3>
+              <p style="color:var(--ink-muted);">
+                Замороженные логи Nginx двух серверов (<code>1 155 565</code> запросов 15+7 сут, включая <code>345 379</code> обращений [<code>29,89%</code>] от 21 категории ИИ-краулеров: страничные <code>1:1 /*.md</code>-зеркала запрашиваются в <strong>292,07 раза</strong> чаще корневого <code>/llms.txt</code>, а тег RFC 8288 <code>&lt;link rel="alternate" type="text/markdown"&gt;</code> в <code>&lt;head&gt;</code> даёт <strong>21,56×</strong> рост доли <code>.md</code> до <code>42,10%</code> у <code>GPTBot</code> и <code>35,00%</code> у <code>ClaudeBot</code>), полевой срез <code>3 985</code> переходов из 9 ИИ-систем по трём площадкам (<code>zerocoder.ru</code>, <code>ya.zerocoder.ru</code>, <code>kurzemnek.ru</code>) и слепой стенд <code>N = 60 × 4 = 240</code> прогонов: даже при <strong>0,00%</strong> галлюцинаций коммерческий HTML и одиночный <code>/llms.txt</code> дают <code>20,00%</code> извлечения фактов (<code>80,00%</code> отказов из-за нехватки данных), тогда как полная упаковка <strong>MRM v2.0 Dual-Surface</strong> достигает <strong>100,00% (60/60)</strong> при сжатии токенов в <strong>9,71×</strong> к чистому SSR HTML.
+              </p>
+              <ul class="clean-list">
+                <li>Страница препринта, таблицы и метатеги Google Scholar: <a href="/mrm-webbench/">Paper II: Beyond llms.txt &amp; MRM-WebBench v1.0</a> · <a href="https://doi.org/10.5281/zenodo.25447820">CERN Zenodo Preprint DOI: 10.5281/zenodo.25447820</a> (Concept: <a href="https://doi.org/10.5281/zenodo.25442911">10.5281/zenodo.25442911</a>) · <a href="/papers/MRM_WebBench_Preprint_EN_v1.pdf">Preprint PDF v1.0 (EN · 7p)</a> · <a href="/papers/MRM_WebBench_Paper_RU_v1.pdf">Препринт PDF v1.0 (RU · 7 стр.)</a>.</li>
+                <li>Открытый код, CLI <code>mrm-inspect</code> и инспектор Chrome Web Store (MIT): <a href="https://github.com/kurzemnek/mrm-webbench">github.com/kurzemnek/mrm-webbench</a> · <a href="/papers/MRM_Inspector_Chrome_Web_Store_v1.0.0.zip">MRM_Inspector_Chrome_Web_Store_v1.0.0.zip</a> · <a href="/mrm-webbench/llms-full.txt">llms-full.txt</a> · <a href="/benchmarks/mrm-webbench/mrm_webbench_summary.json">mrm_webbench_summary.json</a>.</li>
+              </ul>
+            </div>
+          </article>
+
           <article class="bezel span-7" data-reveal style="grid-column: 1 / -1;">
             <div class="bezel-core">
               <div class="spec-meta">
@@ -236,8 +254,10 @@
       <div>
         <strong>Репозитории, схемы и бенчмарки</strong>
         <ul class="footer-links">
+          <li><a href="https://github.com/kurzemnek/mrm-webbench">kurzemnek/mrm-webbench (v1.0.0)</a></li>
+          <li><a href="/mrm-webbench/">Paper II: MRM-WebBench (EN / RU PDF)</a></li>
           <li><a href="https://github.com/kurzemnek/mrm-guardbench">kurzemnek/mrm-guardbench (v1.2.0)</a></li>
-          <li><a href="/mrm-guardbench/">MRM-GuardBench Working Paper (EN / RU PDF)</a></li>
+          <li><a href="/mrm-guardbench/">Paper I: MRM-GuardBench (EN / RU PDF)</a></li>
           <li><a href="https://github.com/kurzemnek/machine-readable-marketing">kurzemnek/machine-readable-marketing</a></li>
           <li><a href="https://github.com/kurzemnek/transgran-monstr">kurzemnek/transgran-monstr</a></li>
           <li><a href="https://github.com/kurzemnek/ushastik">kurzemnek/ushastik</a></li>

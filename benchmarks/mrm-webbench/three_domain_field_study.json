@@ -1,0 +1,1185 @@
+{
+  "study": "Three-Domain Machine-Readable Marketing (MRM v2.0) Production Field Study",
+  "observation_window_metrika": "2026-01-01..2026-12-19 (bot-filtered human sessions: ym:s:isRobot=='No')",
+  "mwps_v2_live_audits": [
+    {
+      "standard": "Machine-Readable Marketing (MRM v2.0)",
+      "reference": "https://kurzemnek.ru/method",
+      "targetUrl": "https://zerocoder.ru/",
+      "origin": "https://zerocoder.ru",
+      "totalScore": 59,
+      "maxScore": 100,
+      "tier": "Tier 1 — Partial / Routing-Only Packaging",
+      "tokenCompressionRatio": 110.8,
+      "breakdown": {
+        "L1_robots_governance": {
+          "score": 18,
+          "max": 20,
+          "notes": [
+            "/robots.txt HTTP 200 and root crawlable (+5)",
+            "5/5 primary AI crawlers permitted (+10)",
+            "Sitemap directive declared in robots.txt (+3)"
+          ]
+        },
+        "L2_agent_manifest": {
+          "score": 17,
+          "max": 20,
+          "notes": [
+            "/llms.txt valid Markdown (22560 B) (+8)",
+            "/llms.txt fits <32 KiB single-turn context budget (+6)",
+            "/llms-full.txt extended corpus available (+3)"
+          ]
+        },
+        "L3_jsonld_entity_graph": {
+          "score": 17,
+          "max": 20,
+          "notes": [
+            "SSR JSON-LD detected (2 nodes: EducationalOrganization, WebSite) (+6)",
+            "Unified @graph or multi-entity schema (>=3 nodes) (+4)",
+            "Persistent @id entity linkage (2 @ids) (+4)",
+            "External authority/DOI provenance anchors (1) (+3)"
+          ]
+        },
+        "L4_markdown_mirrors": {
+          "score": 0,
+          "max": 20,
+          "notes": [
+            "No 1:1 Markdown mirror resolved for target URL (+0)"
+          ]
+        },
+        "L5_ssr_token_efficiency": {
+          "score": 7,
+          "max": 20,
+          "notes": [
+            "Partial SSR text without full semantic landmarks (+4)",
+            "Bloated HTML payload (2441.0 KiB > 1,500,000 B; severe RAG truncation risk) (+0)",
+            "Machine surface compression 110.8x (+3)"
+          ]
+        }
+      },
+      "rawProbe": {
+        "dom": {
+          "pageUrl": "https://zerocoder.ru/",
+          "htmlBytes": 2499618,
+          "estimatedHtmlTokens": 624905,
+          "visibleTextBytes": 44997,
+          "visibleTextChars": 26162,
+          "hasMainOrArticle": false,
+          "hasH1": false,
+          "alternateMarkdownHref": null,
+          "bodyMarkdownHref": null
+        },
+        "jsonLd": {
+          "blockCount": 1,
+          "validBlocks": 1,
+          "nodeCount": 2,
+          "hasGraphArray": true,
+          "types": [
+            "EducationalOrganization",
+            "WebSite"
+          ],
+          "idCount": 2,
+          "crossRefCount": 1,
+          "provenanceCount": 1
+        },
+        "markdownMirrorUrl": null,
+        "markdownMirrorBytes": 0,
+        "llmsTxtBytes": 22560
+      }
+    },
+    {
+      "standard": "Machine-Readable Marketing (MRM v2.0)",
+      "reference": "https://kurzemnek.ru/method",
+      "targetUrl": "https://ya.zerocoder.ru/qwen-ne-rabotaet/",
+      "origin": "https://ya.zerocoder.ru",
+      "totalScore": 98,
+      "maxScore": 100,
+      "tier": "Tier 3 — MRM v2.0 Native Dual-Surface",
+      "tokenCompressionRatio": 5.69,
+      "breakdown": {
+        "L1_robots_governance": {
+          "score": 18,
+          "max": 20,
+          "notes": [
+            "/robots.txt HTTP 200 and root crawlable (+5)",
+            "5/5 primary AI crawlers permitted (+10)",
+            "Sitemap directive declared in robots.txt (+3)"
+          ]
+        },
+        "L2_agent_manifest": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "/llms.txt valid Markdown (29631 B) (+8)",
+            "/llms.txt fits <32 KiB single-turn context budget (+6)",
+            "/llms-full.txt extended corpus available (+3)",
+            "Machine spec / blueprint endpoints indexed in /llms.txt (+3)"
+          ]
+        },
+        "L3_jsonld_entity_graph": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "SSR JSON-LD detected (8 nodes: Article, WebPage, BreadcrumbList, WebSite, Person) (+6)",
+            "Unified @graph or multi-entity schema (>=3 nodes) (+4)",
+            "Persistent @id entity linkage (7 @ids) (+4)",
+            "External authority/DOI provenance anchors (2) (+6)"
+          ]
+        },
+        "L4_markdown_mirrors": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "1:1 Markdown mirror HTTP 200 (21587 B) (+8)",
+            "<link rel=\"alternate\" type=\"text/markdown\"> in <head> (+8)",
+            "X-Robots-Tag: noindex cannibalization guard on .md (+4)"
+          ]
+        },
+        "L5_ssr_token_efficiency": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "Semantic SSR landmarks (<main>/<article>, <h1>, prose >=800 chars) (+8)",
+            "Compact SSR HTML payload (120.0 KiB <= 200,000 B) (+6)",
+            "1:1 Markdown token compression 5.69x (>=4.0x) (+6)"
+          ]
+        }
+      },
+      "rawProbe": {
+        "dom": {
+          "pageUrl": "https://ya.zerocoder.ru/qwen-ne-rabotaet/",
+          "htmlBytes": 122901,
+          "estimatedHtmlTokens": 30725,
+          "visibleTextBytes": 29786,
+          "visibleTextChars": 17324,
+          "hasMainOrArticle": true,
+          "hasH1": true,
+          "alternateMarkdownHref": "https://ya.zerocoder.ru/qwen-ne-rabotaet/index.md",
+          "bodyMarkdownHref": null
+        },
+        "jsonLd": {
+          "blockCount": 2,
+          "validBlocks": 2,
+          "nodeCount": 8,
+          "hasGraphArray": true,
+          "types": [
+            "Article",
+            "WebPage",
+            "BreadcrumbList",
+            "WebSite",
+            "Person",
+            "Organization",
+            "EducationalOrganization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "idCount": 7,
+          "crossRefCount": 12,
+          "provenanceCount": 2
+        },
+        "markdownMirrorUrl": "https://ya.zerocoder.ru/qwen-ne-rabotaet/index.md",
+        "markdownMirrorBytes": 21587,
+        "llmsTxtBytes": 29631
+      }
+    },
+    {
+      "standard": "Machine-Readable Marketing (MRM v2.0)",
+      "reference": "https://kurzemnek.ru/method",
+      "targetUrl": "https://kurzemnek.ru/method",
+      "origin": "https://kurzemnek.ru",
+      "totalScore": 91,
+      "maxScore": 100,
+      "tier": "Tier 3 — MRM v2.0 Native Dual-Surface",
+      "tokenCompressionRatio": 17.52,
+      "breakdown": {
+        "L1_robots_governance": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "/robots.txt HTTP 200 and root crawlable (+5)",
+            "5/5 primary AI crawlers permitted (+10)",
+            "Sitemap directive declared in robots.txt (+3)",
+            "Explicit AI crawler governance stanzas present (+2)"
+          ]
+        },
+        "L2_agent_manifest": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "/llms.txt valid Markdown (31390 B) (+8)",
+            "/llms.txt fits <32 KiB single-turn context budget (+6)",
+            "/llms-full.txt extended corpus available (+3)",
+            "Machine spec / blueprint endpoints indexed in /llms.txt (+3)"
+          ]
+        },
+        "L3_jsonld_entity_graph": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "SSR JSON-LD detected (3 nodes: Article, DefinedTermSet, ScholarlyArticle) (+6)",
+            "Unified @graph or multi-entity schema (>=3 nodes) (+4)",
+            "Persistent @id entity linkage (3 @ids) (+4)",
+            "External authority/DOI provenance anchors (6) (+6)"
+          ]
+        },
+        "L4_markdown_mirrors": {
+          "score": 13,
+          "max": 20,
+          "notes": [
+            "1:1 Markdown mirror HTTP 200 (19165 B) (+8)",
+            "Visible <a href='*.md'> mirror link in DOM (+5)"
+          ]
+        },
+        "L5_ssr_token_efficiency": {
+          "score": 18,
+          "max": 20,
+          "notes": [
+            "Semantic SSR landmarks (<main>/<article>, <h1>, prose >=800 chars) (+8)",
+            "Moderate SSR HTML payload (327.9 KiB <= 500,000 B) (+4)",
+            "1:1 Markdown token compression 17.52x (>=4.0x) (+6)"
+          ]
+        }
+      },
+      "rawProbe": {
+        "dom": {
+          "pageUrl": "https://kurzemnek.ru/method",
+          "htmlBytes": 335801,
+          "estimatedHtmlTokens": 83950,
+          "visibleTextBytes": 28807,
+          "visibleTextChars": 16936,
+          "hasMainOrArticle": true,
+          "hasH1": true,
+          "alternateMarkdownHref": null,
+          "bodyMarkdownHref": "/method.md"
+        },
+        "jsonLd": {
+          "blockCount": 2,
+          "validBlocks": 2,
+          "nodeCount": 3,
+          "hasGraphArray": true,
+          "types": [
+            "Article",
+            "DefinedTermSet",
+            "ScholarlyArticle"
+          ],
+          "idCount": 3,
+          "crossRefCount": 2,
+          "provenanceCount": 6
+        },
+        "markdownMirrorUrl": "https://kurzemnek.ru/method.md",
+        "markdownMirrorBytes": 19165,
+        "llmsTxtBytes": 31390
+      }
+    },
+    {
+      "standard": "Machine-Readable Marketing (MRM v2.0)",
+      "reference": "https://kurzemnek.ru/method",
+      "targetUrl": "https://kurzemnek.ru/proof",
+      "origin": "https://kurzemnek.ru",
+      "totalScore": 95,
+      "maxScore": 100,
+      "tier": "Tier 3 — MRM v2.0 Native Dual-Surface",
+      "tokenCompressionRatio": 12.31,
+      "breakdown": {
+        "L1_robots_governance": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "/robots.txt HTTP 200 and root crawlable (+5)",
+            "5/5 primary AI crawlers permitted (+10)",
+            "Sitemap directive declared in robots.txt (+3)",
+            "Explicit AI crawler governance stanzas present (+2)"
+          ]
+        },
+        "L2_agent_manifest": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "/llms.txt valid Markdown (31390 B) (+8)",
+            "/llms.txt fits <32 KiB single-turn context budget (+6)",
+            "/llms-full.txt extended corpus available (+3)",
+            "Machine spec / blueprint endpoints indexed in /llms.txt (+3)"
+          ]
+        },
+        "L3_jsonld_entity_graph": {
+          "score": 20,
+          "max": 20,
+          "notes": [
+            "SSR JSON-LD detected (3 nodes: ProfilePage, ScholarlyArticle, BreadcrumbList) (+6)",
+            "Unified @graph or multi-entity schema (>=3 nodes) (+4)",
+            "Persistent @id entity linkage (2 @ids) (+4)",
+            "External authority/DOI provenance anchors (3) (+6)"
+          ]
+        },
+        "L4_markdown_mirrors": {
+          "score": 17,
+          "max": 20,
+          "notes": [
+            "1:1 Markdown mirror HTTP 200 (23037 B) (+8)",
+            "Visible <a href='*.md'> mirror link in DOM (+5)",
+            "X-Robots-Tag: noindex cannibalization guard on .md (+4)"
+          ]
+        },
+        "L5_ssr_token_efficiency": {
+          "score": 18,
+          "max": 20,
+          "notes": [
+            "Semantic SSR landmarks (<main>/<article>, <h1>, prose >=800 chars) (+8)",
+            "Moderate SSR HTML payload (276.9 KiB <= 500,000 B) (+4)",
+            "1:1 Markdown token compression 12.31x (>=4.0x) (+6)"
+          ]
+        }
+      },
+      "rawProbe": {
+        "dom": {
+          "pageUrl": "https://kurzemnek.ru/proof",
+          "htmlBytes": 283536,
+          "estimatedHtmlTokens": 70884,
+          "visibleTextBytes": 20428,
+          "visibleTextChars": 12546,
+          "hasMainOrArticle": true,
+          "hasH1": true,
+          "alternateMarkdownHref": null,
+          "bodyMarkdownHref": "/proof.md"
+        },
+        "jsonLd": {
+          "blockCount": 1,
+          "validBlocks": 1,
+          "nodeCount": 3,
+          "hasGraphArray": true,
+          "types": [
+            "ProfilePage",
+            "ScholarlyArticle",
+            "BreadcrumbList"
+          ],
+          "idCount": 2,
+          "crossRefCount": 2,
+          "provenanceCount": 3
+        },
+        "markdownMirrorUrl": "https://kurzemnek.ru/proof.md",
+        "markdownMirrorBytes": 23037,
+        "llmsTxtBytes": 31390
+      }
+    }
+  ],
+  "provenance_receipts": {
+    "kurzemnek_gsc_site_totals_19d_settled": {
+      "pre_window": "2026-11-10..2026-11-28",
+      "post_window": "2026-11-29..2026-12-17",
+      "pre": {
+        "clicks": 180,
+        "impressions": 10089
+      },
+      "post": {
+        "clicks": 87,
+        "impressions": 15655
+      }
+    },
+    "kurzemnek_contour_a_apply_receipt": {
+      "applied_at": "2026-11-29T06:02:47.012780+00:00",
+      "release_id": "r_0e097b69f1a036db7ebb",
+      "non_holdout_articles_total": 418,
+      "holdout_frozen_verified": 24,
+      "articles_modified": 415,
+      "seo_audit_pages": 639
+    },
+    "ya_zerocoder_static_build_inventory": {
+      "cutover_date": "2026-12-14",
+      "static_html_routes_built": 8763,
+      "static_markdown_mirrors_built": 4021
+    },
+    "proof_md_historical_benchmarks_ya_zerocoder_ru": {
+      "source_url": "https://kurzemnek.ru/proof.md",
+      "edited_articles_historical_wordpress_phase": 2865,
+      "surgical_edits_count": 4413,
+      "full_rewrites_count": 483,
+      "unfiltered_all_traffic_approx_monthly_visits_before_after": [
+        33000,
+        45000
+      ],
+      "bot_filtered_organic_search_june_august_2026": [
+        14921,
+        17966
+      ]
+    }
+  },
+  "ecosystem_llm_referral_totals_2026_ytd": {
+    "combined_llm_referral_visits": 3985,
+    "observed_generative_engines_count": 9,
+    "zerocoder_ru_llm_visits": 2585,
+    "ya_zerocoder_ru_llm_visits": 1398,
+    "kurzemnek_ru_consent_gated_llm_visits": 2
+  },
+  "zerocoder_ru_llm_vs_paid_ads_engagement_ratios": {
+    "scope_note": "Computed strictly within zerocoder.ru (Counter 72085663, 2,585 LLM visits vs. 3,494,305 Ad traffic visits in 2026-01-01..2026-12-19).",
+    "chatgpt_bounce_reduction_vs_paid_ads_x": 2.56,
+    "gemini_bounce_reduction_vs_paid_ads_x": 2.66,
+    "chatgpt_duration_ratio_vs_paid_ads_x": 1.98,
+    "gemini_duration_ratio_vs_paid_ads_x": 2.19,
+    "chatgpt_depth_ratio_vs_paid_ads_x": 1.78,
+    "gemini_depth_ratio_vs_paid_ads_x": 1.94
+  },
+  "prometheus_v4_organic_trajectory_ya_zerocoder_ru": {
+    "june_2026_trough_organic_human_visits": 14921,
+    "august_2026_organic_human_visits": 17966,
+    "june_to_august_lift_pct": 20.41,
+    "june_2026_all_channel_human_visits": 23306,
+    "august_2026_all_channel_human_visits": 25005,
+    "june_to_august_all_channel_human_lift_pct": 7.29,
+    "october_2026_peak_organic_human_visits": 36845,
+    "june_to_october_lift_pct": 146.93,
+    "october_2026_all_channel_human_visits": 45873,
+    "november_2026_organic_human_visits": 28376,
+    "june_to_november_lift_pct": 90.17,
+    "proof_md_reconciliation_note": "kurzemnek.ru/proof.md reports two distinct historical ya.zerocoder.ru metrics: (1) bot-filtered organic search visits for June->August 2026: 14,921 -> 17,966 (+20.4% rounded vs. exact +20.41% [+3,045 visits]) across 2,865 edited articles (4,413 edits, 483 rewrites); (2) approximate unfiltered all-traffic monthly blog volume (~33,000 -> ~45,000 visits/mo, +36% including unsegmented robot/direct hits), whereas strict ym:s:isRobot=='No' all-channel human visits moved 23,306 (Jun) -> 25,005 (Aug, +7.29%) -> 45,873 (Oct, +96.83%; 355,430 YTD Jan 1-Dec 19)."
+  },
+  "domains_telemetry": {
+    "zerocoder.ru": {
+      "total_human_visits_2026_ytd": 7557325,
+      "total_organic_human_visits_2026_ytd": 630377,
+      "total_llm_referral_visits_2026_ytd": 2585,
+      "monthly_human_visits": {
+        "2026-01": {
+          "visits": 1015192,
+          "users": 567649
+        },
+        "2026-02": {
+          "visits": 924836,
+          "users": 483844
+        },
+        "2026-03": {
+          "visits": 749402,
+          "users": 362590
+        },
+        "2026-04": {
+          "visits": 480769,
+          "users": 214084
+        },
+        "2026-05": {
+          "visits": 456024,
+          "users": 192764
+        },
+        "2026-06": {
+          "visits": 553109,
+          "users": 266408
+        },
+        "2026-07": {
+          "visits": 501849,
+          "users": 232750
+        },
+        "2026-08": {
+          "visits": 409305,
+          "users": 185610
+        },
+        "2026-09": {
+          "visits": 514718,
+          "users": 246577
+        },
+        "2026-10": {
+          "visits": 728727,
+          "users": 393127
+        },
+        "2026-11": {
+          "visits": 745763,
+          "users": 371363
+        },
+        "2026-12": {
+          "visits": 477631,
+          "users": 261127
+        }
+      },
+      "monthly_organic_human_visits": {
+        "2026-01": {
+          "visits": 64458,
+          "users": 33327
+        },
+        "2026-02": {
+          "visits": 59107,
+          "users": 29863
+        },
+        "2026-03": {
+          "visits": 56152,
+          "users": 27047
+        },
+        "2026-04": {
+          "visits": 53811,
+          "users": 26900
+        },
+        "2026-05": {
+          "visits": 53139,
+          "users": 23368
+        },
+        "2026-06": {
+          "visits": 46326,
+          "users": 19373
+        },
+        "2026-07": {
+          "visits": 47023,
+          "users": 20688
+        },
+        "2026-08": {
+          "visits": 47637,
+          "users": 22784
+        },
+        "2026-09": {
+          "visits": 52231,
+          "users": 26087
+        },
+        "2026-10": {
+          "visits": 63148,
+          "users": 40038
+        },
+        "2026-11": {
+          "visits": 54806,
+          "users": 31554
+        },
+        "2026-12": {
+          "visits": 32539,
+          "users": 18927
+        }
+      },
+      "llm_referrals_by_engine": {
+        "alice.yandex.ru": {
+          "visits": 1000,
+          "users": 776,
+          "bounce_rate_pct": 13.8,
+          "page_depth": 3.39,
+          "avg_duration_sec": 174.4
+        },
+        "perplexity.ai": {
+          "visits": 728,
+          "users": 501,
+          "bounce_rate_pct": 8.65,
+          "page_depth": 3.58,
+          "avg_duration_sec": 227.1
+        },
+        "chatgpt.com": {
+          "visits": 570,
+          "users": 363,
+          "bounce_rate_pct": 5.61,
+          "page_depth": 5.71,
+          "avg_duration_sec": 267.1
+        },
+        "gemini.google.com": {
+          "visits": 111,
+          "users": 88,
+          "bounce_rate_pct": 5.41,
+          "page_depth": 6.23,
+          "avg_duration_sec": 296.1
+        },
+        "claude.ai": {
+          "visits": 79,
+          "users": 54,
+          "bounce_rate_pct": 15.19,
+          "page_depth": 4.52,
+          "avg_duration_sec": 196.6
+        },
+        "chat.qwen.ai": {
+          "visits": 70,
+          "users": 60,
+          "bounce_rate_pct": 18.57,
+          "page_depth": 4.13,
+          "avg_duration_sec": 247.2
+        },
+        "copilot.microsoft.com": {
+          "visits": 19,
+          "users": 14,
+          "bounce_rate_pct": 10.53,
+          "page_depth": 1.26,
+          "avg_duration_sec": 130.4
+        },
+        "alicepro.yandex.ru": {
+          "visits": 7,
+          "users": 7,
+          "bounce_rate_pct": 14.29,
+          "page_depth": 5.14,
+          "avg_duration_sec": 465.7
+        },
+        "chat.deepseek.com": {
+          "visits": 1,
+          "users": 1,
+          "bounce_rate_pct": 100.0,
+          "page_depth": 1.0,
+          "avg_duration_sec": 0.0
+        }
+      },
+      "llm_referrals_monthly": {
+        "2026-01": 272,
+        "2026-02": 271,
+        "2026-03": 216,
+        "2026-04": 209,
+        "2026-05": 207,
+        "2026-06": 177,
+        "2026-07": 165,
+        "2026-08": 218,
+        "2026-09": 257,
+        "2026-10": 198,
+        "2026-11": 232,
+        "2026-12": 163
+      },
+      "channel_engagement_2026": {
+        "Ad traffic": {
+          "visits": 3494305,
+          "users": 1810205,
+          "bounce_rate_pct": 14.37,
+          "page_depth": 3.21,
+          "avg_duration_sec": 135.2
+        },
+        "Direct traffic": {
+          "visits": 1453906,
+          "users": 765747,
+          "bounce_rate_pct": 26.2,
+          "page_depth": 3.6,
+          "avg_duration_sec": 211.0
+        },
+        "Link traffic": {
+          "visits": 1072889,
+          "users": 258044,
+          "bounce_rate_pct": 11.26,
+          "page_depth": 5.19,
+          "avg_duration_sec": 452.4
+        },
+        "Search engine traffic": {
+          "visits": 630377,
+          "users": 292150,
+          "bounce_rate_pct": 12.21,
+          "page_depth": 8.49,
+          "avg_duration_sec": 671.0
+        },
+        "Internal traffic": {
+          "visits": 437385,
+          "users": 182097,
+          "bounce_rate_pct": 13.99,
+          "page_depth": 4.72,
+          "avg_duration_sec": 429.6
+        },
+        "Mailing traffic": {
+          "visits": 349384,
+          "users": 84990,
+          "bounce_rate_pct": 11.26,
+          "page_depth": 5.9,
+          "avg_duration_sec": 325.8
+        },
+        "Messenger traffic": {
+          "visits": 43570,
+          "users": 5502,
+          "bounce_rate_pct": 7.62,
+          "page_depth": 9.97,
+          "avg_duration_sec": 877.1
+        },
+        "Recommendation system traffic": {
+          "visits": 14591,
+          "users": 9263,
+          "bounce_rate_pct": 14.2,
+          "page_depth": 3.15,
+          "avg_duration_sec": 119.4
+        },
+        "Social network traffic": {
+          "visits": 10820,
+          "users": 3797,
+          "bounce_rate_pct": 11.55,
+          "page_depth": 9.79,
+          "avg_duration_sec": 801.7
+        },
+        "Cached page traffic": {
+          "visits": 6988,
+          "users": 5800,
+          "bounce_rate_pct": 48.2,
+          "page_depth": 2.05,
+          "avg_duration_sec": 100.5
+        },
+        "Clicks by QR code": {
+          "visits": 13,
+          "users": 11,
+          "bounce_rate_pct": 46.15,
+          "page_depth": 2.46,
+          "avg_duration_sec": 338.4
+        }
+      }
+    },
+    "ya.zerocoder.ru": {
+      "total_human_visits_2026_ytd": 355430,
+      "total_organic_human_visits_2026_ytd": 267007,
+      "total_llm_referral_visits_2026_ytd": 1398,
+      "monthly_human_visits": {
+        "2026-01": {
+          "visits": 37174,
+          "users": 30559
+        },
+        "2026-02": {
+          "visits": 33257,
+          "users": 27377
+        },
+        "2026-03": {
+          "visits": 29697,
+          "users": 24238
+        },
+        "2026-04": {
+          "visits": 31003,
+          "users": 25967
+        },
+        "2026-05": {
+          "visits": 27038,
+          "users": 22471
+        },
+        "2026-06": {
+          "visits": 23306,
+          "users": 19849
+        },
+        "2026-07": {
+          "visits": 21141,
+          "users": 17338
+        },
+        "2026-08": {
+          "visits": 25005,
+          "users": 21403
+        },
+        "2026-09": {
+          "visits": 26854,
+          "users": 22710
+        },
+        "2026-10": {
+          "visits": 45873,
+          "users": 39564
+        },
+        "2026-11": {
+          "visits": 34301,
+          "users": 29130
+        },
+        "2026-12": {
+          "visits": 20781,
+          "users": 17394
+        }
+      },
+      "monthly_organic_human_visits": {
+        "2026-01": {
+          "visits": 27200,
+          "users": 23740
+        },
+        "2026-02": {
+          "visits": 24888,
+          "users": 21570
+        },
+        "2026-03": {
+          "visits": 21728,
+          "users": 18756
+        },
+        "2026-04": {
+          "visits": 22790,
+          "users": 19861
+        },
+        "2026-05": {
+          "visits": 18974,
+          "users": 16542
+        },
+        "2026-06": {
+          "visits": 14921,
+          "users": 13025
+        },
+        "2026-07": {
+          "visits": 15553,
+          "users": 13388
+        },
+        "2026-08": {
+          "visits": 17966,
+          "users": 15713
+        },
+        "2026-09": {
+          "visits": 20860,
+          "users": 18187
+        },
+        "2026-10": {
+          "visits": 36845,
+          "users": 32498
+        },
+        "2026-11": {
+          "visits": 28376,
+          "users": 24617
+        },
+        "2026-12": {
+          "visits": 16906,
+          "users": 14476
+        }
+      },
+      "llm_referrals_by_engine": {
+        "alice.yandex.ru": {
+          "visits": 702,
+          "users": 586,
+          "bounce_rate_pct": 17.52,
+          "page_depth": 1.51,
+          "avg_duration_sec": 150.6
+        },
+        "perplexity.ai": {
+          "visits": 486,
+          "users": 345,
+          "bounce_rate_pct": 10.49,
+          "page_depth": 1.21,
+          "avg_duration_sec": 177.0
+        },
+        "chatgpt.com": {
+          "visits": 91,
+          "users": 75,
+          "bounce_rate_pct": 14.29,
+          "page_depth": 1.18,
+          "avg_duration_sec": 127.3
+        },
+        "chat.qwen.ai": {
+          "visits": 40,
+          "users": 36,
+          "bounce_rate_pct": 27.5,
+          "page_depth": 1.18,
+          "avg_duration_sec": 235.2
+        },
+        "gemini.google.com": {
+          "visits": 34,
+          "users": 29,
+          "bounce_rate_pct": 11.76,
+          "page_depth": 1.12,
+          "avg_duration_sec": 242.6
+        },
+        "claude.ai": {
+          "visits": 19,
+          "users": 17,
+          "bounce_rate_pct": 21.05,
+          "page_depth": 1.11,
+          "avg_duration_sec": 329.8
+        },
+        "copilot.microsoft.com": {
+          "visits": 19,
+          "users": 14,
+          "bounce_rate_pct": 10.53,
+          "page_depth": 1.05,
+          "avg_duration_sec": 57.2
+        },
+        "alicepro.yandex.ru": {
+          "visits": 5,
+          "users": 5,
+          "bounce_rate_pct": 20.0,
+          "page_depth": 2.0,
+          "avg_duration_sec": 212.4
+        },
+        "chat.deepseek.com": {
+          "visits": 2,
+          "users": 2,
+          "bounce_rate_pct": 50.0,
+          "page_depth": 1.5,
+          "avg_duration_sec": 563.0
+        }
+      },
+      "llm_referrals_monthly": {
+        "2026-01": 126,
+        "2026-02": 152,
+        "2026-03": 104,
+        "2026-04": 130,
+        "2026-05": 91,
+        "2026-06": 93,
+        "2026-07": 76,
+        "2026-08": 118,
+        "2026-09": 111,
+        "2026-10": 120,
+        "2026-11": 155,
+        "2026-12": 122
+      },
+      "channel_engagement_2026": {
+        "Search engine traffic": {
+          "visits": 267007,
+          "users": 225194,
+          "bounce_rate_pct": 20.36,
+          "page_depth": 1.22,
+          "avg_duration_sec": 111.0
+        },
+        "Direct traffic": {
+          "visits": 55909,
+          "users": 41846,
+          "bounce_rate_pct": 34.37,
+          "page_depth": 1.34,
+          "avg_duration_sec": 136.1
+        },
+        "Link traffic": {
+          "visits": 23096,
+          "users": 14190,
+          "bounce_rate_pct": 10.77,
+          "page_depth": 1.75,
+          "avg_duration_sec": 220.6
+        },
+        "Recommendation system traffic": {
+          "visits": 3245,
+          "users": 3245,
+          "bounce_rate_pct": 6.35,
+          "page_depth": 2.15,
+          "avg_duration_sec": 117.4
+        },
+        "Internal traffic": {
+          "visits": 3184,
+          "users": 1275,
+          "bounce_rate_pct": 15.39,
+          "page_depth": 1.59,
+          "avg_duration_sec": 194.0
+        },
+        "Mailing traffic": {
+          "visits": 560,
+          "users": 239,
+          "bounce_rate_pct": 10.89,
+          "page_depth": 1.37,
+          "avg_duration_sec": 193.9
+        },
+        "Social network traffic": {
+          "visits": 335,
+          "users": 183,
+          "bounce_rate_pct": 18.51,
+          "page_depth": 2.27,
+          "avg_duration_sec": 324.3
+        },
+        "Ad traffic": {
+          "visits": 268,
+          "users": 224,
+          "bounce_rate_pct": 27.99,
+          "page_depth": 1.87,
+          "avg_duration_sec": 134.1
+        },
+        "Messenger traffic": {
+          "visits": 213,
+          "users": 98,
+          "bounce_rate_pct": 10.33,
+          "page_depth": 1.47,
+          "avg_duration_sec": 159.6
+        },
+        "Cached page traffic": {
+          "visits": 84,
+          "users": 56,
+          "bounce_rate_pct": 27.38,
+          "page_depth": 1.69,
+          "avg_duration_sec": 226.9
+        }
+      }
+    },
+    "kurzemnek.ru": {
+      "total_human_visits_2026_ytd": 203378,
+      "total_organic_human_visits_2026_ytd": 285,
+      "total_llm_referral_visits_2026_ytd": 2,
+      "monthly_human_visits": {
+        "2026-04": {
+          "visits": 2075,
+          "users": 1691
+        },
+        "2026-05": {
+          "visits": 1657,
+          "users": 1273
+        },
+        "2026-06": {
+          "visits": 141,
+          "users": 71
+        },
+        "2026-07": {
+          "visits": 57,
+          "users": 41
+        },
+        "2026-08": {
+          "visits": 68,
+          "users": 51
+        },
+        "2026-09": {
+          "visits": 757,
+          "users": 706
+        },
+        "2026-10": {
+          "visits": 12878,
+          "users": 11121
+        },
+        "2026-11": {
+          "visits": 183466,
+          "users": 152826
+        },
+        "2026-12": {
+          "visits": 2279,
+          "users": 1395
+        }
+      },
+      "monthly_organic_human_visits": {
+        "2026-04": {
+          "visits": 1,
+          "users": 1
+        },
+        "2026-05": {
+          "visits": 10,
+          "users": 7
+        },
+        "2026-07": {
+          "visits": 25,
+          "users": 15
+        },
+        "2026-08": {
+          "visits": 21,
+          "users": 12
+        },
+        "2026-09": {
+          "visits": 18,
+          "users": 13
+        },
+        "2026-10": {
+          "visits": 16,
+          "users": 10
+        },
+        "2026-11": {
+          "visits": 95,
+          "users": 82
+        },
+        "2026-12": {
+          "visits": 99,
+          "users": 83
+        }
+      },
+      "llm_referrals_by_engine": {
+        "chat.qwen.ai": {
+          "visits": 1,
+          "users": 1,
+          "bounce_rate_pct": 0.0,
+          "page_depth": 4.0,
+          "avg_duration_sec": 890.0
+        },
+        "chatgpt.com": {
+          "visits": 1,
+          "users": 1,
+          "bounce_rate_pct": 100.0,
+          "page_depth": 1.0,
+          "avg_duration_sec": 5.0
+        }
+      },
+      "llm_referrals_monthly": {
+        "2026-12": 2
+      },
+      "channel_engagement_2026": {
+        "Ad traffic": {
+          "visits": 201814,
+          "users": 166496,
+          "bounce_rate_pct": 60.55,
+          "page_depth": 1.0,
+          "avg_duration_sec": 32.1
+        },
+        "Direct traffic": {
+          "visits": 1056,
+          "users": 841,
+          "bounce_rate_pct": 46.5,
+          "page_depth": 1.48,
+          "avg_duration_sec": 113.8
+        },
+        "Search engine traffic": {
+          "visits": 285,
+          "users": 213,
+          "bounce_rate_pct": 20.0,
+          "page_depth": 1.22,
+          "avg_duration_sec": 69.9
+        },
+        "Link traffic": {
+          "visits": 74,
+          "users": 23,
+          "bounce_rate_pct": 8.11,
+          "page_depth": 2.41,
+          "avg_duration_sec": 448.7
+        },
+        "Internal traffic": {
+          "visits": 23,
+          "users": 15,
+          "bounce_rate_pct": 30.43,
+          "page_depth": 1.43,
+          "avg_duration_sec": 105.2
+        },
+        "Social network traffic": {
+          "visits": 15,
+          "users": 12,
+          "bounce_rate_pct": 26.67,
+          "page_depth": 1.13,
+          "avg_duration_sec": 67.1
+        },
+        "Recommendation system traffic": {
+          "visits": 15,
+          "users": 7,
+          "bounce_rate_pct": 20.0,
+          "page_depth": 1.0,
+          "avg_duration_sec": 50.4
+        },
+        "Messenger traffic": {
+          "visits": 15,
+          "users": 10,
+          "bounce_rate_pct": 13.33,
+          "page_depth": 1.47,
+          "avg_duration_sec": 341.7
+        },
+        "Mailing traffic": {
+          "visits": 11,
+          "users": 11,
+          "bounce_rate_pct": 18.18,
+          "page_depth": 1.36,
+          "avg_duration_sec": 20.3
+        },
+        "Cached page traffic": {
+          "visits": 8,
+          "users": 8,
+          "bounce_rate_pct": 50.0,
+          "page_depth": 2.38,
+          "avg_duration_sec": 408.1
+        }
+      }
+    }
+  },
+  "pre_registered_holdout_did_experiments": {
+    "protocol_note": "Stratified 80/20 rank-band Holdout RCTs enforced by CI/CD git hash locks through 2027-01-15. Interim short-horizon settled GSC readouts below document immediate post-intervention re-indexing / CMS migration J-curve turbulence; matured 46-day DiD readout scheduled for v1.1 under the same Zenodo Concept DOI.",
+    "gsc_settled_interim_readout": {
+      "kurzemnek.ru_19d_settled": {
+        "pre_window": "2026-11-10..2026-11-28 (19d settled)",
+        "post_window": "2026-11-29..2026-12-17 (19d settled; frozen_until 2027-01-15)",
+        "treatment": {
+          "n_urls": 99,
+          "pre_clicks": 87,
+          "pre_impressions": 5074,
+          "post_clicks": 48,
+          "post_impressions": 5986,
+          "delta_clicks": -39,
+          "delta_impressions": 912,
+          "pct_impressions": 17.97,
+          "pct_clicks": -44.83
+        },
+        "holdout": {
+          "n_urls": 24,
+          "pre_clicks": 14,
+          "pre_impressions": 1021,
+          "post_clicks": 7,
+          "post_impressions": 1350,
+          "delta_clicks": -7,
+          "delta_impressions": 329,
+          "pct_impressions": 32.22,
+          "pct_clicks": -50.0
+        },
+        "did_pct_pts_impressions": -14.25
+      },
+      "ya.zerocoder.ru_18d_settled_general_a1": {
+        "pre_window": "2026-11-12..2026-11-29 (18d settled)",
+        "post_window": "2026-11-30..2026-12-17 (18d settled; static MRM engine cutover 2026-12-14; frozen_until 2027-01-15)",
+        "treatment_clean": {
+          "n_urls": 254,
+          "pre_clicks": 1608,
+          "pre_impressions": 200637,
+          "post_clicks": 1169,
+          "post_impressions": 166654,
+          "delta_clicks": -439,
+          "delta_impressions": -33983,
+          "pct_impressions": -16.94,
+          "pct_clicks": -27.3
+        },
+        "holdout": {
+          "n_urls": 64,
+          "pre_clicks": 267,
+          "pre_impressions": 35570,
+          "post_clicks": 309,
+          "post_impressions": 36953,
+          "delta_clicks": 42,
+          "delta_impressions": 1383,
+          "pct_impressions": 3.89,
+          "pct_clicks": 15.73
+        },
+        "did_pct_pts_impressions": -20.83,
+        "did_pct_pts_clicks": -43.03
+      }
+    }
+  }
+}

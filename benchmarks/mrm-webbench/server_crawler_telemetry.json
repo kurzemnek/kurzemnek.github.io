@@ -1,0 +1,868 @@
+{
+  "study": "MRM-WebBench v1.0 Production Origin Server AI-Crawler Telemetry",
+  "window_declaration": "Two-origin frozen Nginx log dataset: kurzemnek.ru covers 15 calendar days (2026-12-06..2026-12-20 09:25 UTC, 317,764 parsed requests); ya.zerocoder.ru covers 7 calendar days post-static MRM CMS cutover (2026-12-14..2026-12-20 09:25 UTC, 837,801 parsed requests). Pooled sums (1,155,565 total; 345,379 AI-crawler requests) are unnormalized 15d+7d event counts.",
+  "taxonomy_declaration": {
+    "observed_ai_crawler_categories": 21,
+    "named_ai_crawler_families": 20,
+    "composite_emerging_bucket": "EmergingAICrawler (RiverBot, CartographerBot, ShapBot, etc.)",
+    "zero_hit_robots_policy_tokens": [
+      "Google-Extended"
+    ]
+  },
+  "privacy_note": "Aggregated at User-Agent category and URI path-layer level on origin servers; 0 client IPs or PII retained.",
+  "combined_totals": {
+    "total_raw_log_lines": 1156475,
+    "total_parsed_frozen_requests": 1155565,
+    "declared_ai_crawler_requests_all": 345379,
+    "declared_ai_crawler_requests_2xx_3xx": 344402,
+    "declared_ai_share_of_origin_traffic_pct": 29.89,
+    "declared_ai_html_requests": 277621,
+    "declared_ai_markdown_mirror_requests": 13143,
+    "declared_ai_llms_txt_plus_full_requests": 45,
+    "declared_ai_llms_txt_share_pct": 0.013,
+    "markdown_vs_llms_txt_ai_multiplier": 292.07,
+    "browser_or_undisclosed_agent_llms_txt_requests": 236,
+    "browser_or_undisclosed_agent_llms_vs_ai_multiplier": 5.24,
+    "browser_or_undisclosed_agent_markdown_requests": 3228,
+    "bingbot_markdown_requests": {
+      "kurzemnek_15d": 8,
+      "yazerocoder_7d": 917,
+      "combined_15d_plus_7d": 925
+    },
+    "head_link_alternate_md_discovery_comparison": {
+      "kurzemnek_without_head_link_alternate_md_share_of_ai_docs_pct": 0.4576,
+      "yazerocoder_with_head_link_alternate_md_share_of_ai_docs_pct": 9.867,
+      "head_link_alternate_discovery_multiplier": 21.56
+    }
+  },
+  "origins": {
+    "kurzemnek.ru": {
+      "window": "2026-12-06..2026-12-20 (15 calendar days; frozen at 09:25 UTC)",
+      "parsed_requests": 317764,
+      "markdown_discovery_mechanism": "Visible prose/UI *.md links & /llms.txt index (prior to <head> link rel='alternate' rollout)",
+      "summary_ai_crawlers": {
+        "ai_requests_all": 181341,
+        "ai_requests_2xx_3xx": 180778,
+        "ai_html_all": 164468,
+        "ai_html_2xx_3xx": 164038,
+        "ai_markdown_mirror_all": 756,
+        "ai_markdown_mirror_2xx_3xx": 756,
+        "ai_llms_txt_plus_full_all": 45,
+        "ai_llms_txt_plus_full_2xx_3xx": 45
+      },
+      "by_agent_all": {
+        "Meta-WebIndexer": 148404,
+        "BrowserOrUndisclosedAgent": 109446,
+        "SyntheticSelfProbe": 12579,
+        "OAI-SearchBot": 9984,
+        "Meta-ExternalAgent": 8287,
+        "CommercialSEOBot": 4356,
+        "EmergingAICrawler": 4293,
+        "OtherDeclaredBot": 3591,
+        "Googlebot": 2599,
+        "PerplexityBot": 2385,
+        "YandexBot": 2215,
+        "YandexAdditional": 1385,
+        "Bingbot": 1266,
+        "GPTBot": 1224,
+        "Bytespider": 1201,
+        "ClaudeBot": 975,
+        "GoogleOther": 923,
+        "KeenableBot": 722,
+        "Applebot": 551,
+        "ExaSearchBot": 513,
+        "Baiduspider": 371,
+        "ChatGPT-User": 206,
+        "ElevenLabsCrawler": 147,
+        "ReflectionBot": 77,
+        "DuckAssistBot": 64
+      },
+      "matrix_all": {
+        "BrowserOrUndisclosedAgent": {
+          "html_document": 56132,
+          "robots_txt": 268,
+          "markdown_mirror": 785,
+          "static_or_aux": 49464,
+          "sitemap_xml": 311,
+          "wp_rest_json": 8,
+          "machine_json": 2327,
+          "llms_txt": 107,
+          "research_pdf": 22,
+          "llms_full_txt": 22
+        },
+        "KeenableBot": {
+          "html_document": 698,
+          "markdown_mirror": 6,
+          "static_or_aux": 8,
+          "llms_txt": 5,
+          "robots_txt": 4,
+          "sitemap_xml": 1
+        },
+        "Bytespider": {
+          "html_document": 1033,
+          "markdown_mirror": 63,
+          "static_or_aux": 96,
+          "robots_txt": 8,
+          "llms_txt": 1
+        },
+        "Meta-ExternalAgent": {
+          "html_document": 7532,
+          "static_or_aux": 730,
+          "llms_txt": 6,
+          "robots_txt": 2,
+          "markdown_mirror": 16,
+          "llms_full_txt": 1
+        },
+        "ExaSearchBot": {
+          "html_document": 335,
+          "static_or_aux": 136,
+          "markdown_mirror": 27,
+          "robots_txt": 15
+        },
+        "Googlebot": {
+          "html_document": 785,
+          "static_or_aux": 1653,
+          "sitemap_xml": 120,
+          "robots_txt": 26,
+          "machine_json": 15
+        },
+        "PerplexityBot": {
+          "html_document": 2161,
+          "static_or_aux": 114,
+          "markdown_mirror": 27,
+          "robots_txt": 76,
+          "sitemap_xml": 4,
+          "research_pdf": 2,
+          "llms_txt": 1
+        },
+        "Bingbot": {
+          "html_document": 996,
+          "sitemap_xml": 21,
+          "static_or_aux": 217,
+          "robots_txt": 23,
+          "markdown_mirror": 8,
+          "llms_txt": 1
+        },
+        "Meta-WebIndexer": {
+          "html_document": 137681,
+          "static_or_aux": 10280,
+          "sitemap_xml": 36,
+          "markdown_mirror": 376,
+          "llms_txt": 25,
+          "machine_json": 6
+        },
+        "SyntheticSelfProbe": {
+          "static_or_aux": 4767,
+          "sitemap_xml": 34,
+          "robots_txt": 22,
+          "html_document": 7675,
+          "llms_txt": 21,
+          "research_pdf": 2,
+          "machine_json": 13,
+          "markdown_mirror": 39,
+          "llms_full_txt": 6
+        },
+        "OtherDeclaredBot": {
+          "html_document": 2401,
+          "static_or_aux": 888,
+          "robots_txt": 90,
+          "machine_json": 78,
+          "markdown_mirror": 103,
+          "sitemap_xml": 18,
+          "llms_txt": 8,
+          "llms_full_txt": 4,
+          "wp_rest_json": 1
+        },
+        "YandexBot": {
+          "robots_txt": 338,
+          "html_document": 1749,
+          "research_pdf": 1,
+          "markdown_mirror": 30,
+          "static_or_aux": 74,
+          "sitemap_xml": 19,
+          "llms_txt": 4
+        },
+        "CommercialSEOBot": {
+          "html_document": 3489,
+          "robots_txt": 274,
+          "sitemap_xml": 83,
+          "markdown_mirror": 111,
+          "machine_json": 2,
+          "static_or_aux": 394,
+          "llms_txt": 2,
+          "llms_full_txt": 1
+        },
+        "Applebot": {
+          "markdown_mirror": 3,
+          "html_document": 162,
+          "static_or_aux": 363,
+          "robots_txt": 23
+        },
+        "EmergingAICrawler": {
+          "html_document": 3934,
+          "sitemap_xml": 104,
+          "research_pdf": 2,
+          "robots_txt": 30,
+          "markdown_mirror": 175,
+          "static_or_aux": 46,
+          "llms_txt": 1,
+          "machine_json": 1
+        },
+        "GPTBot": {
+          "research_pdf": 1,
+          "static_or_aux": 732,
+          "html_document": 429,
+          "sitemap_xml": 32,
+          "markdown_mirror": 29,
+          "llms_txt": 1
+        },
+        "YandexAdditional": {
+          "static_or_aux": 1385
+        },
+        "OAI-SearchBot": {
+          "static_or_aux": 922,
+          "html_document": 8984,
+          "robots_txt": 65,
+          "markdown_mirror": 9,
+          "llms_txt": 2,
+          "sitemap_xml": 1,
+          "llms_full_txt": 1
+        },
+        "Baiduspider": {
+          "markdown_mirror": 17,
+          "html_document": 97,
+          "static_or_aux": 257
+        },
+        "ChatGPT-User": {
+          "html_document": 191,
+          "markdown_mirror": 8,
+          "llms_txt": 1,
+          "machine_json": 3,
+          "static_or_aux": 3
+        },
+        "ClaudeBot": {
+          "robots_txt": 73,
+          "sitemap_xml": 153,
+          "html_document": 414,
+          "static_or_aux": 324,
+          "markdown_mirror": 11
+        },
+        "DuckAssistBot": {
+          "html_document": 32,
+          "static_or_aux": 20,
+          "robots_txt": 12
+        },
+        "GoogleOther": {
+          "html_document": 690,
+          "static_or_aux": 233
+        },
+        "ElevenLabsCrawler": {
+          "robots_txt": 8,
+          "html_document": 130,
+          "sitemap_xml": 5,
+          "markdown_mirror": 4
+        },
+        "ReflectionBot": {
+          "html_document": 62,
+          "robots_txt": 10,
+          "static_or_aux": 3,
+          "markdown_mirror": 2
+        },
+        "CCBot": {},
+        "Google-Extended": {},
+        "CogBot": {},
+        "LinkupBot": {},
+        "Amazonbot": {}
+      }
+    },
+    "ya.zerocoder.ru": {
+      "window": "2026-12-14..2026-12-20 (7 calendar days post-static MRM Dual-Surface cutover; frozen at 09:25 UTC)",
+      "parsed_requests": 837801,
+      "markdown_discovery_mechanism": "<link rel=\"alternate\" type=\"text/markdown\" href=\".../index.md\" /> in HTML <head> + X-Robots-Tag: noindex",
+      "summary_ai_crawlers": {
+        "ai_requests_all": 164038,
+        "ai_requests_2xx_3xx": 163624,
+        "ai_html_all": 113153,
+        "ai_html_2xx_3xx": 113020,
+        "ai_markdown_mirror_all": 12387,
+        "ai_markdown_mirror_2xx_3xx": 12189,
+        "ai_llms_txt_plus_full_all": 0,
+        "ai_llms_txt_plus_full_2xx_3xx": 0
+      },
+      "by_agent_all": {
+        "BrowserOrUndisclosedAgent": 517957,
+        "SyntheticSelfProbe": 83726,
+        "Meta-WebIndexer": 46599,
+        "PerplexityBot": 38262,
+        "CommercialSEOBot": 26678,
+        "EmergingAICrawler": 16801,
+        "Bingbot": 15654,
+        "YandexBot": 14998,
+        "Meta-ExternalAgent": 12511,
+        "KeenableBot": 11084,
+        "OtherDeclaredBot": 7199,
+        "GPTBot": 6124,
+        "Googlebot": 5555,
+        "ExaSearchBot": 4986,
+        "ClaudeBot": 4877,
+        "OAI-SearchBot": 3616,
+        "Amazonbot": 3516,
+        "Bytespider": 2775,
+        "Applebot": 2576,
+        "CCBot": 2507,
+        "ElevenLabsCrawler": 2427,
+        "Baiduspider": 1996,
+        "LinkupBot": 1634,
+        "GoogleOther": 1412,
+        "CogBot": 1091,
+        "ReflectionBot": 789,
+        "ChatGPT-User": 298,
+        "DuckAssistBot": 149,
+        "YandexAdditional": 4
+      },
+      "matrix_all": {
+        "Bingbot": {
+          "html_document": 11189,
+          "markdown_mirror": 917,
+          "static_or_aux": 3476,
+          "sitemap_xml": 51,
+          "robots_txt": 20,
+          "wp_rest_json": 1
+        },
+        "Googlebot": {
+          "static_or_aux": 2652,
+          "html_document": 2778,
+          "robots_txt": 35,
+          "sitemap_xml": 52,
+          "machine_json": 37,
+          "markdown_mirror": 1
+        },
+        "BrowserOrUndisclosedAgent": {
+          "html_document": 302711,
+          "static_or_aux": 202205,
+          "wp_rest_json": 8141,
+          "markdown_mirror": 2443,
+          "machine_json": 588,
+          "sitemap_xml": 1169,
+          "robots_txt": 593,
+          "llms_txt": 59,
+          "llms_full_txt": 48
+        },
+        "Bytespider": {
+          "html_document": 1502,
+          "static_or_aux": 1245,
+          "robots_txt": 14,
+          "wp_rest_json": 14
+        },
+        "Meta-ExternalAgent": {
+          "html_document": 8181,
+          "wp_rest_json": 34,
+          "markdown_mirror": 4046,
+          "static_or_aux": 248,
+          "robots_txt": 2
+        },
+        "KeenableBot": {
+          "markdown_mirror": 1118,
+          "static_or_aux": 529,
+          "html_document": 9431,
+          "robots_txt": 6
+        },
+        "Amazonbot": {
+          "html_document": 1299,
+          "static_or_aux": 2214,
+          "robots_txt": 3
+        },
+        "ReflectionBot": {
+          "html_document": 775,
+          "static_or_aux": 8,
+          "robots_txt": 6
+        },
+        "SyntheticSelfProbe": {
+          "wp_rest_json": 854,
+          "html_document": 5045,
+          "static_or_aux": 77778,
+          "robots_txt": 3,
+          "markdown_mirror": 5,
+          "sitemap_xml": 32,
+          "machine_json": 7,
+          "llms_txt": 2
+        },
+        "OAI-SearchBot": {
+          "html_document": 2332,
+          "sitemap_xml": 120,
+          "markdown_mirror": 189,
+          "static_or_aux": 932,
+          "robots_txt": 43
+        },
+        "OtherDeclaredBot": {
+          "static_or_aux": 1518,
+          "html_document": 5089,
+          "robots_txt": 570,
+          "sitemap_xml": 20,
+          "machine_json": 2
+        },
+        "YandexBot": {
+          "html_document": 14471,
+          "robots_txt": 216,
+          "markdown_mirror": 60,
+          "sitemap_xml": 36,
+          "static_or_aux": 212,
+          "llms_txt": 3
+        },
+        "Meta-WebIndexer": {
+          "static_or_aux": 27732,
+          "html_document": 15748,
+          "markdown_mirror": 2975,
+          "sitemap_xml": 76,
+          "wp_rest_json": 68
+        },
+        "ExaSearchBot": {
+          "html_document": 3594,
+          "static_or_aux": 1386,
+          "robots_txt": 6
+        },
+        "DuckAssistBot": {
+          "html_document": 92,
+          "robots_txt": 31,
+          "static_or_aux": 26
+        },
+        "PerplexityBot": {
+          "html_document": 38189,
+          "robots_txt": 39,
+          "static_or_aux": 34
+        },
+        "Applebot": {
+          "html_document": 2246,
+          "static_or_aux": 118,
+          "markdown_mirror": 164,
+          "robots_txt": 18,
+          "sitemap_xml": 30
+        },
+        "CCBot": {
+          "html_document": 2476,
+          "robots_txt": 19,
+          "sitemap_xml": 12
+        },
+        "Baiduspider": {
+          "html_document": 1707,
+          "static_or_aux": 144,
+          "markdown_mirror": 141,
+          "wp_rest_json": 4
+        },
+        "LinkupBot": {
+          "robots_txt": 353,
+          "html_document": 1281
+        },
+        "ClaudeBot": {
+          "robots_txt": 71,
+          "sitemap_xml": 78,
+          "html_document": 3064,
+          "markdown_mirror": 1650,
+          "static_or_aux": 14
+        },
+        "CommercialSEOBot": {
+          "html_document": 19356,
+          "robots_txt": 183,
+          "sitemap_xml": 107,
+          "static_or_aux": 7025,
+          "wp_rest_json": 7
+        },
+        "GPTBot": {
+          "static_or_aux": 2637,
+          "html_document": 2019,
+          "markdown_mirror": 1468
+        },
+        "ChatGPT-User": {
+          "html_document": 295,
+          "static_or_aux": 2,
+          "machine_json": 1
+        },
+        "GoogleOther": {
+          "html_document": 1270,
+          "static_or_aux": 140,
+          "markdown_mirror": 2
+        },
+        "EmergingAICrawler": {
+          "robots_txt": 41,
+          "sitemap_xml": 45,
+          "html_document": 16694,
+          "static_or_aux": 21
+        },
+        "ElevenLabsCrawler": {
+          "robots_txt": 7,
+          "html_document": 1577,
+          "static_or_aux": 68,
+          "markdown_mirror": 775
+        },
+        "CogBot": {
+          "robots_txt": 4,
+          "html_document": 1087
+        },
+        "YandexAdditional": {
+          "html_document": 1,
+          "static_or_aux": 3
+        },
+        "Google-Extended": {}
+      }
+    }
+  },
+  "ai_crawler_family_breakdown": [
+    {
+      "crawler_family": "Meta-WebIndexer",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 195003,
+      "combined_requests": 195003,
+      "kurzemnek_requests": 148404,
+      "kurzemnek_html": 137681,
+      "kurzemnek_md": 376,
+      "kurzemnek_llms_txt_all": 25,
+      "kurzemnek_md_share_of_docs_pct": 0.27,
+      "yazerocoder_requests": 46599,
+      "yazerocoder_html": 15748,
+      "yazerocoder_md": 2975,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 15.89,
+      "combined_bytes": 6214214323
+    },
+    {
+      "crawler_family": "PerplexityBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 40647,
+      "combined_requests": 40647,
+      "kurzemnek_requests": 2385,
+      "kurzemnek_html": 2161,
+      "kurzemnek_md": 27,
+      "kurzemnek_llms_txt_all": 1,
+      "kurzemnek_md_share_of_docs_pct": 1.23,
+      "yazerocoder_requests": 38262,
+      "yazerocoder_html": 38189,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 1061432942
+    },
+    {
+      "crawler_family": "EmergingAICrawler",
+      "is_composite_bucket": true,
+      "combined_requests_unnormalized_15d_plus_7d": 21094,
+      "combined_requests": 21094,
+      "kurzemnek_requests": 4293,
+      "kurzemnek_html": 3934,
+      "kurzemnek_md": 175,
+      "kurzemnek_llms_txt_all": 1,
+      "kurzemnek_md_share_of_docs_pct": 4.26,
+      "yazerocoder_requests": 16801,
+      "yazerocoder_html": 16694,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 430973364
+    },
+    {
+      "crawler_family": "Meta-ExternalAgent",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 20798,
+      "combined_requests": 20798,
+      "kurzemnek_requests": 8287,
+      "kurzemnek_html": 7532,
+      "kurzemnek_md": 16,
+      "kurzemnek_llms_txt_all": 7,
+      "kurzemnek_md_share_of_docs_pct": 0.21,
+      "yazerocoder_requests": 12511,
+      "yazerocoder_html": 8181,
+      "yazerocoder_md": 4046,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 33.09,
+      "combined_bytes": 1740460380
+    },
+    {
+      "crawler_family": "OAI-SearchBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 13600,
+      "combined_requests": 13600,
+      "kurzemnek_requests": 9984,
+      "kurzemnek_html": 8984,
+      "kurzemnek_md": 9,
+      "kurzemnek_llms_txt_all": 3,
+      "kurzemnek_md_share_of_docs_pct": 0.1,
+      "yazerocoder_requests": 3616,
+      "yazerocoder_html": 2332,
+      "yazerocoder_md": 189,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 7.5,
+      "combined_bytes": 281377206
+    },
+    {
+      "crawler_family": "KeenableBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 11806,
+      "combined_requests": 11806,
+      "kurzemnek_requests": 722,
+      "kurzemnek_html": 698,
+      "kurzemnek_md": 6,
+      "kurzemnek_llms_txt_all": 5,
+      "kurzemnek_md_share_of_docs_pct": 0.85,
+      "yazerocoder_requests": 11084,
+      "yazerocoder_html": 9431,
+      "yazerocoder_md": 1118,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 10.6,
+      "combined_bytes": 566766198
+    },
+    {
+      "crawler_family": "GPTBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 7348,
+      "combined_requests": 7348,
+      "kurzemnek_requests": 1224,
+      "kurzemnek_html": 429,
+      "kurzemnek_md": 29,
+      "kurzemnek_llms_txt_all": 1,
+      "kurzemnek_md_share_of_docs_pct": 6.33,
+      "yazerocoder_requests": 6124,
+      "yazerocoder_html": 2019,
+      "yazerocoder_md": 1468,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 42.1,
+      "combined_bytes": 1556198150
+    },
+    {
+      "crawler_family": "ClaudeBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 5852,
+      "combined_requests": 5852,
+      "kurzemnek_requests": 975,
+      "kurzemnek_html": 414,
+      "kurzemnek_md": 11,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 2.59,
+      "yazerocoder_requests": 4877,
+      "yazerocoder_html": 3064,
+      "yazerocoder_md": 1650,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 35.0,
+      "combined_bytes": 96192747
+    },
+    {
+      "crawler_family": "ExaSearchBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 5499,
+      "combined_requests": 5499,
+      "kurzemnek_requests": 513,
+      "kurzemnek_html": 335,
+      "kurzemnek_md": 27,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 7.46,
+      "yazerocoder_requests": 4986,
+      "yazerocoder_html": 3594,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 174068606
+    },
+    {
+      "crawler_family": "Bytespider",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 3976,
+      "combined_requests": 3976,
+      "kurzemnek_requests": 1201,
+      "kurzemnek_html": 1033,
+      "kurzemnek_md": 63,
+      "kurzemnek_llms_txt_all": 1,
+      "kurzemnek_md_share_of_docs_pct": 5.75,
+      "yazerocoder_requests": 2775,
+      "yazerocoder_html": 1502,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 148228621
+    },
+    {
+      "crawler_family": "Amazonbot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 3516,
+      "combined_requests": 3516,
+      "kurzemnek_requests": 0,
+      "kurzemnek_html": 0,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 3516,
+      "yazerocoder_html": 1299,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 454203330
+    },
+    {
+      "crawler_family": "Applebot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 3127,
+      "combined_requests": 3127,
+      "kurzemnek_requests": 551,
+      "kurzemnek_html": 162,
+      "kurzemnek_md": 3,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 1.82,
+      "yazerocoder_requests": 2576,
+      "yazerocoder_html": 2246,
+      "yazerocoder_md": 164,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 6.8,
+      "combined_bytes": 65973482
+    },
+    {
+      "crawler_family": "ElevenLabsCrawler",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 2574,
+      "combined_requests": 2574,
+      "kurzemnek_requests": 147,
+      "kurzemnek_html": 130,
+      "kurzemnek_md": 4,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 2.99,
+      "yazerocoder_requests": 2427,
+      "yazerocoder_html": 1577,
+      "yazerocoder_md": 775,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 32.95,
+      "combined_bytes": 137108789
+    },
+    {
+      "crawler_family": "CCBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 2507,
+      "combined_requests": 2507,
+      "kurzemnek_requests": 0,
+      "kurzemnek_html": 0,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 2507,
+      "yazerocoder_html": 2476,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 62166876
+    },
+    {
+      "crawler_family": "GoogleOther",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 2335,
+      "combined_requests": 2335,
+      "kurzemnek_requests": 923,
+      "kurzemnek_html": 690,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 1412,
+      "yazerocoder_html": 1270,
+      "yazerocoder_md": 2,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.16,
+      "combined_bytes": 39184876
+    },
+    {
+      "crawler_family": "LinkupBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 1634,
+      "combined_requests": 1634,
+      "kurzemnek_requests": 0,
+      "kurzemnek_html": 0,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 1634,
+      "yazerocoder_html": 1281,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 32309093
+    },
+    {
+      "crawler_family": "YandexAdditional",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 1389,
+      "combined_requests": 1389,
+      "kurzemnek_requests": 1385,
+      "kurzemnek_html": 0,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 4,
+      "yazerocoder_html": 1,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 18148575
+    },
+    {
+      "crawler_family": "CogBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 1091,
+      "combined_requests": 1091,
+      "kurzemnek_requests": 0,
+      "kurzemnek_html": 0,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 1091,
+      "yazerocoder_html": 1087,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 23093380
+    },
+    {
+      "crawler_family": "ReflectionBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 866,
+      "combined_requests": 866,
+      "kurzemnek_requests": 77,
+      "kurzemnek_html": 62,
+      "kurzemnek_md": 2,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 3.12,
+      "yazerocoder_requests": 789,
+      "yazerocoder_html": 775,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 25037091
+    },
+    {
+      "crawler_family": "ChatGPT-User",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 504,
+      "combined_requests": 504,
+      "kurzemnek_requests": 206,
+      "kurzemnek_html": 191,
+      "kurzemnek_md": 8,
+      "kurzemnek_llms_txt_all": 1,
+      "kurzemnek_md_share_of_docs_pct": 4.02,
+      "yazerocoder_requests": 298,
+      "yazerocoder_html": 295,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 22413866
+    },
+    {
+      "crawler_family": "DuckAssistBot",
+      "is_composite_bucket": false,
+      "combined_requests_unnormalized_15d_plus_7d": 213,
+      "combined_requests": 213,
+      "kurzemnek_requests": 64,
+      "kurzemnek_html": 32,
+      "kurzemnek_md": 0,
+      "kurzemnek_llms_txt_all": 0,
+      "kurzemnek_md_share_of_docs_pct": 0.0,
+      "yazerocoder_requests": 149,
+      "yazerocoder_html": 92,
+      "yazerocoder_md": 0,
+      "yazerocoder_llms_txt_all": 0,
+      "yazerocoder_md_share_of_docs_pct": 0.0,
+      "combined_bytes": 8039955
+    }
+  ]
+}
