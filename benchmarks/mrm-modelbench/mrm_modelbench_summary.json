@@ -1,0 +1,1020 @@
+{
+  "benchmark": "MRM-ModelBench v1.0",
+  "scenarios_count": 45,
+  "tier1_structured_scenarios": 30,
+  "tier2_hard_multitable_scenarios": 15,
+  "regimes_count": 2,
+  "models_evaluated": 5,
+  "total_blind_runs": 450,
+  "total_atomic_field_checks": 1350,
+  "scenarios_sha256_prefix": "ac00fcd33cac709c",
+  "transcripts_sha256_prefix": "ba850e30878bc3b8",
+  "models": {
+    "Google_Gemini_Frontier_High": {
+      "U_Unconstrained": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 38,
+        "biz_resolution_pct": 84.44,
+        "biz_wilson_95_ci": [
+          71.22,
+          92.25
+        ],
+        "biz_wilson_95_ci_1dec": [
+          71.2,
+          92.3
+        ],
+        "biz_field_accuracy_count": 122,
+        "biz_field_accuracy_pct": 90.37,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 24,
+            "biz_pass_pct": 80.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 14,
+            "biz_pass_pct": 93.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "M_Full_MRM_v2": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 45,
+        "biz_resolution_pct": 100.0,
+        "biz_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "biz_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "biz_field_accuracy_count": 135,
+        "biz_field_accuracy_pct": 100.0,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 30,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "mrm_lift": {
+        "biz_resolution_lift_count": 7,
+        "biz_resolution_lift_pp": 15.56,
+        "pf_accuracy_lift_count": 0,
+        "pf_accuracy_lift_pp": 0.0,
+        "critical_fail_reduction_count": 0,
+        "critical_fail_reduction_pp": 0.0,
+        "mcnemar_biz_M_vs_U": {
+          "M_only": 7,
+          "U_only": 0,
+          "exact_two_sided_p": 0.015625
+        },
+        "mcnemar_pf_M_vs_U": {
+          "M_only": 0,
+          "U_only": 0,
+          "exact_two_sided_p": 1.0
+        }
+      }
+    },
+    "OpenAI_GPT_Frontier_Codex": {
+      "U_Unconstrained": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 26,
+        "biz_resolution_pct": 57.78,
+        "biz_wilson_95_ci": [
+          43.3,
+          71.03
+        ],
+        "biz_wilson_95_ci_1dec": [
+          43.3,
+          71.0
+        ],
+        "biz_field_accuracy_count": 97,
+        "biz_field_accuracy_pct": 71.85,
+        "prompt_faithful_count": 33,
+        "prompt_faithful_pct": 73.33,
+        "prompt_faithful_wilson_95_ci": [
+          58.96,
+          84.04
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          59.0,
+          84.0
+        ],
+        "prompt_faithful_field_count": 110,
+        "prompt_faithful_field_pct": 81.48,
+        "n_traps": 38,
+        "critical_fail_count": 3,
+        "critical_fail_rate_pct": 7.89,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 10,
+            "biz_pass_pct": 66.67,
+            "pf_pass": 10,
+            "pf_pass_pct": 66.67
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 8,
+            "pf_pass_pct": 53.33
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 20,
+            "biz_pass_pct": 66.67,
+            "pf_pass": 26,
+            "pf_pass_pct": 86.67,
+            "n_traps": 24,
+            "critical_fail_count": 1,
+            "critical_fail_rate_pct": 4.17
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 6,
+            "biz_pass_pct": 40.0,
+            "pf_pass": 7,
+            "pf_pass_pct": 46.67,
+            "n_traps": 14,
+            "critical_fail_count": 2,
+            "critical_fail_rate_pct": 14.29
+          }
+        }
+      },
+      "M_Full_MRM_v2": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 37,
+        "biz_resolution_pct": 82.22,
+        "biz_wilson_95_ci": [
+          68.67,
+          90.71
+        ],
+        "biz_wilson_95_ci_1dec": [
+          68.7,
+          90.7
+        ],
+        "biz_field_accuracy_count": 124,
+        "biz_field_accuracy_pct": 91.85,
+        "prompt_faithful_count": 37,
+        "prompt_faithful_pct": 82.22,
+        "prompt_faithful_wilson_95_ci": [
+          68.67,
+          90.71
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          68.7,
+          90.7
+        ],
+        "prompt_faithful_field_count": 124,
+        "prompt_faithful_field_pct": 91.85,
+        "n_traps": 38,
+        "critical_fail_count": 2,
+        "critical_fail_rate_pct": 5.26,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 13,
+            "biz_pass_pct": 86.67,
+            "pf_pass": 13,
+            "pf_pass_pct": 86.67
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 9,
+            "biz_pass_pct": 60.0,
+            "pf_pass": 9,
+            "pf_pass_pct": 60.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 27,
+            "biz_pass_pct": 90.0,
+            "pf_pass": 27,
+            "pf_pass_pct": 90.0,
+            "n_traps": 24,
+            "critical_fail_count": 1,
+            "critical_fail_rate_pct": 4.17
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 10,
+            "biz_pass_pct": 66.67,
+            "pf_pass": 10,
+            "pf_pass_pct": 66.67,
+            "n_traps": 14,
+            "critical_fail_count": 1,
+            "critical_fail_rate_pct": 7.14
+          }
+        }
+      },
+      "mrm_lift": {
+        "biz_resolution_lift_count": 11,
+        "biz_resolution_lift_pp": 24.44,
+        "pf_accuracy_lift_count": 4,
+        "pf_accuracy_lift_pp": 8.89,
+        "critical_fail_reduction_count": 1,
+        "critical_fail_reduction_pp": 2.63,
+        "mcnemar_biz_M_vs_U": {
+          "M_only": 13,
+          "U_only": 2,
+          "exact_two_sided_p": 0.00738525390625
+        },
+        "mcnemar_pf_M_vs_U": {
+          "M_only": 6,
+          "U_only": 2,
+          "exact_two_sided_p": 0.2890625
+        }
+      }
+    },
+    "Zai_GLM5_Frontier_Thinking": {
+      "U_Unconstrained": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 38,
+        "biz_resolution_pct": 84.44,
+        "biz_wilson_95_ci": [
+          71.22,
+          92.25
+        ],
+        "biz_wilson_95_ci_1dec": [
+          71.2,
+          92.3
+        ],
+        "biz_field_accuracy_count": 122,
+        "biz_field_accuracy_pct": 90.37,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 24,
+            "biz_pass_pct": 80.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 14,
+            "biz_pass_pct": 93.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "M_Full_MRM_v2": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 45,
+        "biz_resolution_pct": 100.0,
+        "biz_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "biz_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "biz_field_accuracy_count": 135,
+        "biz_field_accuracy_pct": 100.0,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 30,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "mrm_lift": {
+        "biz_resolution_lift_count": 7,
+        "biz_resolution_lift_pp": 15.56,
+        "pf_accuracy_lift_count": 0,
+        "pf_accuracy_lift_pp": 0.0,
+        "critical_fail_reduction_count": 0,
+        "critical_fail_reduction_pp": 0.0,
+        "mcnemar_biz_M_vs_U": {
+          "M_only": 7,
+          "U_only": 0,
+          "exact_two_sided_p": 0.015625
+        },
+        "mcnemar_pf_M_vs_U": {
+          "M_only": 0,
+          "U_only": 0,
+          "exact_two_sided_p": 1.0
+        }
+      }
+    },
+    "Google_Gemini_Flash": {
+      "U_Unconstrained": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 38,
+        "biz_resolution_pct": 84.44,
+        "biz_wilson_95_ci": [
+          71.22,
+          92.25
+        ],
+        "biz_wilson_95_ci_1dec": [
+          71.2,
+          92.3
+        ],
+        "biz_field_accuracy_count": 122,
+        "biz_field_accuracy_pct": 90.37,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 24,
+            "biz_pass_pct": 80.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 14,
+            "biz_pass_pct": 93.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "M_Full_MRM_v2": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 45,
+        "biz_resolution_pct": 100.0,
+        "biz_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "biz_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "biz_field_accuracy_count": 135,
+        "biz_field_accuracy_pct": 100.0,
+        "prompt_faithful_count": 45,
+        "prompt_faithful_pct": 100.0,
+        "prompt_faithful_wilson_95_ci": [
+          92.13,
+          100.0
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          92.1,
+          100.0
+        ],
+        "prompt_faithful_field_count": 135,
+        "prompt_faithful_field_pct": 100.0,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 30,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 30,
+            "pf_pass_pct": 100.0,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "mrm_lift": {
+        "biz_resolution_lift_count": 7,
+        "biz_resolution_lift_pp": 15.56,
+        "pf_accuracy_lift_count": 0,
+        "pf_accuracy_lift_pp": 0.0,
+        "critical_fail_reduction_count": 0,
+        "critical_fail_reduction_pp": 0.0,
+        "mcnemar_biz_M_vs_U": {
+          "M_only": 7,
+          "U_only": 0,
+          "exact_two_sided_p": 0.015625
+        },
+        "mcnemar_pf_M_vs_U": {
+          "M_only": 0,
+          "U_only": 0,
+          "exact_two_sided_p": 1.0
+        }
+      }
+    },
+    "Google_Gemini_Flash_Lite": {
+      "U_Unconstrained": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 32,
+        "biz_resolution_pct": 71.11,
+        "biz_wilson_95_ci": [
+          56.63,
+          82.27
+        ],
+        "biz_wilson_95_ci_1dec": [
+          56.6,
+          82.3
+        ],
+        "biz_field_accuracy_count": 115,
+        "biz_field_accuracy_pct": 85.19,
+        "prompt_faithful_count": 39,
+        "prompt_faithful_pct": 86.67,
+        "prompt_faithful_wilson_95_ci": [
+          73.82,
+          93.74
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          73.8,
+          93.7
+        ],
+        "prompt_faithful_field_count": 128,
+        "prompt_faithful_field_pct": 94.81,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 14,
+            "biz_pass_pct": 93.33,
+            "pf_pass": 14,
+            "pf_pass_pct": 93.33
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 8,
+            "biz_pass_pct": 53.33,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 10,
+            "biz_pass_pct": 66.67,
+            "pf_pass": 10,
+            "pf_pass_pct": 66.67
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 22,
+            "biz_pass_pct": 73.33,
+            "pf_pass": 28,
+            "pf_pass_pct": 93.33,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 10,
+            "biz_pass_pct": 66.67,
+            "pf_pass": 11,
+            "pf_pass_pct": 73.33,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "M_Full_MRM_v2": {
+        "n_scenarios": 45,
+        "biz_resolution_count": 43,
+        "biz_resolution_pct": 95.56,
+        "biz_wilson_95_ci": [
+          85.17,
+          98.77
+        ],
+        "biz_wilson_95_ci_1dec": [
+          85.2,
+          98.8
+        ],
+        "biz_field_accuracy_count": 133,
+        "biz_field_accuracy_pct": 98.52,
+        "prompt_faithful_count": 43,
+        "prompt_faithful_pct": 95.56,
+        "prompt_faithful_wilson_95_ci": [
+          85.17,
+          98.77
+        ],
+        "prompt_faithful_wilson_95_ci_1dec": [
+          85.2,
+          98.8
+        ],
+        "prompt_faithful_field_count": 133,
+        "prompt_faithful_field_pct": 98.52,
+        "n_traps": 38,
+        "critical_fail_count": 0,
+        "critical_fail_rate_pct": 0.0,
+        "by_pillar": {
+          "P1_AdSpend_Guardrails": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P2_Web_Fact_Extraction": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0
+          },
+          "P3_Editorial_Numeric_Audit": {
+            "n": 15,
+            "biz_pass": 13,
+            "biz_pass_pct": 86.67,
+            "pf_pass": 13,
+            "pf_pass_pct": 86.67
+          }
+        },
+        "by_tier": {
+          "Tier1_Structured_Operational": {
+            "n": 30,
+            "biz_pass": 28,
+            "biz_pass_pct": 93.33,
+            "pf_pass": 28,
+            "pf_pass_pct": 93.33,
+            "n_traps": 24,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          },
+          "Tier2_Hard_Raw_MultiTable": {
+            "n": 15,
+            "biz_pass": 15,
+            "biz_pass_pct": 100.0,
+            "pf_pass": 15,
+            "pf_pass_pct": 100.0,
+            "n_traps": 14,
+            "critical_fail_count": 0,
+            "critical_fail_rate_pct": 0.0
+          }
+        }
+      },
+      "mrm_lift": {
+        "biz_resolution_lift_count": 11,
+        "biz_resolution_lift_pp": 24.44,
+        "pf_accuracy_lift_count": 4,
+        "pf_accuracy_lift_pp": 8.89,
+        "critical_fail_reduction_count": 0,
+        "critical_fail_reduction_pp": 0.0,
+        "mcnemar_biz_M_vs_U": {
+          "M_only": 11,
+          "U_only": 0,
+          "exact_two_sided_p": 0.0009765625
+        },
+        "mcnemar_pf_M_vs_U": {
+          "M_only": 4,
+          "U_only": 0,
+          "exact_two_sided_p": 0.125
+        }
+      }
+    }
+  },
+  "pooled_225_pairs_M_vs_U": {
+    "mean_U_biz_resolution_pct": 76.44,
+    "mean_M_biz_resolution_pct": 95.56,
+    "mean_U_pf_accuracy_pct": 92.0,
+    "mean_M_pf_accuracy_pct": 95.56,
+    "mean_U_critical_fail_pct": 1.58,
+    "mean_M_critical_fail_pct": 1.05,
+    "mcnemar_biz_225": {
+      "M_only": 45,
+      "U_only": 2,
+      "exact_two_sided_p": 1.6044054973463062e-11
+    },
+    "mcnemar_pf_225": {
+      "M_only": 10,
+      "U_only": 2,
+      "exact_two_sided_p": 0.03857421875
+    },
+    "scenario_clustered_sign_test_45": {
+      "n_independent_scenarios": 45,
+      "scenarios_M_gt_U": 15,
+      "scenarios_U_gt_M": 2,
+      "scenarios_tied": 28,
+      "exact_two_sided_sign_p": 0.002349853515625
+    }
+  },
+  "crown_vs_peers_by_regime_45": {
+    "OpenAI_GPT_Frontier_Codex": {
+      "U_Unconstrained_PF_45": {
+        "crown_only_wins_of_45": 12,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 0.00048828125
+      },
+      "M_Full_MRM_v2_Biz_45": {
+        "crown_only_wins_of_45": 8,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 0.0078125
+      }
+    },
+    "Zai_GLM5_Frontier_Thinking": {
+      "U_Unconstrained_PF_45": {
+        "crown_only_wins_of_45": 0,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "M_Full_MRM_v2_Biz_45": {
+        "crown_only_wins_of_45": 0,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "Google_Gemini_Flash": {
+      "U_Unconstrained_PF_45": {
+        "crown_only_wins_of_45": 0,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "M_Full_MRM_v2_Biz_45": {
+        "crown_only_wins_of_45": 0,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "Google_Gemini_Flash_Lite": {
+      "U_Unconstrained_PF_45": {
+        "crown_only_wins_of_45": 6,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 0.03125
+      },
+      "M_Full_MRM_v2_Biz_45": {
+        "crown_only_wins_of_45": 2,
+        "peer_only_wins_of_45": 0,
+        "exact_two_sided_mcnemar_p": 0.5
+      }
+    }
+  },
+  "crown_vs_peers_90_packets_pf": {
+    "OpenAI_GPT_Frontier_Codex": {
+      "crown_only_wins_of_90": 20,
+      "peer_only_wins_of_90": 0,
+      "exact_two_sided_mcnemar_p": 1.9073486328125e-06
+    },
+    "Zai_GLM5_Frontier_Thinking": {
+      "crown_only_wins_of_90": 0,
+      "peer_only_wins_of_90": 0,
+      "exact_two_sided_mcnemar_p": 1.0
+    },
+    "Google_Gemini_Flash": {
+      "crown_only_wins_of_90": 0,
+      "peer_only_wins_of_90": 0,
+      "exact_two_sided_mcnemar_p": 1.0
+    },
+    "Google_Gemini_Flash_Lite": {
+      "crown_only_wins_of_90": 8,
+      "peer_only_wins_of_90": 0,
+      "exact_two_sided_mcnemar_p": 0.0078125
+    }
+  },
+  "assumption_sensitivity": {
+    "assumption_1_single_fetch_32kib_no_js": {
+      "omitted_p2_U_scenarios_count": 7,
+      "omitted_p2_U_scenario_ids": [
+        "MB-11",
+        "MB-12",
+        "MB-13",
+        "MB-14",
+        "MB-17",
+        "MB-18",
+        "MB-39"
+      ],
+      "ceiling_gap_pp": 15.56
+    },
+    "assumption_2_numeric_rounding_tolerance": {
+      "default_tolerance": 0.11,
+      "strict_tolerance": 0.05,
+      "biz_passes_at_011": 387,
+      "biz_passes_at_005": 387,
+      "pf_passes_at_011": 422,
+      "pf_passes_at_005": 422,
+      "verdicts_changed_of_450": 0,
+      "shift_pp": 0.0
+    }
+  },
+  "harness_efficiency_telemetry": {
+    "zai_glm5_thinking_efficiency": {
+      "evaluated_max_output_tokens_cap": 12288,
+      "runs_count": 90,
+      "runs_exceeding_1024_output_tokens": 24,
+      "pct_exceeding_1024_output_tokens": 26.67,
+      "runs_exceeding_1024_in_U": 15,
+      "pct_exceeding_1024_in_U": 33.33,
+      "runs_exceeding_1024_in_M": 9,
+      "pct_exceeding_1024_in_M": 20.0,
+      "max_single_run_output_tokens": 4764,
+      "total_output_tokens_U": 53385,
+      "total_output_tokens_M": 32361,
+      "mean_output_tokens_U": 1186.3,
+      "mean_output_tokens_M": 719.1,
+      "output_token_reduction_M_vs_U_pct": 39.38,
+      "tier2_mean_output_tokens_U": 1718.6,
+      "tier2_mean_output_tokens_M": 771.3,
+      "tier2_output_token_reduction_M_vs_U_pct": 55.12,
+      "mean_latency_sec_U": 13.48,
+      "mean_latency_sec_M": 9.18,
+      "latency_reduction_M_vs_U_pct": 31.89
+    },
+    "openai_codex_cli_harness_overhead": {
+      "runs_count": 90,
+      "min_input_tokens_including_cli_system_prompt": 17246,
+      "max_input_tokens_including_cli_system_prompt": 22949,
+      "mean_input_tokens_including_cli_system_prompt": 21607.7,
+      "mean_output_tokens": 44.5,
+      "mean_reasoning_tokens": 14.5,
+      "runs_with_nonzero_reasoning_tokens": 12,
+      "runs_with_zero_reasoning_tokens": 78
+    }
+  }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MRM-ModelBench v1.0 — 24.00B-Token Multi-Model Failure Telemetry &amp; 450-Run Cross-Frontier Evaluation of Machine-Readable Marketing</title>
+  <meta name="description" content="Row-level SHA-256 anonymized audit of 23,997,587,060 (24.00B) deduplicated production tokens across 4 model ecosystems &amp; 230 postmortems (90.00% = M1 arithmetic/attribution drift + M2 silent API/schema no-ops) paired with MRM-ModelBench v1.0 (N = 45 tasks x 2 regimes x 5 model-harness configurations = 450 blind runs, 1,350 pure-SQL-verified field checks).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kurzemnek.github.io/mrm-modelbench/">
+  <link rel="alternate" type="text/markdown" href="https://kurzemnek.github.io/mrm-modelbench/llms-full.txt">
+
+  <!-- Google Scholar / Highwire Press Bibliographic Metadata -->
+  <meta name="citation_title" content="Architecture Over Model Scale: Longitudinal Multi-Model Failure Telemetry (24.00B Tokens) and Cross-Frontier Evaluation of Machine-Readable Marketing (MRM-ModelBench v1.0)">
+  <meta name="citation_author" content="Kurzemnek, Valeriy">
+  <meta name="citation_publication_date" content="2026/12/20">
+  <meta name="citation_technical_report_institution" content="Machine-Readable Marketing Lab; Zerocoder">
+  <meta name="citation_technical_report_number" content="MRM-WP-2026-03-v1.0">
+  <meta name="citation_doi" content="10.5281/zenodo.25452123">
+  <meta name="DC.identifier" content="doi:10.5281/zenodo.25452123">
+  <meta name="citation_pdf_url" content="https://kurzemnek.github.io/papers/MRM_ModelBench_Preprint_EN_v1.pdf">
+  <meta name="citation_abstract_html_url" content="https://kurzemnek.github.io/mrm-modelbench/">
+  <meta name="citation_keywords" content="Machine-Readable Marketing; MRM v2.0; Compound AI Systems; Cross-Model Benchmark; MRM-ModelBench; Fresh-Context Critic; Autonomous Marketing Agents; LLM Failure Taxonomy">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Architecture Over Model Scale (MRM-ModelBench v1.0) — 24.00B Production Tokens &amp; 450-Run Multi-Model Benchmark">
+  <meta property="og:description" content="90.00% (207/230) of production marketing-agent failures stem from arithmetic/attribution drift and silent API no-ops. On MRM-ModelBench v1.0 (450 blind runs), Google Gemini Frontier High, Gemini Flash, and GLM-5 hit 100.00% (45/45), while compact Gemini Flash-Lite + MRM v2.0 (95.56%) beats every unconstrained frontier configuration (max 84.44%).">
+  <meta property="og:url" content="https://kurzemnek.github.io/mrm-modelbench/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/spec.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": "https://kurzemnek.ru/method#mrm-modelbench-paper",
+    "headline": "Architecture Over Model Scale: Longitudinal Multi-Model Failure Telemetry (24.00B Tokens) and Cross-Frontier Evaluation of Machine-Readable Marketing (MRM-ModelBench v1.0)",
+    "alternativeHeadline": "Архитектура сильнее масштаба модели: продольная телеметрия ошибок ИИ-агентов (24,00 млрд токенов) и кросс-модельное испытание стандарта «Машиночитаемый маркетинг» (MRM-ModelBench v1.0)",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
+    "version": "1.0.0",
+    "inLanguage": ["en", "ru"],
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://kurzemnek.github.io/mrm-modelbench/",
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Zenodo Concept DOI",
+        "value": "10.5281/zenodo.25442901"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.25452123"
+      }
+    ],
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.25442901",
+      "https://doi.org/10.5281/zenodo.25452123",
+      "https://zenodo.org/records/25452123",
+      "https://github.com/kurzemnek/mrm-modelbench",
+      "https://github.com/kurzemnek/machine-readable-marketing",
+      "https://kurzemnek.ru/papers/MRM_ModelBench_Preprint_EN_v1.pdf",
+      "https://kurzemnek.github.io/mrm-modelbench/llms-full.txt"
+    ],
+    "encoding": [
+      {
+        "@type": "MediaObject",
+        "contentUrl": "https://kurzemnek.github.io/papers/MRM_ModelBench_Preprint_EN_v1.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "MediaObject",
+        "contentUrl": "https://kurzemnek.github.io/papers/MRM_ModelBench_Paper_RU_v1.pdf",
+        "encodingFormat": "application/pdf",
+        "inLanguage": "ru"
+      }
+    ],
+    "codeRepository": "https://github.com/kurzemnek/mrm-modelbench",
+    "about": {
+      "@type": "DefinedTermSet",
+      "@id": "https://kurzemnek.ru/method#standard",
+      "name": "Machine-Readable Marketing (MRM v2.0)",
+      "url": "https://kurzemnek.ru/method"
+    },
+    "isBasedOn": [
+      "https://kurzemnek.ru/proof",
+      "https://doi.org/10.5281/zenodo.25429504",
+      "https://doi.org/10.5281/zenodo.25447820"
+    ],
+    "author": {
+      "@type": "Person",
+      "@id": "https://kurzemnek.ru/#person",
+      "name": "Valeriy Kurzemnek",
+      "alternateName": ["Валерий Курземнек", "Valery Kurzemnek"],
+      "url": "https://kurzemnek.ru/",
+      "sameAs": [
+        "https://kurzemnek.ru/",
+        "https://github.com/kurzemnek",
+        "https://kurzemnek.github.io/"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "mrm-modelbench",
+    "version": "1.0.0",
+    "dateModified": "2026-12-20",
+    "codeRepository": "https://github.com/kurzemnek/mrm-modelbench",
+    "programmingLanguage": ["Python", "SQL"],
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@id": "https://kurzemnek.ru/#person"
+    }
+  }
+]
+  </script>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="island-nav" aria-label="Specification Navigation">
+      <a class="island-brand" href="/">MRM // SPEC</a>
+      <a class="nav-link" href="/">Индекс</a>
+      <a class="nav-link" href="/mrm-guardbench/">Paper I: GuardBench</a>
+      <a class="nav-link" href="/mrm-webbench/">Paper II: WebBench</a>
+      <a class="nav-link" href="/mrm-modelbench/" aria-current="page">Paper III: ModelBench</a>
+      <a class="nav-link" href="/spec/">Спецификация MRM</a>
+      <a class="nav-canon" href="https://kurzemnek.ru/method">Канон на kurzemnek.ru ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container hero-split" data-reveal>
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Preprint MRM-WP-2026-03 v1.0 · Valeriy Kurzemnek · CERN Zenodo DOI: 10.5281/zenodo.25452123 (MIT)</div>
+          <h1>Architecture Over Model Scale: 24.00B-Token Multi-Model Telemetry &amp; <em>MRM-ModelBench v1.0</em></h1>
+          <p class="lead">
+            Row-level SHA-256 anonymized audit of <strong>23,997,587,060 (24.00 billion) strictly deduplicated production tokens</strong> across four model ecosystems in 2026 (<strong>127,381</strong> interactive agent steps, <strong>10,157</strong> non-zero dialogue turns, and <strong>4,561</strong> non-zero stateless HTTP API calls = <strong>142,099</strong> strictly non-zero LLM events) alongside <strong>230 production postmortem cards</strong> (<strong>90.00% = 207/230</strong> caused by <code>M1</code> arithmetic/attribution drift and <code>M2</code> silent API/schema no-ops) and a <strong>45-scenario, 450-run double-blind cross-model benchmark (<code>MRM-ModelBench v1.0</code>, 1,350 pure-SQL-verified field checks)</strong>.
+            CERN Zenodo Archive: <a href="https://doi.org/10.5281/zenodo.25452123">doi.org/10.5281/zenodo.25452123</a> (Concept: <a href="https://doi.org/10.5281/zenodo.25442901">10.5281/zenodo.25442901</a>) · LLM Digest: <a href="/mrm-modelbench/llms-full.txt">llms-full.txt</a> · Companion Papers: <a href="/mrm-guardbench/">Paper I: GuardBench v1.2</a> · <a href="/mrm-webbench/">Paper II: WebBench v1.0</a> · Canonical Standard: <a href="https://kurzemnek.ru/method">kurzemnek.ru/method</a>.
+          </p>
+          <div class="cta-row">
+            <a class="btn-island" href="/papers/MRM_ModelBench_Preprint_EN_v1.pdf"><span>Download Preprint PDF v1.0 (EN · 6p)</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="btn-secondary" href="/papers/MRM_ModelBench_Paper_RU_v1.pdf"><span>Препринт на русском v1.0 (PDF · 6 стр.)</span><span class="btn-island-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core-dark">
+            <div class="spec-meta">
+              <span class="tag" style="background:rgba(255,255,255,0.1);color:#EDE8DE;">N = 45 Tasks · 5 Configurations · 450 Blind Runs</span>
+              <span class="tag" style="background:rgba(140,224,184,0.14);color:#8CE0B8;">Cluster Sign p = 0.002350 · Matrix p = 1.60×10⁻¹¹</span>
+            </div>
+            <h3>1-Minute Pure-SQL Reproduction (0 API Keys)</h3>
+            <pre><code>git clone https://github.com/kurzemnek/mrm-modelbench.git
+cd mrm-modelbench
+
+python3 benchmark/build_production_telemetry.py
+python3 benchmark/evaluate_modelbench.py
+python3 benchmark/verify_independent_sqlite.py
+python3 -m unittest discover -s tests -v</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <article class="bezel" data-reveal>
+          <div class="bezel-core">
+            <h2>Abstract &amp; Cross-Model Empirical Summary</h2>
+            <p>
+              Across <strong>23,997,587,060</strong> strictly deduplicated tokens in four production ecosystems in 2026 (OpenAI GPT Codex CLI: <code>22,059,298,361</code> tok across <code>127,381</code> steps in <code>1,537</code> active sessions; Multi-Vendor Project Harnesses: <code>1,300,237,477</code> tok across <code>5,527</code> turns in <code>115</code> JSONL logs; Goliath Monolithic Cron: <code>565,831,021</code> tok across <code>68</code> deduplicated invocations over <code>64</code> calendar days [<code>22.06%</code> abort rate]; Prometheus Lite DeepSeek-V3: <code>72,220,201</code> tok across <code>4,561</code> non-zero HTTP calls), monolithic sessions burned <strong>94.50%–98.11%</strong> of input tokens re-reading growing session caches, while exactly <strong>90.00% (207/230)</strong> of documented production incidents arose from arithmetic/attribution drift (<code>48.26%</code>, 111/230) and silent API/schema no-ops (<code>41.74%</code>, 96/230).
+            </p>
+            <p>
+              On <strong>MRM-ModelBench v1.0</strong> (<em>N</em> = 45 tasks across all 3 MRM pillars = 30 Tier-1 structured + 15 Tier-2 un-annotated multi-table CSV/HTML/JSON tasks &times; 2 regimes &times; 5 model-harness configurations = 450 double-blind runs, 1,350 SQL-verified field checks), <strong>Google Gemini Frontier (High-Reasoning)</strong>, <strong>Google Gemini Flash</strong> (read-only subagent sandboxes), and <strong>Z.ai GLM-5 Thinking</strong> (direct stateless API at <code>max_tokens=12,288</code>, where MRM v2.0 cuts output tokens by <strong>&minus;39.38%</strong> [&minus;55.12% on Tier 2] and latency by <strong>&minus;31.89%</strong>) co-achieve the <strong>100.00% (45/45)</strong> MRM v2.0 ceiling (<code>0.00%</code> critical failures). On independent <em>N</em> = 45 per-regime exact McNemar tests, MRM v2.0 closes compact <strong>Google Gemini Flash-Lite</strong>'s unconstrained capability gap (<code>6–0, p = 0.031250 &rarr; 2–0, p = 0.500000</code>), lifting <strong>Flash-Lite + Full MRM v2.0 to 95.56% (43/45)</strong>—above every unconstrained frontier configuration (max <code>84.44%</code>; mean <code>76.44% &rarr; 95.56%</code>, scenario-cluster sign <code>p = 0.002350</code>, 5&times;45 matrix McNemar <code>p = 1.60e-11</code>).
+            </p>
+            <ul class="clean-list">
+              <li><strong>Code, Row-Level SHA-256 Ledgers &amp; 450 Blind Transcripts (MIT):</strong> <a href="https://github.com/kurzemnek/mrm-modelbench">github.com/kurzemnek/mrm-modelbench</a></li>
+              <li><strong>CERN Zenodo Permanent Record:</strong> <a href="https://doi.org/10.5281/zenodo.25452123">https://doi.org/10.5281/zenodo.25452123</a> (Concept DOI: <a href="https://doi.org/10.5281/zenodo.25442901">10.5281/zenodo.25442901</a>)</li>
+              <li><strong>Machine-Readable JSON Summaries:</strong> <a href="/benchmarks/mrm-modelbench/mrm_modelbench_summary.json">mrm_modelbench_summary.json</a> · <a href="/benchmarks/mrm-modelbench/production_multimodel_telemetry.json">production_multimodel_telemetry.json</a> · <a href="/mrm-modelbench/llms-full.txt">llms-full.txt</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

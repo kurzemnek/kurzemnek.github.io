@@ -55,6 +55,7 @@
       <a class="nav-link" href="/" aria-current="page">Индекс</a>
       <a class="nav-link" href="/mrm-guardbench/">Paper I: GuardBench</a>
       <a class="nav-link" href="/mrm-webbench/">Paper II: WebBench</a>
+      <a class="nav-link" href="/mrm-modelbench/">Paper III: ModelBench</a>
       <a class="nav-link" href="/spec/">Спецификация MRM</a>
       <a class="nav-link" href="/transgran-monstr/">transgran-monstr</a>
       <a class="nav-link" href="/ushastik/">ushastik</a>
@@ -119,6 +120,23 @@
         </div>
 
         <div class="bento-grid">
+          <article class="bezel span-7" data-reveal style="grid-column: 1 / -1;">
+            <div class="bezel-core">
+              <div class="spec-meta">
+                <span class="tag tag-signal">Preprint MRM-WP-2026-03 · Benchmark v1.0.0</span>
+                <span class="tag">24.00B Tokens · 230 Postmortems (90.00% M1+M2) · N = 45 × 5 = 450 Blind Runs · p = 1.60×10⁻¹¹</span>
+              </div>
+              <h3>MRM-ModelBench v1.0 — продольная телеметрия ошибок на 24,00 млрд токенов и кросс-модельное испытание 5 конфигураций в MRM v2.0 (EN / RU)</h3>
+              <p style="color:var(--ink-muted);">
+                Построчно обезличенные (SHA-256) логи четырёх модельных экосистем 2026 года (<code>23 997 587 060</code> строго дедуплицированных токенов: <code>127 381</code> шагов агента, <code>10 157</code> диалоговых ходов и <code>4 561</code> ненулевой stateless HTTP-вызов = <code>142 099</code> ненулевых LLM-событий) и <code>230</code> боевых постмортемов (ровно <strong>90,00% [207/230]</strong> сбоев вызваны дрейфом арифметики/атрибуции <code>M1</code> и тихими no-op поломками API/схем <code>M2</code> при <code>94,50%–98,11%</code> перечитывания кэша истории в монолитных сессиях) в паре с двойным слепым стендом <code>N = 45 × 2 × 5 = 450</code> прогонов (<code>1 350</code> полей с независимым чистым SQL-пересчётом). Конфигурации <strong>Google Gemini Frontier (High)</strong>, <strong>Google Gemini Flash</strong> и <strong>Z.ai GLM-5 Thinking</strong> достигают потолка <strong>100,00% (45/45, 0,00% опасных ошибок)</strong>, на <code>GLM-5</code> упаковка MRM v2.0 сжимает выходные токены на <strong>&minus;39,38%</strong> (&minus;55,12% на сложных таблицах Tier 2) и задержку на <strong>&minus;31,89%</strong>, а компактная <strong>Google Gemini Flash-Lite + MRM v2.0 (95,56%)</strong> обыгрывает любую фронтирную конфигурацию без MRM (максимум <code>84,44%</code>; кластерный тест знаков <code>p = 0,002350</code>, матричный МакНемар <code>p = 1,60e-11</code>).
+              </p>
+              <ul class="clean-list">
+                <li>Страница препринта, таблицы и метатеги Google Scholar: <a href="/mrm-modelbench/">Paper III: Architecture Over Model Scale &amp; MRM-ModelBench v1.0</a> · <a href="https://doi.org/10.5281/zenodo.25452123">CERN Zenodo Preprint DOI: 10.5281/zenodo.25452123</a> (Concept: <a href="https://doi.org/10.5281/zenodo.25442901">10.5281/zenodo.25442901</a>) · <a href="/papers/MRM_ModelBench_Preprint_EN_v1.pdf">Preprint PDF v1.0 (EN · 6p)</a> · <a href="/papers/MRM_ModelBench_Paper_RU_v1.pdf">Препринт PDF v1.0 (RU · 6 стр.)</a>.</li>
+                <li>Открытый код, построчные SHA-256 реестры и 450 слепых транскриптов (MIT): <a href="https://github.com/kurzemnek/mrm-modelbench">github.com/kurzemnek/mrm-modelbench</a> · <a href="/mrm-modelbench/llms-full.txt">llms-full.txt</a> · <a href="/benchmarks/mrm-modelbench/mrm_modelbench_summary.json">mrm_modelbench_summary.json</a> · <a href="/benchmarks/mrm-modelbench/production_multimodel_telemetry.json">production_multimodel_telemetry.json</a>.</li>
+              </ul>
+            </div>
+          </article>
+
           <article class="bezel span-7" data-reveal style="grid-column: 1 / -1;">
             <div class="bezel-core">
               <div class="spec-meta">

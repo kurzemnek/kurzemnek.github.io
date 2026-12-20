@@ -1,0 +1,200 @@
+{
+  "schema": "mrm.modelbench.production_telemetry.v2",
+  "extracted_at_utc": "2026-12-20T12:43:00Z",
+  "scope_note": "First-party operational multi-model logs collected across Zerocoder & Machine-Readable Marketing Lab production systems in 2026, compiled deterministically from row-level SHA-256 anonymized JSONL ledgers in results/raw_inputs/. Event units (interactive agent checkpoints/steps, multi-turn dialogue turns, and stateless HTTP API calls) are reported both separately by unit and as a pooled count of strictly non-zero token-consuming LLM events (excluding 29 zero-token empty Codex sessions, 14 zero-token pre-LLM cron aborts, 2 zero-token HTTP calls, and 1 exact duplicate CSV row).",
+  "pooled_operational_footprint": {
+    "total_processed_tokens": 23997587060,
+    "total_processed_tokens_billions": 24.0,
+    "event_counts_by_unit": {
+      "interactive_agent_llm_steps_codex": 127381,
+      "multi_turn_session_turns_nonzero": 10157,
+      "stateless_http_api_calls_nonzero": 4561,
+      "stateless_http_api_calls_zero_token": 2
+    },
+    "total_nonzero_llm_events_pooled": 142099,
+    "distinct_model_ecosystems_logged": 4,
+    "ecosystems": [
+      "OpenAI_GPT_Frontier (Codex CLI & Cross-Harness)",
+      "Historical_Claude_Frontier (Project CLI & Monolithic Cron)",
+      "Zai_GLM5_Frontier (Extended-Thinking CLI Route)",
+      "DeepSeek_V3 (Editorial Draft & Targeted Repair Pipeline)"
+    ]
+  },
+  "stream_1_codex_cli_sessions": {
+    "ecosystem": "OpenAI_GPT_Frontier_Codex_CLI",
+    "ledger_file": "results/raw_inputs/stream1_codex_sessions.jsonl",
+    "parsed_session_files": 2355,
+    "unique_sessions_all": 1566,
+    "unique_sessions_with_tokens": 1537,
+    "zero_token_empty_sessions": 29,
+    "date_window": "2026-10-07..2026-12-05",
+    "all_sessions_date_window": "2026-10-07..2026-12-18",
+    "deduplicated_agent_llm_steps": 127381,
+    "input_tokens": 21981813580,
+    "cached_input_tokens": 21565766144,
+    "uncached_input_tokens": 416047436,
+    "output_tokens": 77484781,
+    "reasoning_output_tokens": 28990953,
+    "total_tokens": 22059298361,
+    "cached_share_of_input_pct": 98.11,
+    "tool_invocation_events": 118602
+  },
+  "stream_2_multi_vendor_project_harnesses": {
+    "ledger_file": "results/raw_inputs/stream2_project_turns.jsonl",
+    "parsed_jsonl_files": 115,
+    "distinct_nonempty_files": 115,
+    "date_window": "2026-11-09..2026-12-09",
+    "total_deduplicated_turns": 5527,
+    "total_tokens": 1300237477,
+    "by_family": {
+      "Historical_Claude_Frontier_CLI": {
+        "turns": 4600,
+        "uncached_in": 66837,
+        "cache_create": 27847831,
+        "cache_read": 1146389394,
+        "output": 7017395,
+        "mean_output_tokens_per_turn": 1525.5,
+        "total_input": 1174304062,
+        "total_tokens": 1181321457,
+        "cache_read_share_of_input_pct": 97.62
+      },
+      "OpenAI_GPT_Frontier_CrossHarness": {
+        "turns": 591,
+        "uncached_in": 2431803,
+        "cache_create": 0,
+        "cache_read": 89751680,
+        "output": 229186,
+        "mean_output_tokens_per_turn": 387.8,
+        "total_input": 92183483,
+        "total_tokens": 92412669,
+        "cache_read_share_of_input_pct": 97.36
+      },
+      "Zai_GLM5_Frontier_Thinking": {
+        "turns": 336,
+        "uncached_in": 1439284,
+        "cache_create": 0,
+        "cache_read": 24706240,
+        "output": 357827,
+        "mean_output_tokens_per_turn": 1065.0,
+        "total_input": 26145524,
+        "total_tokens": 26503351,
+        "cache_read_share_of_input_pct": 94.5
+      }
+    }
+  },
+  "stream_3_goliath_monolithic_cron_pathology": {
+    "ledger_file": "results/raw_inputs/stream3_goliath_cron_runs.jsonl",
+    "window": "2026-07-20..2026-10-01",
+    "raw_csv_rows_before_dedup": 69,
+    "exact_duplicate_rows_removed": 1,
+    "deduplicated_cron_invocations": 68,
+    "distinct_calendar_days": 64,
+    "token_consuming_runs": 54,
+    "zero_token_pre_llm_aborts": 14,
+    "completed_non_error_runs": 53,
+    "error_abort_invocations": 15,
+    "error_abort_rate_pct": 22.06,
+    "effective_llm_turns_nonzero_runs": 4630,
+    "stop_reasons": {
+      "end_turn": 36,
+      "stop_sequence": 13,
+      "failed": 2,
+      "succeeded": 17
+    },
+    "uncached_input_tokens": 34147,
+    "cache_creation_tokens": 12041299,
+    "cache_read_tokens": 549502703,
+    "output_tokens": 4252872,
+    "total_input_tokens": 561578149,
+    "total_tokens": 565831021,
+    "mean_tokens_per_active_run": 10478352,
+    "mean_cost_usd_per_active_run": 9.71,
+    "mean_tokens_per_invocation_all68": 8321044,
+    "mean_cost_usd_per_invocation_all68": 7.71,
+    "cache_read_share_of_total_tokens_pct": 97.11,
+    "cache_read_share_of_input_tokens_pct": 97.85,
+    "total_api_cost_usd": 524.5436,
+    "peak_single_run": {
+      "date": "2026-09-28",
+      "num_turns": 179,
+      "cache_read_tokens": 28515141,
+      "total_tokens": 29336631,
+      "cost_usd": 25.6583
+    }
+  },
+  "stream_4_prometheus_lite_generator_guard_judge": {
+    "ecosystem": "DeepSeek_V3_Editorial_Generator_With_MRM_Guard_And_Fresh_Judge",
+    "ledger_files": [
+      "results/raw_inputs/stream4_prometheus_calls.jsonl",
+      "results/raw_inputs/stream4_guard_audits.jsonl",
+      "results/raw_inputs/stream4_judge_verdicts.jsonl"
+    ],
+    "date_window": "2026-10-28..2026-12-13",
+    "total_logged_api_calls": 4563,
+    "nonzero_stateless_api_calls": 4561,
+    "zero_token_empty_calls": 2,
+    "calls_by_phase": {
+      "draft": 632,
+      "fix": 1640,
+      "probe": 1,
+      "brief": 454,
+      "brief_meta": 329,
+      "brief_missing": 12,
+      "fix_sentence": 939,
+      "pulse_triage": 3,
+      "pulse_brief": 16,
+      "opinion": 8,
+      "fix_claims": 29,
+      "geo_seo_overhaul_v4": 500
+    },
+    "initial_draft_calls": 632,
+    "targeted_repair_calls": 2608,
+    "repair_to_draft_call_ratio": 4.13,
+    "prompt_tokens": 61638974,
+    "completion_tokens": 10581227,
+    "total_tokens": 72220201,
+    "total_api_cost_usd": 5.639,
+    "mean_tokens_per_nonzero_api_call": 15834,
+    "mean_cost_usd_per_nonzero_api_call": 0.00124,
+    "mean_tokens_per_logged_api_call": 15827,
+    "mean_cost_usd_per_logged_api_call": 0.00124,
+    "deterministic_guard_audits": {
+      "total": 572,
+      "pass": 571,
+      "fail": 1,
+      "out_of_fact_pack_number_flags": 245,
+      "out_of_fact_pack_flag_rate_pct": 42.83
+    },
+    "fresh_context_judge_audits": {
+      "total": 563,
+      "pass": 466,
+      "reject": 97,
+      "reject_rate_pct": 17.23,
+      "failed_dimensions": {
+        "facts": 85,
+        "voice": 19,
+        "reader_job": 31,
+        "useful": 27,
+        "bounds": 2
+      },
+      "facts_share_of_rejects_pct": 87.63,
+      "articles_requiring_inline_fixes": 191,
+      "total_inline_fixes_applied": 383,
+      "articles_requiring_section_rewrites": 68,
+      "total_section_rewrites_requested": 107
+    }
+  },
+  "stream_5_postmortem_failure_taxonomy": {
+    "ledger_file": "results/raw_inputs/stream5_postmortems_230.jsonl",
+    "total_learning_postmortems": 230,
+    "cards_with_wired_to_contracts": 229,
+    "wired_to_law_or_code_contracts": 229,
+    "classes": {
+      "M2_Silent_API_Schema_NoOp": 96,
+      "M1_Arithmetic_Attribution_Drift": 111,
+      "M3_Unverified_Claim_Hallucination": 18,
+      "M6_Proxy_Trap_Mode_Collapse": 4,
+      "M5_Context_Bloat_Orchestration_Drift": 1
+    }
+  }
+}

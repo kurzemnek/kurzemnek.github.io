@@ -5,6 +5,30 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://kurzemnek.github.io/mrm-modelbench/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/mrm-modelbench/llms-full.txt</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/papers/MRM_ModelBench_Preprint_EN_v1.pdf</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/papers/MRM_ModelBench_Paper_RU_v1.pdf</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/benchmarks/mrm-modelbench/mrm_modelbench_summary.json</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://kurzemnek.github.io/benchmarks/mrm-modelbench/production_multimodel_telemetry.json</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://kurzemnek.github.io/mrm-webbench/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
